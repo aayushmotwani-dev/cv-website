@@ -391,8 +391,6 @@ body::after {
 section {
   padding: clamp(56px, 8vw, 110px) 0;
   border-top: 1px solid var(--rule);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
 }
 section:first-of-type { border-top: none; }
 
@@ -1183,7 +1181,12 @@ html.is-transitioning .noise-overlay {
 .tags { gap: 6px; margin-top: 14px; }
 .skill-tags { gap: 6px; }
 
+/* --- Header toggles: flat --- */
+.theme-switch, .lang { box-shadow: none; border: 1px solid var(--rule); background: transparent; }
+.theme-switch button.active, .lang button.active { box-shadow: none; background: var(--card); color: var(--accent); }
+
 /* --- Profile text --- */
+.focus-item__b::first-letter { -webkit-initial-letter: normal; initial-letter: normal; color: inherit; font-weight: inherit; margin-right: 0; }
 .focus-item__b { font-size: 1.05rem; line-height: 1.65; max-width: 68ch; color: var(--ink); }
 
 /* --- Projects --- */
@@ -1300,6 +1303,23 @@ html.is-transitioning .noise-overlay {
   .hero__mark { font-size: 0.62rem; letter-spacing: 0.08em; }
   .hero__now { font-size: 0.88rem; }
   .proj-label--more { margin-top: 48px; }
+}
+/* Touch screens: bigger tap targets */
+@media (pointer: coarse) {
+  .links { gap: 0 22px; margin-top: 4px; }
+  .links a, .all-repos {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 12px 0;
+    background-origin: content-box; background-clip: content-box;
+  }
+  .all-repos { border-bottom: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 1px; background-origin: content-box; background-clip: content-box; }
+  .nav__right .theme-switch button, .nav__right .lang button { min-height: 36px; min-width: 40px; }
+  .nav__name { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav__links a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (pointer: coarse) and (max-width: 400px) {
+  .nav__right { flex-wrap: nowrap; gap: 6px; }
+  .nav__right .theme-switch { margin-right: 0; }
+  .nav__right .theme-switch button, .nav__right .lang button { min-height: 34px; min-width: 0; padding: 4px 7px; }
 }
 @media print {
   .feat, .mini { break-inside: avoid; }
