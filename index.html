@@ -1268,6 +1268,21 @@ html.is-transitioning .noise-overlay {
 .more-filters {
   display: flex; flex-wrap: wrap; gap: 8px;
 }
+.more-head__right {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+}
+.more-view {
+  display: inline-flex; align-items: center; padding: 3px;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent;
+}
+.more-view__btn {
+  appearance: none; -webkit-appearance: none;
+  padding: 5px 11px; border: 0; border-radius: 999px; background: transparent;
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); cursor: pointer; transition: background 0.18s, color 0.18s;
+}
+.more-view__btn:hover { color: var(--ink); }
+.more-view__btn.active { background: var(--ink); color: var(--paper); }
 .more-filter {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 7px 13px; border-radius: 999px;
@@ -1285,9 +1300,74 @@ html.is-transitioning .noise-overlay {
   text-transform: uppercase; color: var(--muted);
 }
 
-/* Stacked card deck */
+/* Stacked card deck + optional Master-Detail list mode */
 #more-showcase { min-width: 0; max-width: 100%; }
+.more-split { min-width: 0; max-width: 100%; }
+.md-list[hidden] { display: none !important; }
 .deck { max-width: 900px; min-width: 0; }
+#more-showcase.is-list .more-split {
+  display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 20px; align-items: start;
+}
+#more-showcase.is-list .md-list {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+  overflow: hidden;
+}
+.md-tab {
+  appearance: none; -webkit-appearance: none;
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 14px; text-align: left;
+  background: transparent; border: 0; border-bottom: 1px solid var(--rule);
+  font: inherit; color: var(--ink); cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.md-tab.is-last-vis:last-child { border-bottom: 0; }
+.md-tab[hidden] { display: none !important; }
+@media (hover: hover) {
+  .md-tab:hover { background: color-mix(in srgb, var(--ink) 4%, var(--card)); }
+}
+.md-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.md-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.md-tab__no {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.md-tab[aria-selected="true"] .md-tab__no { color: var(--accent); font-weight: 500; }
+.md-tab__title {
+  font-family: var(--sans); font-size: 0.87rem; font-weight: 500; line-height: 1.32;
+  color: var(--ink); min-width: 0; overflow-wrap: anywhere;
+}
+.md-tab[aria-selected="true"] .md-tab__title { font-weight: 600; }
+.md-tab__cat {
+  --cat-col: var(--ink-2);
+  display: inline-flex; align-items: center;
+  padding: 2px 7px; border-radius: 4px;
+  font-family: var(--mono); font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+  color: var(--cat-col);
+  background: color-mix(in srgb, var(--cat-col) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-col) 28%, var(--rule));
+}
+.md-tab__cat--eng { --cat-col: var(--accent); }
+.md-tab__cat--xr  { --cat-col: #1F5D63; }
+:root.dark-theme .md-tab__cat--xr { --cat-col: #6EC6CC; }
+:root.theme-8bit .md-tab__cat--xr { --cat-col: #295E59; }
+:root.dark-theme.theme-8bit .md-tab__cat--xr { --cat-col: #4ecdc4; }
+
+#more-showcase.is-list .deck { max-width: none; position: sticky; top: 82px; }
+#more-showcase.is-list .deck__stage { margin: 0; }
+#more-showcase.is-list .deck-card:not([data-layer="0"]) { display: none !important; }
+#more-showcase.is-list .deck__ticks { display: none !important; }
+#more-showcase.is-list .deck__bar { margin-top: 12px; }
+#more-showcase.is-list .more-card { grid-template-columns: 1fr; }
+#more-showcase.is-list .deck-card__media { width: 100%; height: 220px; border-right: 0; border-bottom: 1px solid var(--rule); }
+#more-showcase.is-list .deck-card__media img { min-height: 0; }
+#more-showcase.is-list .deck-card__media--facts { height: auto; padding: 16px 20px; }
+#more-showcase.is-list .deck-card__body { padding: 20px 22px 18px; }
 .deck__stage {
   position: relative; min-width: 0; max-width: 100%;
   margin: 4px 44px 32px 0;
@@ -1496,10 +1576,31 @@ html.is-transitioning .noise-overlay {
 .tl__list li { color: var(--ink); opacity: 0.88; }
 
 /* --- 8-bit compatibility --- */
-.theme-8bit .feat, .theme-8bit .deck-card, .theme-8bit .hero__mark {
+.theme-8bit .feat, .theme-8bit .deck-card, .theme-8bit .hero__mark, .theme-8bit .md-list {
   border-radius: 8px !important; border: 2px solid var(--border) !important;
   box-shadow: 4px 4px 0 var(--shadow) !important; transition: none !important;
 }
+.theme-8bit .more-view {
+  border-radius: 8px !important; border: 2px solid var(--border) !important;
+  box-shadow: 3px 3px 0 var(--shadow) !important;
+}
+.theme-8bit .more-view__btn {
+  border: 0 !important; box-shadow: none !important; font-size: 0.62rem; padding: 5px 9px;
+}
+.theme-8bit .more-view__btn:active { transform: none !important; box-shadow: none !important; }
+.theme-8bit .md-list .md-tab {
+  border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 32%, transparent) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+  font-family: var(--sans); line-height: 1.32;
+}
+.theme-8bit .md-list .md-tab.is-last-vis:last-child { border-bottom: 0 !important; }
+.theme-8bit .md-list .md-tab:active { transform: none !important; box-shadow: none !important; }
+.theme-8bit .md-list .md-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--card)) !important;
+  box-shadow: inset 4px 0 0 var(--accent) !important;
+}
+.theme-8bit .md-tab__cat { border-radius: 4px; }
 .theme-8bit .deck-card[data-layer="1"],
 .theme-8bit .deck-card[data-layer="2"],
 .theme-8bit .deck-card[data-layer="3"] {
@@ -1574,6 +1675,21 @@ html.is-transitioning .noise-overlay {
   .deck-card__media--facts { height: auto; padding: 16px 18px; }
   .deck-card__body { padding: 18px 18px 16px; }
 }
+@media (max-width: 820px) {
+  #more-showcase.is-list .more-split { grid-template-columns: 1fr; gap: 0; }
+  #more-showcase.is-list .deck { position: static; }
+  #more-showcase.is-list .md-list .deck {
+    padding: 12px; border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--accent) 4%, var(--paper));
+  }
+  #more-showcase.is-list .md-list .deck:last-child { border-bottom: 0; }
+  .theme-8bit #more-showcase.is-list .md-list .deck { border-bottom: 2px solid var(--border); padding: 10px; }
+  .theme-8bit #more-showcase.is-list .md-list .deck:last-child { border-bottom: 0; }
+}
+@media (max-width: 520px) {
+  .md-tab { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 8px; padding: 10px 12px; }
+  .md-tab__cat { grid-column: 2; justify-self: start; }
+}
 @media (max-width: 640px) {
   .deck__stage { margin: 2px 0 26px; }
   .deck-card[data-layer="1"] { transform: translate3d(0, 9px, 0) scale(0.972); }
@@ -1637,6 +1753,8 @@ html.is-transitioning .noise-overlay {
   }
   .all-repos { border-bottom: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 1px; background-origin: content-box; background-clip: content-box; }
   .more-filter { min-height: 40px; }
+  .more-view__btn { min-height: 34px; }
+  .md-tab { min-height: 44px; }
   .deck__btn { min-height: 42px; }
   .nav__right .theme-switch button, .nav__right .lang button { min-height: 36px; min-width: 40px; }
   .nav__name { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1651,9 +1769,12 @@ html.is-transitioning .noise-overlay {
   .feat, .more-card { break-inside: avoid; }
   .feat__media, .deck-card__media { display: none; }
   .feat-grid { grid-template-columns: 1fr; }
-  .more-head, .deck__bar { display: none !important; }
+  .more-head, .deck__bar, .md-tab { display: none !important; }
+  #more-showcase.is-list .more-split { display: block; }
+  #more-showcase.is-list .md-list { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
+  #more-showcase.is-list .md-list .deck, #more-showcase.is-list .deck { position: static !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
   .deck__stage { margin: 0 !important; }
-  .deck-card, .deck-card[hidden] {
+  .deck-card, .deck-card[hidden], #more-showcase.is-list .deck-card:not([data-layer="0"]) {
     display: block !important; position: static !important; opacity: 1 !important; visibility: visible !important;
     transform: none !important; box-shadow: none !important; margin-bottom: 14px;
   }
@@ -1974,10 +2095,88 @@ html.music-on #viz { opacity: 1; }
     <div id="more-showcase">
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">14</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR & Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">9</span></button></div>
-        <span class="more-count" id="more-count">14 stacked cards · Flip ← →</span>
+        <div class="more-head__right">
+          <span class="more-count" id="more-count">14 stacked cards · Flip ← →</span>
+          <div class="more-view" role="group" aria-label="View mode">
+            <button class="more-view__btn active" type="button" data-view="deck" aria-pressed="true">Cards</button>
+            <button class="more-view__btn" type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
       </div>
-      <div class="deck" id="more-deck">
-        <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
+      <div class="more-split" id="more-split">
+        <div class="md-list" id="md-list" role="tablist" aria-label="Further projects" hidden>
+        <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="deck-card-0" aria-selected="true" tabindex="0" data-index="0" data-group="eng">
+          <span class="md-tab__no">01</span>
+          <span class="md-tab__title">Five PLC automation projects</span>
+          <span class="md-tab__cat md-tab__cat--eng">PLC Automation</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-1" aria-controls="deck-card-1" aria-selected="false" tabindex="-1" data-index="1" data-group="xr">
+          <span class="md-tab__no">02</span>
+          <span class="md-tab__title">Offline video pipeline</span>
+          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-2" aria-controls="deck-card-2" aria-selected="false" tabindex="-1" data-index="2" data-group="xr">
+          <span class="md-tab__no">03</span>
+          <span class="md-tab__title">Acoustic Virtual Reality lab</span>
+          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-3" aria-controls="deck-card-3" aria-selected="false" tabindex="-1" data-index="3" data-group="xr">
+          <span class="md-tab__no">04</span>
+          <span class="md-tab__title">Spatial Rift Lab</span>
+          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-4" aria-controls="deck-card-4" aria-selected="false" tabindex="-1" data-index="4" data-group="xr">
+          <span class="md-tab__no">05</span>
+          <span class="md-tab__title">Redline Renegades</span>
+          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-5" aria-controls="deck-card-5" aria-selected="false" tabindex="-1" data-index="5" data-group="sw">
+          <span class="md-tab__no">06</span>
+          <span class="md-tab__title">Kellermann Content Studio</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-6" aria-controls="deck-card-6" aria-selected="false" tabindex="-1" data-index="6" data-group="sw">
+          <span class="md-tab__no">07</span>
+          <span class="md-tab__title">Quire</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-7" aria-controls="deck-card-7" aria-selected="false" tabindex="-1" data-index="7" data-group="sw">
+          <span class="md-tab__no">08</span>
+          <span class="md-tab__title">Manuscripta</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-8" aria-controls="deck-card-8" aria-selected="false" tabindex="-1" data-index="8" data-group="sw">
+          <span class="md-tab__no">09</span>
+          <span class="md-tab__title">Vinyl Deck</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-9" aria-controls="deck-card-9" aria-selected="false" tabindex="-1" data-index="9" data-group="sw">
+          <span class="md-tab__no">10</span>
+          <span class="md-tab__title">Job search pipeline</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-10" aria-controls="deck-card-10" aria-selected="false" tabindex="-1" data-index="10" data-group="sw">
+          <span class="md-tab__no">11</span>
+          <span class="md-tab__title">Social media dashboard</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-11" aria-controls="deck-card-11" aria-selected="false" tabindex="-1" data-index="11" data-group="sw">
+          <span class="md-tab__no">12</span>
+          <span class="md-tab__title">Jabalpur Generic Meds</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab" type="button" role="tab" id="md-tab-12" aria-controls="deck-card-12" aria-selected="false" tabindex="-1" data-index="12" data-group="sw">
+          <span class="md-tab__no">13</span>
+          <span class="md-tab__title">ChronoVerse</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button>
+        <button class="md-tab is-last-vis" type="button" role="tab" id="md-tab-13" aria-controls="deck-card-13" aria-selected="false" tabindex="-1" data-index="13" data-group="sw">
+          <span class="md-tab__no">14</span>
+          <span class="md-tab__title">This website</span>
+          <span class="md-tab__cat md-tab__cat--sw">Software</span>
+        </button></div>
+        <div class="deck" id="more-deck">
+          <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
         <article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="eng" data-layer="0" aria-hidden="false">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>5</span><p>IEC 61131-3 PLC systems</p></div><ul class="facts__list"><li>PC Worx (LD, FBD, IL)</li><li>Circuit schematic to commissioning</li></ul></div>
           <div class="deck-card__body">
@@ -2202,13 +2401,14 @@ html.music-on #viz { opacity: 1; }
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
         </article></div>
-        <div class="deck__bar">
-          <div class="deck__nav">
-            <button class="deck__btn" type="button" id="deck-prev" aria-label="Previous project">← <span>Previous</span></button>
-            <div class="deck__status" id="deck-status"><b>01</b><span>/ 14</span></div>
-            <button class="deck__btn" type="button" id="deck-next"><span>Next</span> →</button>
+          <div class="deck__bar">
+            <div class="deck__nav">
+              <button class="deck__btn" type="button" id="deck-prev" aria-label="Previous project">← <span>Previous</span></button>
+              <div class="deck__status" id="deck-status"><b>01</b><span>/ 14</span></div>
+              <button class="deck__btn" type="button" id="deck-next"><span>Next</span> →</button>
+            </div>
+            <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Quire" title="07 · Quire" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Manuscripta" title="08 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Vinyl Deck" title="09 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Job search pipeline" title="10 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Social media dashboard" title="11 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · Jabalpur Generic Meds" title="12 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · ChronoVerse" title="13 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="13" data-group="sw" aria-selected="false" aria-label="14 · This website" title="14 · This website" tabindex="-1"></button></div>
           </div>
-          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Quire" title="07 · Quire" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Manuscripta" title="08 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Vinyl Deck" title="09 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Job search pipeline" title="10 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Social media dashboard" title="11 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · Jabalpur Generic Meds" title="12 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · ChronoVerse" title="13 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="13" data-group="sw" aria-selected="false" aria-label="14 · This website" title="14 · This website" tabindex="-1"></button></div>
         </div>
       </div>
       <div class="more-foot">
@@ -2369,8 +2569,12 @@ const DATA = {
     allRepos:     {en:"All repositories on GitHub", de:"Alle Repositories auf GitHub"},
     moreFootNote: {en:"Selected public repositories, commercial work and university prototypes.", de:"Ausgewählte öffentliche Repositories, Praxisprojekte und Hochschulprototypen."},
     filterAll:    {en:"All", de:"Alle"},
+    viewLabel:    {en:"View mode", de:"Ansicht"},
+    viewDeck:     {en:"Cards", de:"Stapel"},
+    viewList:     {en:"List", de:"Liste"},
     showingMany:  {en:"{n} stacked cards · Flip ← →", de:"{n} Karten im Stapel · Blättern ← →"},
-    showingOne:   {en:"{n} project card", de:"{n} Projektkarte"},
+    showingList:  {en:"{n} projects · Select to inspect", de:"{n} Projekte · Zum Ansehen wählen"},
+    showingOne:   {en:"{n} project", de:"{n} Projekt"},
     prevShort:    {en:"Previous", de:"Zurück"},
     nextShort:    {en:"Next", de:"Weiter"},
     prev:         {en:"Previous project", de:"Vorheriges Projekt"},
@@ -2938,15 +3142,46 @@ const t = (o) => {
   return sanitize(val);
 };
 
-/* Stacked card deck controller for further projects (persists across EN/DE switches) */
+/* Stacked card deck + optional Master-Detail list controller (persists across EN/DE) */
 let moreFilter = "all";
 let moreIndex = 0;
+let moreView = "deck";
+let moreMobileMql = null;
 
 function getVisibleDeckCards(root) {
   return [...root.querySelectorAll(".deck-card")].filter(c => !c.hidden);
 }
 
-function layoutMoreDeck(dir = 0) {
+function getVisibleListTabs(root) {
+  return [...root.querySelectorAll(".md-tab")].filter(b => !b.hidden);
+}
+
+function syncMorePlacement() {
+  const root = document.getElementById("more-showcase");
+  if (!root) return;
+  const split = document.getElementById("more-split");
+  const list = document.getElementById("md-list");
+  const deck = document.getElementById("more-deck");
+  if (!split || !list || !deck) return;
+  const isMobile = window.matchMedia && window.matchMedia("(max-width: 820px)").matches;
+  const activeTab = list.querySelector(`.md-tab[data-index="${moreIndex}"]`);
+  if (moreView === "list" && isMobile && activeTab && !activeTab.hidden) {
+    activeTab.after(deck);
+  } else if (deck.parentElement !== split) {
+    split.append(deck);
+  }
+}
+
+function updateMoreCount(visCount) {
+  const countEl = document.getElementById("more-count");
+  if (!countEl) return;
+  const tpl = visCount === 1
+    ? t(DATA.ui.showingOne)
+    : t(moreView === "list" ? DATA.ui.showingList : DATA.ui.showingMany);
+  countEl.textContent = tpl.replace("{n}", String(visCount));
+}
+
+function layoutMoreDeck(dir = 0, focusTab = false) {
   const root = document.getElementById("more-showcase");
   if (!root) return;
   const deck = document.getElementById("more-deck");
@@ -2972,7 +3207,7 @@ function layoutMoreDeck(dir = 0) {
     if (d === 0) {
       c.setAttribute("data-layer", "0");
       c.setAttribute("aria-hidden", "false");
-      if (dir !== 0) {
+      if (dir !== 0 && moreView === "deck") {
         void c.offsetWidth;
         c.classList.add(dir > 0 ? "is-enter-next" : "is-enter-prev");
       }
@@ -2983,6 +3218,11 @@ function layoutMoreDeck(dir = 0) {
       c.setAttribute("data-layer", "back");
       c.setAttribute("aria-hidden", "true");
     }
+  });
+  root.querySelectorAll(".md-tab").forEach(tab => {
+    const active = Number(tab.dataset.index) === moreIndex;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
   });
   const pad2 = (n) => String(n).padStart(2, "0");
   const statusEl = document.getElementById("deck-status");
@@ -3003,9 +3243,14 @@ function layoutMoreDeck(dir = 0) {
       tk.tabIndex = active ? 0 : -1;
     });
   }
+  syncMorePlacement();
+  if (focusTab && moreView === "list") {
+    const activeTab = root.querySelector(`.md-tab[data-index="${moreIndex}"]`);
+    if (activeTab) activeTab.focus({ preventScroll: true });
+  }
 }
 
-function stepMoreDeck(delta) {
+function stepMoreDeck(delta, focusTab = false) {
   const root = document.getElementById("more-showcase");
   if (!root) return;
   const vis = getVisibleDeckCards(root);
@@ -3013,7 +3258,23 @@ function stepMoreDeck(delta) {
   const pos = vis.findIndex(c => Number(c.dataset.index) === moreIndex);
   const nextPos = (pos + delta + vis.length) % vis.length;
   moreIndex = Number(vis[nextPos].dataset.index);
-  layoutMoreDeck(delta >= 0 ? 1 : -1);
+  layoutMoreDeck(delta >= 0 ? 1 : -1, focusTab);
+}
+
+function applyMoreView(nextView) {
+  moreView = nextView === "list" ? "list" : "deck";
+  const root = document.getElementById("more-showcase");
+  if (!root) return;
+  root.classList.toggle("is-list", moreView === "list");
+  const list = document.getElementById("md-list");
+  if (list) list.hidden = moreView !== "list";
+  root.querySelectorAll(".more-view__btn").forEach(btn => {
+    const active = btn.dataset.view === moreView;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  updateMoreCount(getVisibleDeckCards(root).length);
+  layoutMoreDeck(0, false);
 }
 
 function applyMoreFilter(filterKey) {
@@ -3034,12 +3295,16 @@ function applyMoreFilter(filterKey) {
   root.querySelectorAll(".deck__tick").forEach(tk => {
     tk.hidden = !(moreFilter === "all" || tk.dataset.group === moreFilter);
   });
-  const countEl = document.getElementById("more-count");
-  if (countEl) {
-    const tpl = visCount === 1 ? t(DATA.ui.showingOne) : t(DATA.ui.showingMany);
-    countEl.textContent = tpl.replace("{n}", String(visCount));
-  }
-  layoutMoreDeck(0);
+  const visTabs = [];
+  root.querySelectorAll(".md-tab").forEach(tab => {
+    tab.classList.remove("is-last-vis");
+    const show = moreFilter === "all" || tab.dataset.group === moreFilter;
+    tab.hidden = !show;
+    if (show) visTabs.push(tab);
+  });
+  if (visTabs.length) visTabs[visTabs.length - 1].classList.add("is-last-vis");
+  updateMoreCount(visCount);
+  layoutMoreDeck(0, false);
 }
 
 function initMoreDeck() {
@@ -3048,6 +3313,41 @@ function initMoreDeck() {
   root.querySelectorAll(".more-filter").forEach(btn => {
     btn.addEventListener("click", () => applyMoreFilter(btn.dataset.filter));
   });
+  root.querySelectorAll(".more-view__btn").forEach(btn => {
+    btn.addEventListener("click", () => applyMoreView(btn.dataset.view));
+  });
+  root.querySelectorAll(".md-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      moreIndex = Number(tab.dataset.index);
+      layoutMoreDeck(0, false);
+    });
+  });
+  const list = document.getElementById("md-list");
+  if (list) {
+    list.addEventListener("keydown", (e) => {
+      if (moreView !== "list") return;
+      const visTabs = getVisibleListTabs(root);
+      if (!visTabs.length) return;
+      const pos = visTabs.findIndex(b => Number(b.dataset.index) === moreIndex);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        moreIndex = Number(visTabs[(pos + 1) % visTabs.length].dataset.index);
+        layoutMoreDeck(0, true);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moreIndex = Number(visTabs[(pos - 1 + visTabs.length) % visTabs.length].dataset.index);
+        layoutMoreDeck(0, true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        moreIndex = Number(visTabs[0].dataset.index);
+        layoutMoreDeck(0, true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        moreIndex = Number(visTabs[visTabs.length - 1].dataset.index);
+        layoutMoreDeck(0, true);
+      }
+    });
+  }
   const prevBtn = document.getElementById("deck-prev");
   const nextBtn = document.getElementById("deck-next");
   if (prevBtn) prevBtn.addEventListener("click", () => stepMoreDeck(-1));
@@ -3055,6 +3355,7 @@ function initMoreDeck() {
 
   root.querySelectorAll(".deck-card").forEach(card => {
     card.addEventListener("click", (e) => {
+      if (moreView !== "deck") return;
       const layer = card.getAttribute("data-layer");
       if (layer && layer !== "0" && layer !== "back") {
         e.preventDefault();
@@ -3096,11 +3397,17 @@ function initMoreDeck() {
   }
 
   root.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); stepMoreDeck(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1, false); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepMoreDeck(-1, false); }
   });
 
+  if (!moreMobileMql && window.matchMedia) {
+    moreMobileMql = window.matchMedia("(max-width: 820px)");
+    if (moreMobileMql.addEventListener) moreMobileMql.addEventListener("change", syncMorePlacement);
+  }
+
   applyMoreFilter(moreFilter);
+  applyMoreView(moreView);
 }
 
 /* Background visualizer: soft ribbons that follow the music (pixel bars in 8-bit) */
@@ -3398,22 +3705,37 @@ function render() {
           </div>
         </article>`;
   }).join("");
+  const listTabs = DATA.more.map((p, i) => `
+        <button class="md-tab${i === N - 1 ? " is-last-vis" : ""}" type="button" role="tab" id="md-tab-${i}" aria-controls="deck-card-${i}" aria-selected="${i === moreIndex}" tabindex="${i === moreIndex ? 0 : -1}" data-index="${i}" data-group="${p.group}">
+          <span class="md-tab__no">${pad2(i + 1)}</span>
+          <span class="md-tab__title">${t(p.t)}</span>
+          <span class="md-tab__cat md-tab__cat--${p.group}">${t(grp[p.group])}</span>
+        </button>`).join("");
   const ticks = DATA.more.map((p, i) => `<button class="deck__tick${i === moreIndex ? " active" : ""}" type="button" role="tab" data-index="${i}" data-group="${p.group}" aria-selected="${i === moreIndex}" aria-label="${pad2(i + 1)} · ${t(p.t)}" title="${pad2(i + 1)} · ${t(p.t)}" tabindex="${i === moreIndex ? 0 : -1}"></button>`).join("");
   const more = `
-    <div id="more-showcase">
+    <div id="more-showcase"${moreView === "list" ? ' class="is-list"' : ""}>
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="${t(DATA.ui.more)}">${filterTabs}</div>
-        <span class="more-count" id="more-count">${t(DATA.ui.showingMany).replace("{n}", String(N))}</span>
-      </div>
-      <div class="deck" id="more-deck">
-        <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${t(DATA.ui.more)}">${cards}</div>
-        <div class="deck__bar">
-          <div class="deck__nav">
-            <button class="deck__btn" type="button" id="deck-prev" aria-label="${t(DATA.ui.prev)}">← <span>${t(DATA.ui.prevShort)}</span></button>
-            <div class="deck__status" id="deck-status"><b>01</b><span>/ ${pad2(N)}</span></div>
-            <button class="deck__btn" type="button" id="deck-next"><span>${t(DATA.ui.nextShort)}</span> →</button>
+        <div class="more-head__right">
+          <span class="more-count" id="more-count">${t(DATA.ui.showingMany).replace("{n}", String(N))}</span>
+          <div class="more-view" role="group" aria-label="${t(DATA.ui.viewLabel)}">
+            <button class="more-view__btn${moreView === "deck" ? " active" : ""}" type="button" data-view="deck" aria-pressed="${moreView === "deck"}">${t(DATA.ui.viewDeck)}</button>
+            <button class="more-view__btn${moreView === "list" ? " active" : ""}" type="button" data-view="list" aria-pressed="${moreView === "list"}">${t(DATA.ui.viewList)}</button>
           </div>
-          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="${t(DATA.ui.jumpTo)}">${ticks}</div>
+        </div>
+      </div>
+      <div class="more-split" id="more-split">
+        <div class="md-list" id="md-list" role="tablist" aria-label="${t(DATA.ui.more)}"${moreView !== "list" ? " hidden" : ""}>${listTabs}</div>
+        <div class="deck" id="more-deck">
+          <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${t(DATA.ui.more)}">${cards}</div>
+          <div class="deck__bar">
+            <div class="deck__nav">
+              <button class="deck__btn" type="button" id="deck-prev" aria-label="${t(DATA.ui.prev)}">← <span>${t(DATA.ui.prevShort)}</span></button>
+              <div class="deck__status" id="deck-status"><b>01</b><span>/ ${pad2(N)}</span></div>
+              <button class="deck__btn" type="button" id="deck-next"><span>${t(DATA.ui.nextShort)}</span> →</button>
+            </div>
+            <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="${t(DATA.ui.jumpTo)}">${ticks}</div>
+          </div>
         </div>
       </div>
       <div class="more-foot">
@@ -3588,7 +3910,7 @@ function initObservers() {
   /* 1. Section heading & item fade-up */
   if (headingObs) headingObs.disconnect();
 
-  const targets = document.querySelectorAll(".sec-marker, .focus-item, .tl__item, .feat, .more-head, .deck, .skill-row");
+  const targets = document.querySelectorAll(".sec-marker, .focus-item, .tl__item, .feat, .more-head, .more-split, .skill-row");
   
   /* Assign stagger index per section (capped so long lists never stall) */
   const sectionMap = new Map();
