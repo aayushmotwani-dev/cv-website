@@ -2038,6 +2038,110 @@ html.music-on #viz { opacity: 1; }
 .deck-card[data-layer="3"] { opacity: 0.4; }
 .deck-card[data-layer="0"] { opacity: 1; }
 @media print { .is-stack > .stack-card { opacity: 1 !important; } .media-fit::before { display: none; } }
+
+/* ============================================================
+   SMOOTHER, NICER CARDS
+   ============================================================ */
+/* -- scrolling stacks: only cheap, GPU-friendly changes while you scroll -- */
+.is-stack > .stack-card {
+  background: var(--card) !important;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease !important;
+  will-change: scale, opacity;
+  backface-visibility: hidden;
+}
+:root.dark-theme .is-stack > .stack-card { background: var(--card) !important; }
+.is-stack > .stack-card > * { transition: none !important; }
+.is-stack > .stack-card {
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+    0 1px 2px rgba(40, 28, 16, 0.06),
+    0 24px 48px -30px rgba(40, 28, 16, 0.42);
+}
+:root.dark-theme .is-stack > .stack-card {
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 26px 50px -28px rgba(0,0,0,0.85);
+}
+@media (hover: hover) and (pointer: fine) {
+  .is-stack > .stack-card:hover {
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--rule)) !important;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+      0 2px 4px rgba(40, 28, 16, 0.07),
+      0 32px 60px -30px rgba(40, 28, 16, 0.5);
+  }
+  .feat-grid.is-stack .feat__media.media-fit img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .feat-grid.is-stack .feat:hover .feat__media.media-fit img { transform: scale(1.025); }
+}
+@media (max-width: 640px) {
+  .is-stack > .stack-card { border-radius: 14px; box-shadow: 0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset, 0 16px 30px -22px rgba(40, 28, 16, 0.4); }
+  :root.dark-theme .is-stack > .stack-card { box-shadow: 0 16px 30px -18px rgba(0,0,0,0.8); }
+}
+
+/* -- Cards view deck -- */
+.deck-card {
+  --deck-from: translate3d(16px, 11px, 0) scale(0.985) rotate(1.1deg);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.45s ease,
+    background-color 0.35s ease, border-color 0.25s ease, box-shadow 0.35s ease !important;
+}
+.deck-card.is-dragging { transition: none !important; cursor: grabbing; }
+.more-card { border-radius: 16px; }
+/* back cards: see-through without the costly blur */
+.deck-card:not([data-layer="0"]):not([data-layer="back"]) {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.deck-card[data-layer="0"] {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 60%, transparent) inset,
+    0 2px 4px rgba(44, 36, 29, 0.06),
+    0 26px 50px -26px rgba(44, 36, 29, 0.38);
+}
+:root.dark-theme .deck-card[data-layer="0"] { box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 28px 54px -24px rgba(0,0,0,0.85); }
+@media (hover: hover) and (pointer: fine) {
+  #more-showcase:not(.is-list) .deck-card[data-layer="0"]:not(.is-enter-next):not(.is-enter-prev):hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, #fff 60%, transparent) inset,
+      0 4px 8px rgba(44, 36, 29, 0.07),
+      0 34px 60px -26px rgba(44, 36, 29, 0.45);
+  }
+  :root.dark-theme #more-showcase:not(.is-list) .deck-card[data-layer="0"]:hover { box-shadow: 0 36px 64px -24px rgba(0,0,0,0.9); }
+  .deck-card[data-layer="0"] .media-fit img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .deck-card[data-layer="0"]:hover .media-fit img { transform: scale(1.03); }
+}
+/* new top card rises out of the stack, its content fades in just after */
+.deck-card.is-enter-next, .deck-card.is-enter-prev { animation: deckRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both !important; }
+.deck-card.is-enter-next > *, .deck-card.is-enter-prev > * { animation: deckContentIn 0.42s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes deckRise { from { transform: var(--deck-from); opacity: 0.85; } to { transform: none; opacity: 1; } }
+@keyframes deckContentIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+/* old top card is tossed aside (it starts from wherever your finger left it) */
+.deck-ghost {
+  position: absolute !important; top: 0; left: 0; z-index: 7; margin: 0;
+  pointer-events: none; transform-origin: 50% 100%;
+  box-shadow: 0 30px 60px -28px rgba(44, 36, 29, 0.45);
+}
+:root.dark-theme .deck-ghost { box-shadow: 0 30px 60px -24px rgba(0,0,0,0.85); }
+.deck-ghost.is-out-next { animation: deckTossNext 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.deck-ghost.is-out-prev { animation: deckTossPrev 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes deckTossNext { 45% { opacity: 0.3; } to { transform: translate3d(-15%, -3%, 0) rotate(-4deg) scale(0.95); opacity: 0; } }
+@keyframes deckTossPrev { 45% { opacity: 0.3; } to { transform: translate3d(15%, -3%, 0) rotate(4deg) scale(0.95); opacity: 0; } }
+@media (max-width: 820px) {
+  .deck-card { --deck-from: translate3d(0, 9px, 0) scale(0.972); }
+  @keyframes deckTossNext { to { transform: translate3d(-70%, 0, 0) rotate(-8deg); opacity: 0; } }
+  @keyframes deckTossPrev { to { transform: translate3d(70%, 0, 0) rotate(8deg); opacity: 0; } }
+}
+/* ticks under the deck slide smoothly */
+.deck__tick { transition: background-color 0.3s ease, flex-grow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease; }
+.theme-8bit .deck-ghost { border-radius: 0; box-shadow: 4px 4px 0 var(--shadow); }
+.theme-8bit .more-card, .theme-8bit .is-stack > .stack-card { border-radius: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .deck-card, .deck-card > * { transition: none !important; animation: none !important; }
+  .deck-ghost { display: none !important; }
+  .deck-card[data-layer="0"]:hover, .deck-card[data-layer="0"]:hover .media-fit img,
+  .feat-grid.is-stack .feat:hover .feat__media.media-fit img { transform: none !important; }
+}
+@media print { .deck-ghost { display: none !important; } }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2196,7 +2300,7 @@ html.music-on #viz { opacity: 1; }
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">03</span><span class="sec-sep"> / </span><span id="t-exp">Experience</span>
-        </h2><nav class="stack-index" data-key="exp" aria-label="Experience" style="--p: 0.000;"><a href="#exp-0" class=""><span class="stack-index__n">01</span><span class="stack-index__l">2Sync<small>Oct 2026 – present</small></span></a><a href="#exp-1"><span class="stack-index__n">02</span><span class="stack-index__l">Kellermann Lighting<small>Apr 2026 – present</small></span></a><a href="#exp-2"><span class="stack-index__n">03</span><span class="stack-index__l">FlyRank<small>Jul 2026 – Oct 2026</small></span></a><a href="#exp-3"><span class="stack-index__n">04</span><span class="stack-index__l">API<small>Apr 2025 – Mar 2026</small></span></a><a href="#exp-4"><span class="stack-index__n">05</span><span class="stack-index__l">MP Poorv Kshetra Vidyut Vitaran<small>Nov 2021 · 2 weeks</small></span></a><a href="#exp-5"><span class="stack-index__n">06</span><span class="stack-index__l">TSD<small>2020 – 2022 · Part-time</small></span></a><a href="#exp-6"><span class="stack-index__n">07</span><span class="stack-index__l">Techniker Krankenkasse<small>2018 – 2019</small></span></a></nav></div>
+        </h2><nav class="stack-index" data-key="exp" aria-label="Experience"><a href="#exp-0"><span class="stack-index__n">01</span><span class="stack-index__l">2Sync<small>Oct 2026 – present</small></span></a><a href="#exp-1"><span class="stack-index__n">02</span><span class="stack-index__l">Kellermann Lighting<small>Apr 2026 – present</small></span></a><a href="#exp-2"><span class="stack-index__n">03</span><span class="stack-index__l">FlyRank<small>Jul 2026 – Oct 2026</small></span></a><a href="#exp-3"><span class="stack-index__n">04</span><span class="stack-index__l">API<small>Apr 2025 – Mar 2026</small></span></a><a href="#exp-4"><span class="stack-index__n">05</span><span class="stack-index__l">MP Poorv Kshetra Vidyut Vitaran<small>Nov 2021 · 2 weeks</small></span></a><a href="#exp-5"><span class="stack-index__n">06</span><span class="stack-index__l">TSD<small>2020 – 2022 · Part-time</small></span></a><a href="#exp-6"><span class="stack-index__n">07</span><span class="stack-index__l">Techniker Krankenkasse<small>2018 – 2019</small></span></a></nav></div>
         <div class="sec-body">
           <div class="tl" id="experience-list">
     <span class="stack-anchor" id="exp-0" aria-hidden="true"></span>
@@ -2298,7 +2402,7 @@ html.music-on #viz { opacity: 1; }
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">04</span><span class="sec-sep"> / </span><span id="t-proj">Projects</span>
-        </h2><nav class="stack-index" data-key="feat" aria-label="Featured projects" style="--p: 0.000;"><a href="#feat-0" class=""><span class="stack-index__n">01</span><span class="stack-index__l">Fernblick</span></a><a href="#feat-1"><span class="stack-index__n">02</span><span class="stack-index__l">EnergieKlar</span></a><a href="#feat-2"><span class="stack-index__n">03</span><span class="stack-index__l">Take One</span></a><a href="#feat-3"><span class="stack-index__n">04</span><span class="stack-index__l">VR IMAX Theatre</span></a><a href="#feat-4"><span class="stack-index__n">05</span><span class="stack-index__l">FlyRank backend portfolio</span></a><a href="#more-showcase" class="stack-index__more"><span class="stack-index__n">+</span><span class="stack-index__l">Further projects</span></a></nav></div>
+        </h2><nav class="stack-index" data-key="feat" aria-label="Featured projects"><a href="#feat-0"><span class="stack-index__n">01</span><span class="stack-index__l">Fernblick</span></a><a href="#feat-1"><span class="stack-index__n">02</span><span class="stack-index__l">EnergieKlar</span></a><a href="#feat-2"><span class="stack-index__n">03</span><span class="stack-index__l">Take One</span></a><a href="#feat-3"><span class="stack-index__n">04</span><span class="stack-index__l">VR IMAX Theatre</span></a><a href="#feat-4"><span class="stack-index__n">05</span><span class="stack-index__l">FlyRank backend portfolio</span></a><a href="#more-showcase" class="stack-index__more"><span class="stack-index__n">+</span><span class="stack-index__l">Further projects</span></a></nav></div>
         <div class="sec-body">
           <div id="projects-list">
     <div class="proj-label">Featured projects</div>
@@ -2717,7 +2821,7 @@ html.music-on #viz { opacity: 1; }
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">05</span><span class="sec-sep"> / </span><span id="t-edu">Education</span>
-        </h2><nav class="stack-index" data-key="edu" aria-label="Education" style="--p: 0.000;"><a href="#edu-0" class=""><span class="stack-index__n">01</span><span class="stack-index__l">RWTH Aachen<small>M.Sc. Computer Engineering</small></span></a><a href="#edu-1"><span class="stack-index__n">02</span><span class="stack-index__l">FH Aachen<small>B.Eng. Electrical Engineering</small></span></a></nav></div>
+        </h2><nav class="stack-index" data-key="edu" aria-label="Education"><a href="#edu-0"><span class="stack-index__n">01</span><span class="stack-index__l">RWTH Aachen<small>M.Sc. Computer Engineering</small></span></a><a href="#edu-1"><span class="stack-index__n">02</span><span class="stack-index__l">FH Aachen<small>B.Eng. Electrical Engineering</small></span></a></nav></div>
         <div class="sec-body">
           <div class="tl" id="education-list">
     <span class="stack-anchor" id="edu-0" aria-hidden="true"></span>
@@ -2825,6 +2929,9 @@ html.music-on #viz { opacity: 1; }
       </div>
     </section>
 
+  
+  
+  
   
   
   
@@ -3473,6 +3580,22 @@ function updateMoreCount(visCount) {
   countEl.textContent = tpl.replace("{n}", String(visCount));
 }
 
+function makeDeckGhost(card) {
+  const r = card.getBoundingClientRect();
+  const g = card.cloneNode(true);
+  g.removeAttribute("id");
+  g.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+  g.querySelectorAll("a, button, [tabindex]").forEach(n => n.setAttribute("tabindex", "-1"));
+  g.classList.remove("deck-card", "is-enter-next", "is-enter-prev", "is-dragging");
+  g.removeAttribute("data-layer");
+  g.removeAttribute("data-index");
+  g.classList.add("deck-ghost");
+  g.setAttribute("aria-hidden", "true");
+  g.style.width = card.offsetWidth + "px";
+  g.style.height = r.height ? card.offsetHeight + "px" : "";
+  return g;
+}
+
 function layoutMoreDeck(dir = 0, focusTab = false) {
   const root = document.getElementById("more-showcase");
   if (!root) return;
@@ -3487,6 +3610,18 @@ function layoutMoreDeck(dir = 0, focusTab = false) {
   }
   const N = vis.length;
   if (deck) deck.classList.toggle("is-single", N <= 1);
+  const stage = document.getElementById("deck-stage");
+  const motionOK = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const oldTop = stage ? stage.querySelector('.deck-card[data-layer="0"]') : null;
+  const animate = dir !== 0 && moreView === "deck" && stage && motionOK && oldTop && Number(oldTop.dataset.index) !== moreIndex;
+  let ghost = null, fromH = 0;
+  if (stage) {
+    fromH = stage.getBoundingClientRect().height;
+    clearTimeout(stage._hT);
+    stage.style.transition = ""; stage.style.height = "";
+  }
+  if (animate) ghost = makeDeckGhost(oldTop);
+  allCards.forEach(c => { c.style.transform = ""; c.classList.remove("is-dragging"); });
   allCards.forEach(c => {
     c.classList.remove("is-enter-next", "is-enter-prev");
     if (c.hidden) {
@@ -3536,6 +3671,22 @@ function layoutMoreDeck(dir = 0, focusTab = false) {
     });
   }
   syncMorePlacement();
+  if (animate) {
+    stage.querySelectorAll(".deck-ghost").forEach(g => g.remove());
+    ghost.classList.add(dir > 0 ? "is-out-next" : "is-out-prev");
+    stage.appendChild(ghost);
+    const drop = () => ghost.remove();
+    ghost.addEventListener("animationend", drop, { once: true });
+    setTimeout(drop, 900);
+    const toH = stage.getBoundingClientRect().height;
+    if (Math.abs(toH - fromH) > 2) {
+      stage.style.height = fromH + "px";
+      void stage.offsetHeight;
+      stage.style.transition = "height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
+      stage.style.height = toH + "px";
+      stage._hT = setTimeout(() => { stage.style.transition = ""; stage.style.height = ""; }, 540);
+    }
+  }
   if (focusTab && moreView === "list") {
     const activeTab = root.querySelector(`.md-tab[data-index="${moreIndex}"]`);
     if (activeTab) activeTab.focus({ preventScroll: true });
@@ -3671,22 +3822,44 @@ function initMoreDeck() {
 
   const stage = document.getElementById("deck-stage");
   if (stage) {
-    let sx = 0, sy = 0;
+    let sx = 0, sy = 0, dx = 0, dragging = false, top = null;
     stage.addEventListener("touchstart", (e) => {
-      if (e.changedTouches && e.changedTouches[0]) {
-        sx = e.changedTouches[0].clientX;
-        sy = e.changedTouches[0].clientY;
-      }
+      const t0 = e.changedTouches && e.changedTouches[0];
+      if (!t0) return;
+      sx = t0.clientX; sy = t0.clientY; dx = 0; dragging = false;
+      top = moreView === "deck" ? stage.querySelector('.deck-card[data-layer="0"]') : null;
     }, { passive: true });
-    stage.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        stepMoreDeck(dx < 0 ? 1 : -1);
+    stage.addEventListener("touchmove", (e) => {
+      const t0 = e.changedTouches && e.changedTouches[0];
+      if (!t0 || !top) return;
+      dx = t0.clientX - sx;
+      const dy = t0.clientY - sy;
+      if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        dragging = true; top.classList.add("is-dragging");
       }
+      if (dragging) top.style.transform = `translate3d(${dx.toFixed(1)}px, ${(Math.abs(dx) * 0.03).toFixed(1)}px, 0) rotate(${(dx * 0.02).toFixed(2)}deg)`;
     }, { passive: true });
+    const endTouch = (e) => {
+      const t0 = e.changedTouches && e.changedTouches[0];
+      if (t0) dx = t0.clientX - sx;
+      const dy = t0 ? t0.clientY - sy : 0;
+      const card = top; top = null;
+      if (dragging && card) {
+        dragging = false;
+        card.classList.remove("is-dragging");
+        if (e.type === "touchend" && Math.abs(dx) >= 60) { stepMoreDeck(dx < 0 ? 1 : -1); return; }
+        card.style.transform = "";
+        return;
+      }
+      if (e.type === "touchend" && Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) stepMoreDeck(dx < 0 ? 1 : -1);
+    };
+    stage.addEventListener("touchend", endTouch, { passive: true });
+    stage.addEventListener("touchcancel", endTouch, { passive: true });
   }
+  root.addEventListener("animationend", (e) => {
+    const el = e.target;
+    if (el.classList && el.classList.contains("deck-card")) el.classList.remove("is-enter-next", "is-enter-prev");
+  });
 
   root.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1, false); }
@@ -3980,43 +4153,57 @@ function layoutStacks() {
   });
   updateStacks();
 }
+function stackSet(el, key, val, apply) {
+  if (el["_s_" + key] === val) return;
+  el["_s_" + key] = val;
+  apply(val);
+}
 function updateStacks() {
   stackRaf = 0;
   const vh = window.innerHeight;
+  const navEl = document.querySelector(".nav");
+  const navB = navEl ? navEl.offsetHeight : 60;
+  /* reads first, for every section, so the browser lays the page out only once */
+  const work = [];
   stackContainers().forEach(c => {
-    const prog = c.cards.map(card => {
-      const st = parseFloat(card.style.top) || 0;
-      const r = card.getBoundingClientRect();
-      return Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - st)));
+    const box = c.el.getBoundingClientRect();
+    if (box.bottom < -vh || box.top > vh * 2) return;
+    work.push({
+      c,
+      rects: c.cards.map(card => card.getBoundingClientRect()),
+      tops: c.cards.map(card => parseFloat(card.style.top) || 0),
+      hs: c.cards.map(card => card.offsetHeight)
     });
+  });
+  /* then writes, only where a value changed */
+  work.forEach(({ c, rects, tops, hs }) => {
+    const prog = rects.map((r, i) => Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - tops[i]))));
     let active = 0;
-    const rects = c.cards.map(card => card.getBoundingClientRect());
     c.cards.forEach((card, i) => {
       let d = 0;
       for (let j = i + 1; j < c.cards.length; j++) d += prog[j];
       d = Math.min(d, 3);
-      card.style.setProperty("--d", d.toFixed(3));
       if (prog[i] >= 0.999) active = i;
-      /* hide whatever of this card would stick out below the card covering it */
-      const h = card.offsetHeight;
+      const h = hs[i];
       const next = rects[i + 1];
-      let o = 1;
+      let o = 1, clip = "";
       if (next) {
         const sc = Math.max(0.5, 1 - d * 0.035);
         const cut = (next.top - rects[i].top) / sc + 16;
-        card.style.clipPath = cut < h ? `inset(0 0 ${Math.max(0, h - cut).toFixed(1)}px 0 round 14px)` : "";
-        const navB = (document.querySelector(".nav") || { offsetHeight: 60 }).offsetHeight;
+        if (cut < h) clip = `inset(0 0 ${Math.max(0, h - cut).toFixed(1)}px 0 round 14px)`;
         const vis = next.top - Math.max(rects[i].top, navB);
         if (next.top < rects[i].bottom) o = Math.max(0, Math.min(1, (vis - 40) / 70));
       }
-      card.style.setProperty("--o", o.toFixed(3));
+      stackSet(card, "d", d.toFixed(3), v => card.style.setProperty("--d", v));
+      stackSet(card, "o", o.toFixed(3), v => card.style.setProperty("--o", v));
+      stackSet(card, "clip", clip, v => { card.style.clipPath = v; });
     });
     const idx = document.querySelector(`.stack-index[data-key="${c.key}"]`);
     if (idx) {
       idx.querySelectorAll("a").forEach((a, i) => a.classList.toggle("active", i === active));
       const n = c.cards.length;
       const p = n > 1 ? (active + Math.min(1, prog[active + 1] || 0)) / (n - 1) : 1;
-      idx.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+      stackSet(idx, "p", Math.max(0, Math.min(1, p)).toFixed(3), v => idx.style.setProperty("--p", v));
     }
   });
 }
