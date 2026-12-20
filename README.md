@@ -13,7 +13,8 @@ Welcome to the repository for my personal CV and portfolio website. This is a hi
   - 📄 **Paper**: A clean, light mode with high readability.
   - 🖋️ **Ink**: A sleek, dark mode with reduced eye strain.
   - 👾 **8-Bit**: A fun, retro-inspired mode with pixelated fonts and CRT-style scanlines.
-- **Bilingual Support (EN/DE)**: Seamlessly toggle between English and German translations for all content.
+- **Bilingual Support (EN/DE)**: Opens in the visitor's browser language (German or English, English as fallback) and remembers a manual switch.
+- **Featured Projects**: Six project cards with screenshots or key facts, problem and solution, and live demo and code links, plus a compact list of further projects.
 - **Interactive Screensaver**: A screensaver that activates after a period of inactivity, written in vanilla JavaScript and CSS.
 - **Background Music Player**: Integrated lo-fi BGM with a custom toggle for a more immersive browsing experience.
 - **Responsive Layout**: Carefully tuned for all device sizes, featuring a custom mobile navigation overlay and optimized touch-based dimming interactions.
@@ -30,6 +31,7 @@ This project was built intentionally without heavy frameworks to ensure lightnin
 ## 📂 Project Structure
 
 - `index.html`: The core file containing all structure, inline styles, and logic.
+- `img/`: Project screenshots (WebP), taken from the project repositories.
 - `bgm.mp3`: Background music track.
 - `vercel.json`: Security headers (CSP, HSTS, X-Frame-Options and others).
 - `press-start-2p.woff2`: Custom pixel font for the 8-Bit mode.
