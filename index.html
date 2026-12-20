@@ -1263,7 +1263,7 @@ html.is-transitioning .noise-overlay {
 
 .more-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 12px 16px; margin-bottom: 18px;
+  gap: 12px 16px; margin-bottom: 20px;
 }
 .more-filters {
   display: flex; flex-wrap: wrap; gap: 8px;
@@ -1285,63 +1285,97 @@ html.is-transitioning .noise-overlay {
   text-transform: uppercase; color: var(--muted);
 }
 
-/* Split Master-Detail index */
-.md-split {
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 20px; align-items: start;
+/* Stacked card deck */
+.deck { max-width: 820px; }
+.deck__stage {
+  position: relative;
+  margin: 4px 44px 32px 0;
+  outline: none;
+  touch-action: pan-y;
 }
-.md-list {
-  display: flex; flex-direction: column; min-width: 0;
-  background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
-  overflow: hidden;
+.deck.is-single .deck__stage { margin-right: 0; margin-bottom: 0; }
+.deck__stage:focus-visible .deck-card[data-layer="0"] {
+  outline: 2px solid var(--accent); outline-offset: 3px;
 }
-.md-tab {
-  appearance: none; -webkit-appearance: none;
-  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px;
-  width: 100%; padding: 10px 14px; text-align: left;
-  background: transparent; border: 0; border-bottom: 1px solid var(--rule);
-  font: inherit; color: var(--ink); cursor: pointer;
-  transition: background 0.18s ease, box-shadow 0.18s ease;
-}
-.md-tab.is-last-vis:last-child { border-bottom: 0; }
-.md-tab[hidden] { display: none !important; }
-@media (hover: hover) {
-  .md-tab:hover { background: color-mix(in srgb, var(--ink) 4%, var(--card)); }
-}
-.md-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.md-tab[aria-selected="true"] {
-  background: color-mix(in srgb, var(--accent) 8%, var(--card));
-  box-shadow: inset 3px 0 0 var(--accent);
-}
-.md-tab__no {
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em;
-  color: var(--muted); font-variant-numeric: tabular-nums;
-}
-.md-tab[aria-selected="true"] .md-tab__no { color: var(--accent); font-weight: 500; }
-.md-tab__title {
-  font-family: var(--sans); font-size: 0.87rem; font-weight: 500; line-height: 1.32;
-  color: var(--ink); min-width: 0;
-}
-.md-tab[aria-selected="true"] .md-tab__title { font-weight: 600; }
-.md-detail { position: sticky; top: 82px; min-width: 0; }
 .more-card {
   display: flex; flex-direction: column;
-  background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
-  padding: 24px 24px 20px;
-  transition: border-color 0.22s ease;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 26px 26px 22px;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background 0.28s ease, border-color 0.22s ease, box-shadow 0.28s ease;
 }
-.more-card[hidden] { display: none !important; }
-.more-card:not([hidden]) { animation: mdFadeIn 0.2s ease both; }
-@keyframes mdFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.deck-card {
+  transform-origin: center center;
+  will-change: transform;
+}
+.deck-card[hidden] { display: none !important; }
+.deck-card[data-layer="0"] {
+  position: relative; z-index: 5;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.45) inset, 0 20px 42px -22px rgba(44, 36, 29, 0.30);
+}
+:root.dark-theme .deck-card[data-layer="0"] {
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.75);
+}
+.deck-card:not([data-layer="0"]) {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.deck-card:not([data-layer="0"]) > * {
+  opacity: 0; pointer-events: none; user-select: none;
+}
+.deck-card[data-layer="1"],
+.deck-card[data-layer="2"],
+.deck-card[data-layer="3"] {
+  cursor: pointer;
+}
+.deck-card[data-layer="1"] {
+  z-index: 4;
+  transform: translate3d(16px, 11px, 0) scale(0.985) rotate(1.1deg);
+  background: color-mix(in srgb, var(--paper) 84%, var(--ink) 7%);
+  box-shadow: 0 14px 30px -18px rgba(44, 36, 29, 0.24);
+}
+.deck-card[data-layer="2"] {
+  z-index: 3;
+  transform: translate3d(30px, 21px, 0) scale(0.968) rotate(-0.85deg);
+  background: color-mix(in srgb, var(--paper) 76%, var(--ink) 12%);
+  box-shadow: 0 12px 26px -18px rgba(44, 36, 29, 0.20);
+}
+.deck-card[data-layer="3"] {
+  z-index: 2;
+  transform: translate3d(42px, 30px, 0) scale(0.95) rotate(0.6deg);
+  background: color-mix(in srgb, var(--paper) 68%, var(--ink) 17%);
+}
+:root.dark-theme .deck-card[data-layer="1"] { background: color-mix(in srgb, var(--card) 86%, #000 14%); }
+:root.dark-theme .deck-card[data-layer="2"] { background: color-mix(in srgb, var(--card) 74%, #000 26%); }
+:root.dark-theme .deck-card[data-layer="3"] { background: color-mix(in srgb, var(--card) 62%, #000 38%); }
+@media (hover: hover) {
+  .deck-card[data-layer="1"]:hover {
+    border-color: var(--ink-2);
+    transform: translate3d(20px, 9px, 0) scale(0.988) rotate(1.5deg);
+  }
+}
+.deck-card[data-layer="back"] {
+  z-index: 1; opacity: 0; pointer-events: none; visibility: hidden;
+  transform: translate3d(44px, 32px, 0) scale(0.94);
+}
+.deck-card.is-enter-next { animation: deckEnterNext 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.deck-card.is-enter-prev { animation: deckEnterPrev 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes deckEnterNext {
+  from { opacity: 0.45; transform: translate3d(24px, 8px, 0) scale(0.97) rotate(1.4deg); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+@keyframes deckEnterPrev {
+  from { opacity: 0.45; transform: translate3d(-26px, 6px, 0) scale(0.97) rotate(-1.5deg); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .more-card:not([hidden]) { animation: none; }
+  .more-card { transition: none; }
+  .deck-card.is-enter-next, .deck-card.is-enter-prev { animation: none; }
 }
 .more-card__top {
   display: flex; align-items: center; justify-content: space-between;
   gap: 8px 12px; flex-wrap: wrap; margin-bottom: 14px;
 }
 .more-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
-.more-card__cat, .md-tab__cat {
+.more-card__cat {
   --cat-col: var(--ink-2);
   display: inline-flex; align-items: center;
   padding: 3px 9px; border-radius: 4px;
@@ -1351,12 +1385,11 @@ html.is-transitioning .noise-overlay {
   background: color-mix(in srgb, var(--cat-col) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--cat-col) 28%, var(--rule));
 }
-.md-tab__cat { padding: 2px 7px; font-size: 0.58rem; letter-spacing: 0.05em; white-space: nowrap; }
-.more-card__cat--eng, .md-tab__cat--eng { --cat-col: var(--accent); }
-.more-card__cat--xr,  .md-tab__cat--xr  { --cat-col: #1F5D63; }
-:root.dark-theme .more-card__cat--xr, :root.dark-theme .md-tab__cat--xr { --cat-col: #6EC6CC; }
-:root.theme-8bit .more-card__cat--xr, :root.theme-8bit .md-tab__cat--xr { --cat-col: #295E59; }
-:root.dark-theme.theme-8bit .more-card__cat--xr, :root.dark-theme.theme-8bit .md-tab__cat--xr { --cat-col: #4ecdc4; }
+.more-card__cat--eng { --cat-col: var(--accent); }
+.more-card__cat--xr  { --cat-col: #1F5D63; }
+:root.dark-theme .more-card__cat--xr { --cat-col: #6EC6CC; }
+:root.theme-8bit .more-card__cat--xr { --cat-col: #295E59; }
+:root.dark-theme.theme-8bit .more-card__cat--xr { --cat-col: #4ecdc4; }
 .more-card__ctx {
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--muted);
@@ -1366,11 +1399,11 @@ html.is-transitioning .noise-overlay {
   color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .mini__t {
-  font-family: var(--serif); font-size: 1.4rem; font-weight: 500; line-height: 1.2;
+  font-family: var(--serif); font-size: 1.48rem; font-weight: 500; line-height: 1.18;
   letter-spacing: -0.015em; color: var(--ink); margin-bottom: 10px;
 }
 .mini__d {
-  font-size: 0.95rem; line-height: 1.62; color: var(--ink-2); margin-bottom: 16px;
+  font-size: 0.96rem; line-height: 1.64; color: var(--ink-2); margin-bottom: 18px;
 }
 .more-card .mini__stack {
   margin-top: auto; padding-top: 4px; font-size: 0.72rem; line-height: 1.5;
@@ -1381,16 +1414,47 @@ html.is-transitioning .noise-overlay {
   margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule);
 }
 .more-card__foot .links { margin-top: 0; }
-.md-stepper { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
-.md-step {
-  width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule);
-  background: transparent; color: var(--ink); font-size: 1.05rem; line-height: 1;
-  display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: background 0.18s, color 0.18s, border-color 0.18s;
+
+/* Deck back / forth bar & jump progress ticks */
+.deck__bar {
+  margin-top: 18px; display: flex; flex-direction: column; gap: 10px;
 }
-.md-step:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.deck__nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.deck__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase;
+  cursor: pointer; transition: border-color 0.18s, background 0.18s, color 0.18s, opacity 0.18s;
+}
+.deck__btn:hover:not(:disabled) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.deck__btn:disabled { opacity: 0.38; cursor: default; }
+.deck__status {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.08em;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.deck__status b { font-size: 0.94rem; font-weight: 500; color: var(--ink); }
+.deck__ticks {
+  display: flex; align-items: center; gap: 5px; width: 100%;
+}
+.deck__ticks[hidden] { display: none !important; }
+.deck__tick {
+  flex: 1; max-width: 42px; padding: 9px 0; background: transparent; border: 0;
+  cursor: pointer; display: flex; align-items: center;
+}
+.deck__tick::before {
+  content: ""; display: block; width: 100%; height: 4px; border-radius: 999px;
+  background: var(--rule); transition: background 0.2s, height 0.2s, transform 0.2s;
+}
+.deck__tick:hover::before { background: var(--ink-2); }
+.deck__tick.active { flex: 2.1; max-width: 68px; }
+.deck__tick.active::before { background: var(--accent); height: 5px; }
+
 .more-foot {
-  margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule);
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 10px 20px;
 }
@@ -1409,25 +1473,23 @@ html.is-transitioning .noise-overlay {
 .tl__list li { color: var(--ink); opacity: 0.88; }
 
 /* --- 8-bit compatibility --- */
-.theme-8bit .feat, .theme-8bit .md-list, .theme-8bit .md-detail .more-card, .theme-8bit .hero__mark {
+.theme-8bit .feat, .theme-8bit .deck-card, .theme-8bit .hero__mark {
   border-radius: 8px !important; border: 2px solid var(--border) !important;
   box-shadow: 4px 4px 0 var(--shadow) !important; transition: none !important;
 }
-.theme-8bit .md-list .md-tab {
-  border: 0 !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 32%, transparent) !important;
-  border-radius: 0 !important; box-shadow: none !important;
-  font-family: var(--sans); line-height: 1.32;
-}
-.theme-8bit .md-list .md-tab.is-last-vis:last-child { border-bottom: 0 !important; }
-.theme-8bit .md-list .md-tab:active { transform: none !important; box-shadow: none !important; }
-.theme-8bit .md-list .md-tab[aria-selected="true"] {
-  background: color-mix(in srgb, var(--accent) 14%, var(--card)) !important;
-  box-shadow: inset 4px 0 0 var(--accent) !important;
+.theme-8bit .deck-card[data-layer="1"],
+.theme-8bit .deck-card[data-layer="2"],
+.theme-8bit .deck-card[data-layer="3"] {
+  box-shadow: 3px 3px 0 var(--shadow) !important;
 }
 .theme-8bit .more-filter { font-size: 0.64rem; padding: 6px 10px; box-shadow: 3px 3px 0 var(--shadow) !important; }
-.theme-8bit .md-step { box-shadow: 2px 2px 0 var(--shadow) !important; border-radius: 6px !important; }
-.theme-8bit .more-card__cat, .theme-8bit .md-tab__cat { border-radius: 4px; }
+.theme-8bit .deck__btn { font-size: 0.66rem; padding: 8px 12px; box-shadow: 3px 3px 0 var(--shadow) !important; }
+.theme-8bit .deck__tick {
+  border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important;
+}
+.theme-8bit .deck__tick:active { transform: none !important; box-shadow: none !important; }
+.theme-8bit .deck__tick::before { border-radius: 2px; }
+.theme-8bit .more-card__cat { border-radius: 4px; }
 .theme-8bit .feat__media img { image-rendering: pixelated; }
 .theme-8bit .feat__t, .theme-8bit .mini__t { font-family: 'PixelUI', monospace; font-size: 0.88rem; line-height: 1.6; font-style: normal; }
 
@@ -1479,26 +1541,14 @@ html.is-transitioning .noise-overlay {
   .theme-8bit .hero__grid .hero__name { font-size: clamp(1.5rem, 6.4vw, 2.7rem); }
   .hero__visual { justify-self: center; max-width: 440px; margin-top: 8px; }
 }
-@media (max-width: 820px) {
-  .md-split { grid-template-columns: 1fr; gap: 14px; }
-  .md-detail { position: static; }
-  .md-list .md-detail {
-    padding: 12px; border-bottom: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--accent) 4%, var(--paper));
-  }
-  .md-list .md-detail.is-at-end { border-bottom: 0; }
-  .md-list .md-detail .more-card { padding: 16px 16px 14px; }
-  .theme-8bit .md-list .md-detail {
-    border-bottom: 2px solid var(--border); padding: 10px;
-  }
-  .theme-8bit .md-list .md-detail.is-at-end { border-bottom: 0; }
-}
-@media (max-width: 520px) {
-  .md-tab { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 8px; padding: 10px 12px; }
-  .md-tab__cat { grid-column: 2; justify-self: start; }
-  .mini__t { font-size: 1.24rem; }
-}
 @media (max-width: 640px) {
+  .deck__stage { margin: 2px 0 26px; }
+  .deck-card[data-layer="1"] { transform: translate3d(0, 9px, 0) scale(0.972); }
+  .deck-card[data-layer="2"] { transform: translate3d(0, 17px, 0) scale(0.944); }
+  .deck-card[data-layer="3"] { transform: translate3d(0, 24px, 0) scale(0.916); }
+  .deck-card[data-layer="back"] { transform: translate3d(0, 24px, 0) scale(0.9); }
+  .more-card { padding: 19px 18px 17px; }
+  .mini__t { font-size: 1.24rem; }
   .hero__grid .hero__btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .hero__grid .hero__btns .btn { width: 100%; padding: 12px 10px; text-align: center; min-width: 0; }
   .hero__grid .hero__btns .btn--primary { grid-column: 1 / -1; }
@@ -1510,6 +1560,8 @@ html.is-transitioning .noise-overlay {
   .proj-label--more { margin-top: 48px; }
 }
 @media (max-width: 480px) {
+  .deck__btn { padding: 8px 12px; font-size: 0.68rem; }
+  .theme-8bit .deck__btn { padding: 7px 10px; font-size: 0.58rem; gap: 5px; }
   .hero__visual { max-width: 340px; }
   .plate--p2 { display: none; }
   .plate--photo { width: 66%; right: 6%; }
@@ -1547,8 +1599,7 @@ html.is-transitioning .noise-overlay {
   }
   .all-repos { border-bottom: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 1px; background-origin: content-box; background-clip: content-box; }
   .more-filter { min-height: 40px; }
-  .md-tab { min-height: 44px; }
-  .md-step { width: 38px; height: 38px; }
+  .deck__btn { min-height: 42px; }
   .nav__right .theme-switch button, .nav__right .lang button { min-height: 36px; min-width: 40px; }
   .nav__name { display: inline-flex; align-items: center; min-height: 44px; }
   .nav__links a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -1562,11 +1613,13 @@ html.is-transitioning .noise-overlay {
   .feat, .more-card { break-inside: avoid; }
   .feat__media { display: none; }
   .feat-grid { grid-template-columns: 1fr; }
-  .more-head, .md-tab, .md-stepper { display: none !important; }
-  .md-split { display: block; }
-  .md-list { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
-  .md-detail, .md-list .md-detail { position: static !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
-  .more-card[hidden] { display: flex !important; margin-bottom: 14px; }
+  .more-head, .deck__bar { display: none !important; }
+  .deck__stage { margin: 0 !important; }
+  .deck-card, .deck-card[hidden] {
+    display: flex !important; position: static !important; opacity: 1 !important; visibility: visible !important;
+    transform: none !important; box-shadow: none !important; margin-bottom: 14px;
+  }
+  .deck-card:not([data-layer="0"]) > * { opacity: 1 !important; }
 }
 
 /* ============================================================
@@ -1883,77 +1936,11 @@ html.music-on #viz { opacity: 1; }
     <div id="more-showcase">
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">13</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR & Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">8</span></button></div>
-        <span class="more-count" id="more-count">13 projects · Select to inspect</span>
+        <span class="more-count" id="more-count">13 stacked cards · Flip ← →</span>
       </div>
-      <div class="md-split">
-        <div class="md-list" role="tablist" aria-label="Further projects">
-        <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="md-panel-0" aria-selected="true" tabindex="0" data-index="0" data-group="eng">
-          <span class="md-tab__no">01</span>
-          <span class="md-tab__title">Five PLC automation projects</span>
-          <span class="md-tab__cat md-tab__cat--eng">PLC Automation</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-1" aria-controls="md-panel-1" aria-selected="false" tabindex="-1" data-index="1" data-group="xr">
-          <span class="md-tab__no">02</span>
-          <span class="md-tab__title">Offline video pipeline</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-2" aria-controls="md-panel-2" aria-selected="false" tabindex="-1" data-index="2" data-group="xr">
-          <span class="md-tab__no">03</span>
-          <span class="md-tab__title">Acoustic Virtual Reality lab</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-3" aria-controls="md-panel-3" aria-selected="false" tabindex="-1" data-index="3" data-group="xr">
-          <span class="md-tab__no">04</span>
-          <span class="md-tab__title">Spatial Rift Lab</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-4" aria-controls="md-panel-4" aria-selected="false" tabindex="-1" data-index="4" data-group="xr">
-          <span class="md-tab__no">05</span>
-          <span class="md-tab__title">Redline Renegades</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR & Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-5" aria-controls="md-panel-5" aria-selected="false" tabindex="-1" data-index="5" data-group="sw">
-          <span class="md-tab__no">06</span>
-          <span class="md-tab__title">Kellermann Content Studio</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-6" aria-controls="md-panel-6" aria-selected="false" tabindex="-1" data-index="6" data-group="sw">
-          <span class="md-tab__no">07</span>
-          <span class="md-tab__title">Manuscripta</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-7" aria-controls="md-panel-7" aria-selected="false" tabindex="-1" data-index="7" data-group="sw">
-          <span class="md-tab__no">08</span>
-          <span class="md-tab__title">Vinyl Deck</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-8" aria-controls="md-panel-8" aria-selected="false" tabindex="-1" data-index="8" data-group="sw">
-          <span class="md-tab__no">09</span>
-          <span class="md-tab__title">Job search pipeline</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-9" aria-controls="md-panel-9" aria-selected="false" tabindex="-1" data-index="9" data-group="sw">
-          <span class="md-tab__no">10</span>
-          <span class="md-tab__title">Social media dashboard</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-10" aria-controls="md-panel-10" aria-selected="false" tabindex="-1" data-index="10" data-group="sw">
-          <span class="md-tab__no">11</span>
-          <span class="md-tab__title">Jabalpur Generic Meds</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-11" aria-controls="md-panel-11" aria-selected="false" tabindex="-1" data-index="11" data-group="sw">
-          <span class="md-tab__no">12</span>
-          <span class="md-tab__title">ChronoVerse</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab is-last-vis" type="button" role="tab" id="md-tab-12" aria-controls="md-panel-12" aria-selected="false" tabindex="-1" data-index="12" data-group="sw">
-          <span class="md-tab__no">13</span>
-          <span class="md-tab__title">This website</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button></div>
-        <div class="md-detail">
-        <article class="mini more-card" role="tabpanel" id="md-panel-0" aria-labelledby="md-tab-0" data-index="0" data-group="eng">
+      <div class="deck" id="more-deck">
+        <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
+        <article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="eng" data-layer="0" aria-hidden="false">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--eng">PLC Automation</span>
@@ -1964,15 +1951,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Five PLC automation projects</h4>
           <p class="mini__d">Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model — taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.</p>
           <div class="mini__stack">IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink</div>
-          <div class="more-card__foot">
-            <div class="links"><span class="links__note">University lab project · No public repository</span></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><span class="links__note">University lab project · No public repository</span></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-1" aria-labelledby="md-tab-1" data-index="1" data-group="xr" hidden>
+        <article class="mini more-card deck-card" id="deck-card-1" data-index="1" data-group="xr" data-layer="1" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--xr">XR & Media</span>
@@ -1983,15 +1964,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Offline video pipeline</h4>
           <p class="mini__d">Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.</p>
           <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
-          <div class="more-card__foot">
-            <div class="links"><span class="links__note">Internal company tool · Not public</span></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-2" aria-labelledby="md-tab-2" data-index="2" data-group="xr" hidden>
+        <article class="mini more-card deck-card" id="deck-card-2" data-index="2" data-group="xr" data-layer="2" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--xr">XR & Media</span>
@@ -2002,15 +1977,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Acoustic Virtual Reality lab</h4>
           <p class="mini__d">Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.</p>
           <div class="mini__stack">Python · pyfar · NumPy / SciPy · MATLAB · RAVEN</div>
-          <div class="more-card__foot">
-            <div class="links"><span class="links__note">University lab work · Not public</span></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><span class="links__note">University lab work · Not public</span></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-3" aria-labelledby="md-tab-3" data-index="3" data-group="xr" hidden>
+        <article class="mini more-card deck-card" id="deck-card-3" data-index="3" data-group="xr" data-layer="3" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--xr">XR & Media</span>
@@ -2021,15 +1990,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Spatial Rift Lab</h4>
           <p class="mini__d">Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.</p>
           <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-4" aria-labelledby="md-tab-4" data-index="4" data-group="xr" hidden>
+        <article class="mini more-card deck-card" id="deck-card-4" data-index="4" data-group="xr" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--xr">XR & Media</span>
@@ -2040,15 +2003,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Redline Renegades</h4>
           <p class="mini__d">3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.</p>
           <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-5" aria-labelledby="md-tab-5" data-index="5" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-5" data-index="5" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2059,15 +2016,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Kellermann Content Studio</h4>
           <p class="mini__d">Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.</p>
           <div class="mini__stack">React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS</div>
-          <div class="more-card__foot">
-            <div class="links"><span class="links__note">Internal company tool · Not public</span></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-6" aria-labelledby="md-tab-6" data-index="6" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-6" data-index="6" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2078,15 +2029,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Manuscripta</h4>
           <p class="mini__d">Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.</p>
           <div class="mini__stack">Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-7" aria-labelledby="md-tab-7" data-index="7" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2097,15 +2042,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Vinyl Deck</h4>
           <p class="mini__d">Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.</p>
           <div class="mini__stack">React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE & SDK</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-8" aria-labelledby="md-tab-8" data-index="8" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2116,15 +2055,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Job search pipeline</h4>
           <p class="mini__d">Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.</p>
           <div class="mini__stack">Bundesagentur für Arbeit API · Supabase · SQL</div>
-          <div class="more-card__foot">
-            <div class="links"><span class="links__note">Personal workflow · Private database</span></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><span class="links__note">Personal workflow · Private database</span></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-9" aria-labelledby="md-tab-9" data-index="9" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-9" data-index="9" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2135,15 +2068,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Social media dashboard</h4>
           <p class="mini__d">Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content & AI caption heatmaps, Products and Raw Data CSV views with live filtering.</p>
           <div class="mini__stack">Python · Streamlit · Pandas · Plotly</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-10" aria-labelledby="md-tab-10" data-index="10" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-10" data-index="10" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2154,15 +2081,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">Jabalpur Generic Meds</h4>
           <p class="mini__d">Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points — accompanied by a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.</p>
           <div class="mini__stack">React · TypeScript · Vite · Recharts</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-11" aria-labelledby="md-tab-11" data-index="11" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-11" data-index="11" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2173,15 +2094,9 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">ChronoVerse</h4>
           <p class="mini__d">Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi & Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.</p>
           <div class="mini__stack">React · TypeScript · Vite · Web Audio API · Gemini API</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
-        <article class="mini more-card" role="tabpanel" id="md-panel-12" aria-labelledby="md-tab-12" data-index="12" data-group="sw" hidden>
+        <article class="mini more-card deck-card" id="deck-card-12" data-index="12" data-group="sw" data-layer="back" aria-hidden="true">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--sw">Software</span>
@@ -2192,14 +2107,16 @@ html.music-on #viz { opacity: 1; }
           <h4 class="mini__t">This website</h4>
           <p class="mini__d">Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.</p>
           <div class="mini__stack">HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers</div>
-          <div class="more-card__foot">
-            <div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="Previous project">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="Next project">›</button>
-            </span>
-          </div>
+          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article></div>
+        <div class="deck__bar">
+          <div class="deck__nav">
+            <button class="deck__btn" type="button" id="deck-prev" aria-label="Previous project">← <span>Previous</span></button>
+            <div class="deck__status" id="deck-status"><b>01</b><span>/ 13</span></div>
+            <button class="deck__btn" type="button" id="deck-next"><span>Next</span> →</button>
+          </div>
+          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Manuscripta" title="07 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Vinyl Deck" title="08 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Job search pipeline" title="09 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Social media dashboard" title="10 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Jabalpur Generic Meds" title="11 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · ChronoVerse" title="12 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · This website" title="13 · This website" tabindex="-1"></button></div>
+        </div>
       </div>
       <div class="more-foot">
         <span class="more-foot__note">Selected public repositories, commercial work and university prototypes.</span>
@@ -2359,10 +2276,13 @@ const DATA = {
     allRepos:     {en:"All repositories on GitHub", de:"Alle Repositories auf GitHub"},
     moreFootNote: {en:"Selected public repositories, commercial work and university prototypes.", de:"Ausgewählte öffentliche Repositories, Praxisprojekte und Hochschulprototypen."},
     filterAll:    {en:"All", de:"Alle"},
-    showingMany:  {en:"{n} projects · Select to inspect", de:"{n} Projekte · Zum Ansehen wählen"},
-    showingOne:   {en:"{n} project", de:"{n} Projekt"},
+    showingMany:  {en:"{n} stacked cards · Flip ← →", de:"{n} Karten im Stapel · Blättern ← →"},
+    showingOne:   {en:"{n} project card", de:"{n} Projektkarte"},
+    prevShort:    {en:"Previous", de:"Zurück"},
+    nextShort:    {en:"Next", de:"Weiter"},
     prev:         {en:"Previous project", de:"Vorheriges Projekt"},
     next:         {en:"Next project", de:"Nächstes Projekt"},
+    jumpTo:       {en:"Jump to project", de:"Zum Projekt springen"},
     problem:      {en:"Challenge", de:"Ausgangslage"},
     built:        {en:"Solution", de:"Lösung"},
     code:         {en:"Source code", de:"Quellcode"},
@@ -2870,126 +2790,168 @@ const t = (o) => {
   return sanitize(val);
 };
 
-/* Split Master-Detail controller for further projects (persists across EN/DE switches) */
+/* Stacked card deck controller for further projects (persists across EN/DE switches) */
 let moreFilter = "all";
 let moreIndex = 0;
-let moreMobileMql = null;
 
-function syncMorePlacement() {
-  const root = document.getElementById("more-showcase");
-  if (!root) return;
-  const split = root.querySelector(".md-split");
-  const list = root.querySelector(".md-list");
-  const detail = root.querySelector(".md-detail");
-  if (!split || !list || !detail) return;
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 820px)").matches;
-  const activeTab = list.querySelector(`.md-tab[data-index="${moreIndex}"]`);
-  if (isMobile && activeTab && !activeTab.hidden) {
-    activeTab.after(detail);
-  } else if (detail.parentElement !== split) {
-    split.append(detail);
-  }
+function getVisibleDeckCards(root) {
+  return [...root.querySelectorAll(".deck-card")].filter(c => !c.hidden);
 }
 
-function getVisibleMoreTabs(root) {
-  return [...root.querySelectorAll(".md-tab")].filter(b => !b.hidden);
-}
-
-function applyMoreSelection(idx, focusTab) {
+function layoutMoreDeck(dir = 0) {
   const root = document.getElementById("more-showcase");
   if (!root) return;
-  const tabs = [...root.querySelectorAll(".md-tab")];
-  const cards = [...root.querySelectorAll(".more-card")];
-  const vis = getVisibleMoreTabs(root);
+  const deck = document.getElementById("more-deck");
+  const allCards = [...root.querySelectorAll(".deck-card")];
+  const vis = getVisibleDeckCards(root);
   if (!vis.length) return;
-  if (!vis.some(b => Number(b.dataset.index) === idx)) {
-    idx = Number(vis[0].dataset.index);
+  let pos = vis.findIndex(c => Number(c.dataset.index) === moreIndex);
+  if (pos === -1) {
+    pos = 0;
+    moreIndex = Number(vis[0].dataset.index);
   }
-  moreIndex = idx;
-  tabs.forEach(b => {
-    const selected = Number(b.dataset.index) === moreIndex;
-    b.setAttribute("aria-selected", String(selected));
-    b.tabIndex = selected ? 0 : -1;
+  const N = vis.length;
+  if (deck) deck.classList.toggle("is-single", N <= 1);
+  allCards.forEach(c => {
+    c.classList.remove("is-enter-next", "is-enter-prev");
+    if (c.hidden) {
+      c.setAttribute("data-layer", "back");
+      c.setAttribute("aria-hidden", "true");
+    }
   });
-  cards.forEach(c => {
-    c.hidden = Number(c.dataset.index) !== moreIndex;
+  vis.forEach((c, k) => {
+    const d = (k - pos + N) % N;
+    if (d === 0) {
+      c.setAttribute("data-layer", "0");
+      c.setAttribute("aria-hidden", "false");
+      if (dir !== 0) {
+        void c.offsetWidth;
+        c.classList.add(dir > 0 ? "is-enter-next" : "is-enter-prev");
+      }
+    } else if (d <= 3) {
+      c.setAttribute("data-layer", String(d));
+      c.setAttribute("aria-hidden", "true");
+    } else {
+      c.setAttribute("data-layer", "back");
+      c.setAttribute("aria-hidden", "true");
+    }
   });
-  root.querySelectorAll(".md-stepper").forEach(st => {
-    st.hidden = vis.length <= 1;
-  });
-  syncMorePlacement();
-  if (focusTab) {
-    const active = root.querySelector(`.md-tab[data-index="${moreIndex}"]`);
-    if (active) active.focus({ preventScroll: true });
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const statusEl = document.getElementById("deck-status");
+  if (statusEl) {
+    statusEl.innerHTML = `<b>${pad2(pos + 1)}</b><span>/ ${pad2(N)}</span>`;
   }
+  const prevBtn = document.getElementById("deck-prev");
+  const nextBtn = document.getElementById("deck-next");
+  if (prevBtn) prevBtn.disabled = N <= 1;
+  if (nextBtn) nextBtn.disabled = N <= 1;
+  const ticksWrap = document.getElementById("deck-ticks");
+  if (ticksWrap) {
+    ticksWrap.hidden = N <= 1;
+    ticksWrap.querySelectorAll(".deck__tick").forEach(tk => {
+      const active = Number(tk.dataset.index) === moreIndex;
+      tk.classList.toggle("active", active);
+      tk.setAttribute("aria-selected", String(active));
+      tk.tabIndex = active ? 0 : -1;
+    });
+  }
+}
+
+function stepMoreDeck(delta) {
+  const root = document.getElementById("more-showcase");
+  if (!root) return;
+  const vis = getVisibleDeckCards(root);
+  if (vis.length <= 1) return;
+  const pos = vis.findIndex(c => Number(c.dataset.index) === moreIndex);
+  const nextPos = (pos + delta + vis.length) % vis.length;
+  moreIndex = Number(vis[nextPos].dataset.index);
+  layoutMoreDeck(delta >= 0 ? 1 : -1);
 }
 
 function applyMoreFilter(filterKey) {
   moreFilter = filterKey || "all";
   const root = document.getElementById("more-showcase");
   if (!root) return;
-  const buttons = root.querySelectorAll(".more-filter");
-  const tabs = [...root.querySelectorAll(".md-tab")];
-  buttons.forEach(btn => {
+  root.querySelectorAll(".more-filter").forEach(btn => {
     const active = btn.dataset.filter === moreFilter;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
-  const vis = [];
-  tabs.forEach(tab => {
-    tab.classList.remove("is-last-vis");
-    const show = moreFilter === "all" || tab.dataset.group === moreFilter;
-    tab.hidden = !show;
-    if (show) vis.push(tab);
+  let visCount = 0;
+  root.querySelectorAll(".deck-card").forEach(card => {
+    const show = moreFilter === "all" || card.dataset.group === moreFilter;
+    card.hidden = !show;
+    if (show) visCount += 1;
   });
-  if (vis.length) vis[vis.length - 1].classList.add("is-last-vis");
+  root.querySelectorAll(".deck__tick").forEach(tk => {
+    tk.hidden = !(moreFilter === "all" || tk.dataset.group === moreFilter);
+  });
   const countEl = document.getElementById("more-count");
   if (countEl) {
-    const tpl = vis.length === 1 ? t(DATA.ui.showingOne) : t(DATA.ui.showingMany);
-    countEl.textContent = tpl.replace("{n}", String(vis.length));
+    const tpl = visCount === 1 ? t(DATA.ui.showingOne) : t(DATA.ui.showingMany);
+    countEl.textContent = tpl.replace("{n}", String(visCount));
   }
-  applyMoreSelection(moreIndex, false);
+  layoutMoreDeck(0);
 }
 
-function initMoreShowcase() {
+function initMoreDeck() {
   const root = document.getElementById("more-showcase");
   if (!root) return;
   root.querySelectorAll(".more-filter").forEach(btn => {
     btn.addEventListener("click", () => applyMoreFilter(btn.dataset.filter));
   });
-  root.querySelectorAll(".md-tab").forEach(tab => {
-    tab.addEventListener("click", () => applyMoreSelection(Number(tab.dataset.index), false));
-  });
-  const list = root.querySelector(".md-list");
-  if (list) {
-    list.addEventListener("keydown", (e) => {
-      const vis = getVisibleMoreTabs(root);
-      if (!vis.length) return;
-      const pos = vis.findIndex(b => Number(b.dataset.index) === moreIndex);
-      let nextPos = -1;
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") nextPos = (pos + 1) % vis.length;
-      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextPos = (pos - 1 + vis.length) % vis.length;
-      else if (e.key === "Home") nextPos = 0;
-      else if (e.key === "End") nextPos = vis.length - 1;
-      if (nextPos !== -1) {
+  const prevBtn = document.getElementById("deck-prev");
+  const nextBtn = document.getElementById("deck-next");
+  if (prevBtn) prevBtn.addEventListener("click", () => stepMoreDeck(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepMoreDeck(1));
+
+  root.querySelectorAll(".deck-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      const layer = card.getAttribute("data-layer");
+      if (layer && layer !== "0" && layer !== "back") {
         e.preventDefault();
-        applyMoreSelection(Number(vis[nextPos].dataset.index), true);
+        moreIndex = Number(card.dataset.index);
+        layoutMoreDeck(1);
       }
     });
-  }
-  root.querySelectorAll(".md-step").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const vis = getVisibleMoreTabs(root);
-      if (vis.length <= 1) return;
-      const pos = vis.findIndex(b => Number(b.dataset.index) === moreIndex);
-      const nextPos = (pos + Number(btn.dataset.dir) + vis.length) % vis.length;
-      applyMoreSelection(Number(vis[nextPos].dataset.index), false);
+  });
+
+  root.querySelectorAll(".deck__tick").forEach(tk => {
+    tk.addEventListener("click", () => {
+      const targetIdx = Number(tk.dataset.index);
+      if (targetIdx === moreIndex) return;
+      const vis = getVisibleDeckCards(root);
+      const oldPos = vis.findIndex(c => Number(c.dataset.index) === moreIndex);
+      const newPos = vis.findIndex(c => Number(c.dataset.index) === targetIdx);
+      moreIndex = targetIdx;
+      layoutMoreDeck(newPos < oldPos ? -1 : 1);
     });
   });
-  if (!moreMobileMql && window.matchMedia) {
-    moreMobileMql = window.matchMedia("(max-width: 820px)");
-    if (moreMobileMql.addEventListener) moreMobileMql.addEventListener("change", syncMorePlacement);
+
+  const stage = document.getElementById("deck-stage");
+  if (stage) {
+    let sx = 0, sy = 0;
+    stage.addEventListener("touchstart", (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        sx = e.changedTouches[0].clientX;
+        sy = e.changedTouches[0].clientY;
+      }
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepMoreDeck(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   }
+
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepMoreDeck(-1); }
+  });
+
   applyMoreFilter(moreFilter);
 }
 
@@ -3268,14 +3230,10 @@ function render() {
     { key: "xr",  label: t(grp.xr),  count: counts.xr  || 0 },
     { key: "sw",  label: t(grp.sw),  count: counts.sw  || 0 }
   ].map(f => `<button class="more-filter" type="button" data-filter="${f.key}" aria-pressed="${f.key === moreFilter}">${f.label} <span class="more-filter__count">${f.count}</span></button>`).join("");
-  const tabs = DATA.more.map((p, i) => `
-        <button class="md-tab${i === N - 1 ? " is-last-vis" : ""}" type="button" role="tab" id="md-tab-${i}" aria-controls="md-panel-${i}" aria-selected="${i === moreIndex}" tabindex="${i === moreIndex ? 0 : -1}" data-index="${i}" data-group="${p.group}">
-          <span class="md-tab__no">${pad2(i + 1)}</span>
-          <span class="md-tab__title">${t(p.t)}</span>
-          <span class="md-tab__cat md-tab__cat--${p.group}">${t(grp[p.group])}</span>
-        </button>`).join("");
-  const cards = DATA.more.map((p, i) => `
-        <article class="mini more-card" role="tabpanel" id="md-panel-${i}" aria-labelledby="md-tab-${i}" data-index="${i}" data-group="${p.group}"${i === moreIndex ? "" : " hidden"}>
+  const cards = DATA.more.map((p, i) => {
+    const layer = i === 0 ? "0" : (i <= 3 ? String(i) : "back");
+    return `
+        <article class="mini more-card deck-card" id="deck-card-${i}" data-index="${i}" data-group="${p.group}" data-layer="${layer}" aria-hidden="${i === 0 ? "false" : "true"}">
           <div class="more-card__top">
             <div class="more-card__meta">
               <span class="more-card__cat more-card__cat--${p.group}">${t(grp[p.group])}</span>
@@ -3286,23 +3244,26 @@ function render() {
           <h4 class="mini__t">${t(p.t)}</h4>
           <p class="mini__d">${t(p.d)}</p>
           <div class="mini__stack">${p.stack}</div>
-          <div class="more-card__foot">
-            ${links(p)}
-            <span class="md-stepper">
-              <button class="md-step" type="button" data-dir="-1" aria-label="${t(DATA.ui.prev)}">‹</button>
-              <button class="md-step" type="button" data-dir="1" aria-label="${t(DATA.ui.next)}">›</button>
-            </span>
-          </div>
-        </article>`).join("");
+          <div class="more-card__foot">${links(p)}</div>
+        </article>`;
+  }).join("");
+  const ticks = DATA.more.map((p, i) => `<button class="deck__tick${i === moreIndex ? " active" : ""}" type="button" role="tab" data-index="${i}" data-group="${p.group}" aria-selected="${i === moreIndex}" aria-label="${pad2(i + 1)} · ${t(p.t)}" title="${pad2(i + 1)} · ${t(p.t)}" tabindex="${i === moreIndex ? 0 : -1}"></button>`).join("");
   const more = `
     <div id="more-showcase">
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="${t(DATA.ui.more)}">${filterTabs}</div>
         <span class="more-count" id="more-count">${t(DATA.ui.showingMany).replace("{n}", String(N))}</span>
       </div>
-      <div class="md-split">
-        <div class="md-list" role="tablist" aria-label="${t(DATA.ui.more)}">${tabs}</div>
-        <div class="md-detail">${cards}</div>
+      <div class="deck" id="more-deck">
+        <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${t(DATA.ui.more)}">${cards}</div>
+        <div class="deck__bar">
+          <div class="deck__nav">
+            <button class="deck__btn" type="button" id="deck-prev" aria-label="${t(DATA.ui.prev)}">← <span>${t(DATA.ui.prevShort)}</span></button>
+            <div class="deck__status" id="deck-status"><b>01</b><span>/ ${pad2(N)}</span></div>
+            <button class="deck__btn" type="button" id="deck-next"><span>${t(DATA.ui.nextShort)}</span> →</button>
+          </div>
+          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="${t(DATA.ui.jumpTo)}">${ticks}</div>
+        </div>
       </div>
       <div class="more-foot">
         <span class="more-foot__note">${t(DATA.ui.moreFootNote)}</span>
@@ -3314,7 +3275,7 @@ function render() {
     <div class="feat-grid">${featured}</div>
     <div class="proj-label proj-label--more">${t(DATA.ui.more)}</div>
     ${more}`;
-  initMoreShowcase();
+  initMoreDeck();
 
   /* skills */
     $("skills-list").innerHTML = DATA.skills.map(s => `
@@ -3476,7 +3437,7 @@ function initObservers() {
   /* 1. Section heading & item fade-up */
   if (headingObs) headingObs.disconnect();
 
-  const targets = document.querySelectorAll(".sec-marker, .focus-item, .tl__item, .feat, .more-head, .md-split, .skill-row");
+  const targets = document.querySelectorAll(".sec-marker, .focus-item, .tl__item, .feat, .more-head, .deck, .skill-row");
   
   /* Assign stagger index per section (capped so long lists never stall) */
   const sectionMap = new Map();
