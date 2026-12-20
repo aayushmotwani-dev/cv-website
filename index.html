@@ -1654,6 +1654,20 @@ html.is-transitioning .noise-overlay {
       </div>
     </article>
     <article class="feat">
+      <figure class="feat__media"><img src="img/vr-imax.webp" alt="VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="feat__body">
+        <div class="feat__ctx">Side project · XR</div>
+        <h3 class="feat__t">VR IMAX Theatre</h3>
+        <p class="feat__sub">A giant cinema for your own films and the web, on Meta Quest 3</p>
+        <dl class="feat__pb">
+          <dt>Problem</dt><dd>Watching a film in a headset usually feels like a floating flat screen, not like a real cinema.</dd>
+          <dt>What I built</dt><dd>An 852 m² curved screen and 1,320 Blender-modelled seats with path-traced lighting from Cycles. The film lights the hall, a projector beam shines from the booth and 9 spatial speakers carry the sound. Plays files from the headset or a real web browser.</dd>
+        </dl>
+        <div class="feat__stack">Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView</div>
+        <div class="links"><a href="https://github.com/aayushmotwani-dev/VR-IMAX-Theatre" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+      </div>
+    </article>
+    <article class="feat">
       <figure class="feat__media"><img src="img/quire.webp" alt="Quire showing a two-page spread with the page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
       <div class="feat__body">
         <div class="feat__ctx">Own project · Apps</div>
@@ -1680,20 +1694,6 @@ html.is-transitioning .noise-overlay {
         <div class="feat__stack">Node.js · Express · PostgreSQL · SQLite · Docker · Inngest</div>
         <div class="links"><a href="https://github.com/aayushmotwani-dev/flyrank-internship" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
       </div>
-    </article>
-    <article class="feat">
-      <div class="feat__media feat__media--facts"><div class="facts__big"><span>100%</span><p>Local, no cloud services</p></div><ul class="facts__list"><li>German speech with whisper.cpp</li><li>Local Ollama models for matching</li></ul></div>
-      <div class="feat__body">
-        <div class="feat__ctx">Built at Kellermann · Media &amp; local AI</div>
-        <h3 class="feat__t">Offline video pipeline</h3>
-        <p class="feat__sub">Product photos placed into videos at the right moment</p>
-        <dl class="feat__pb">
-          <dt>Problem</dt><dd>Placing product photos into long German videos by hand takes hours of editing.</dd>
-          <dt>What I built</dt><dd>A Node.js pipeline that transcribes the video, finds where each product is mentioned and renders the photo in at that moment. Everything runs locally, so no company footage leaves the machine.</dd>
-        </dl>
-        <div class="feat__stack">Node.js · whisper.cpp · Ollama (local models) · Remotion</div>
-        <div class="links"><span class="links__note">Internal tool, not public</span></div>
-      </div>
     </article></div>
     <div class="proj-label proj-label--more">More projects</div>
     <div class="more-grid">
@@ -1705,11 +1705,11 @@ html.is-transitioning .noise-overlay {
           
         </div>
         <div class="mini">
-          <div class="mini__ctx">Side project · XR</div>
-          <h4 class="mini__t">VR IMAX Theatre</h4>
-          <p class="mini__d">Standalone Quest 3 cinema over 27 builds: an 852 m² curved 4K screen from 7 compositor panels, 1,320 Blender seats with baked Cycles lighting, a projector beam and 9-speaker Meta XR Audio.</p>
-          <div class="mini__stack">Unity · Blender Cycles · Meta XR Audio</div>
-          
+          <div class="mini__ctx">Built at Kellermann · Local AI</div>
+          <h4 class="mini__t">Offline video pipeline</h4>
+          <p class="mini__d">Transcribes German videos, finds where each product is mentioned and renders the product photo in at that moment. Runs fully local, so no company footage leaves the machine.</p>
+          <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
+          <div class="links"><span class="links__note">Internal tool, not public</span></div>
         </div>
         <div class="mini">
           <div class="mini__ctx">University · Audio</div>
@@ -1902,6 +1902,7 @@ html.is-transitioning .noise-overlay {
       </div>
     </section>
 
+  
   
   
   
@@ -2151,6 +2152,17 @@ const DATA = {
       note:{en:"Company project, code not public", de:"Firmenprojekt, Code nicht öffentlich"}
     },
     {
+      ctx:{en:"Side project · XR", de:"Nebenprojekt · XR"},
+      t:{en:"VR IMAX Theatre", de:"VR-IMAX-Kino"},
+      sub:{en:"A giant cinema for your own films and the web, on Meta Quest 3", de:"Ein riesiges Kino für eigene Filme und das Web, auf der Meta Quest 3"},
+      problem:{en:"Watching a film in a headset usually feels like a floating flat screen, not like a real cinema.", de:"Filme im Headset wirken meist wie ein schwebender Bildschirm, nicht wie ein echtes Kino."},
+      built:{en:"An 852 m² curved screen and 1,320 Blender-modelled seats with path-traced lighting from Cycles. The film lights the hall, a projector beam shines from the booth and 9 spatial speakers carry the sound. Plays files from the headset or a real web browser.",
+             de:"Eine gebogene 852-m²-Leinwand und 1.320 in Blender modellierte Sitze mit pfadverfolgter Beleuchtung aus Cycles. Der Film beleuchtet den Saal, ein Projektorstrahl kommt aus der Kabine und 9 räumliche Lautsprecher tragen den Ton. Spielt Dateien vom Headset oder einen echten Webbrowser."},
+      stack:"Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView",
+      img:{src:"img/vr-imax.webp", alt:{en:"VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats", de:"VR-IMAX-Kino: ein Film auf der gebogenen Leinwand beleuchtet den dunklen Saal und die Sitze"}},
+      repo:"https://github.com/aayushmotwani-dev/VR-IMAX-Theatre"
+    },
+    {
       ctx:{en:"Own project · Apps", de:"Eigenes Projekt · Apps"},
       t:{en:"Quire", de:"Quire"},
       sub:{en:"EPUB reader for Windows, Mac, iPhone and Android", de:"EPUB-Reader für Windows, Mac, iPhone und Android"},
@@ -2175,21 +2187,6 @@ const DATA = {
         {k:{en:"Retries with idempotency keys", de:"Wiederholungen mit Idempotenzschlüsseln"}}
       ],
       repo:"https://github.com/aayushmotwani-dev/flyrank-internship"
-    },
-    {
-      ctx:{en:"Built at Kellermann · Media &amp; local AI", de:"Bei Kellermann entwickelt · Medien &amp; lokale KI"},
-      t:{en:"Offline video pipeline", de:"Offline-Videopipeline"},
-      sub:{en:"Product photos placed into videos at the right moment", de:"Produktfotos im richtigen Moment im Video"},
-      problem:{en:"Placing product photos into long German videos by hand takes hours of editing.", de:"Produktfotos von Hand in lange deutsche Videos einzufügen kostet Stunden im Schnitt."},
-      built:{en:"A Node.js pipeline that transcribes the video, finds where each product is mentioned and renders the photo in at that moment. Everything runs locally, so no company footage leaves the machine.",
-             de:"Eine Node.js-Pipeline, die das Video transkribiert, erkennt, wann ein Produkt erwähnt wird, und das Foto genau dort einblendet. Alles läuft lokal, kein Firmenmaterial verlässt den Rechner."},
-      stack:"Node.js · whisper.cpp · Ollama (local models) · Remotion",
-      facts:[
-        {big:"100%", k:{en:"Local, no cloud services", de:"Lokal, ohne Cloud-Dienste"}},
-        {k:{en:"German speech with whisper.cpp", de:"Deutsche Sprache mit whisper.cpp"}},
-        {k:{en:"Local Ollama models for matching", de:"Lokale Ollama-Modelle für die Zuordnung"}}
-      ],
-      note:{en:"Internal tool, not public", de:"Internes Tool, nicht öffentlich"}
     }
   ],
 
@@ -2205,11 +2202,12 @@ const DATA = {
     },
     {
       group:"xr",
-      ctx:{en:"Side project · XR", de:"Nebenprojekt · XR"},
-      t:{en:"VR IMAX Theatre", de:"VR-IMAX-Kino"},
-      d:{en:"Standalone Quest 3 cinema over 27 builds: an 852 m² curved 4K screen from 7 compositor panels, 1,320 Blender seats with baked Cycles lighting, a projector beam and 9-speaker Meta XR Audio.",
-         de:"Eigenständiges Quest-3-Kino über 27 Builds: gebogene 852-m²-4K-Leinwand aus 7 Compositor-Ebenen, 1.320 Blender-Sitze mit gebackener Cycles-Beleuchtung, Projektorstrahl und 9-Kanal-Meta-XR-Audio."},
-      stack:"Unity · Blender Cycles · Meta XR Audio"
+      ctx:{en:"Built at Kellermann · Local AI", de:"Bei Kellermann entwickelt · Lokale KI"},
+      t:{en:"Offline video pipeline", de:"Offline-Videopipeline"},
+      d:{en:"Transcribes German videos, finds where each product is mentioned and renders the product photo in at that moment. Runs fully local, so no company footage leaves the machine.",
+         de:"Transkribiert deutsche Videos, erkennt, wann ein Produkt erwähnt wird, und blendet das Produktfoto genau dort ein. Läuft komplett lokal, kein Firmenmaterial verlässt den Rechner."},
+      stack:"Node.js · whisper.cpp · Ollama · Remotion",
+      note:{en:"Internal tool, not public", de:"Internes Tool, nicht öffentlich"}
     },
     {
       group:"xr",
