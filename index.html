@@ -1569,9 +1569,9 @@ html.is-transitioning .noise-overlay {
 }
 @media (max-width: 960px) {
   .more-card { grid-template-columns: 1fr; }
-  .deck-card__media { border-right: 0; border-bottom: 1px solid var(--rule); aspect-ratio: 16 / 9; max-height: 240px; }
+  .deck-card__media { width: 100%; height: 240px; aspect-ratio: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); }
   .deck-card__media img { min-height: 0; }
-  .deck-card__media--facts { aspect-ratio: auto; max-height: none; padding: 16px 18px; }
+  .deck-card__media--facts { height: auto; padding: 16px 18px; }
   .deck-card__body { padding: 18px 18px 16px; }
 }
 @media (max-width: 640px) {
@@ -1596,7 +1596,8 @@ html.is-transitioning .noise-overlay {
   .theme-8bit .deck__btn { padding: 7px 10px; font-size: 0.56rem; gap: 5px; }
   .theme-8bit .more-filter { font-size: 0.56rem; padding: 5px 8px; }
   .theme-8bit .mini__t { font-size: 0.72rem; line-height: 1.5; }
-  .deck-card__media { max-height: 185px; }
+  .deck-card__media { height: 180px; }
+  .deck-card__media--facts { height: auto; }
   .deck-card__media--facts .facts__big span { font-size: 1.75rem; }
   .deck-card__body { padding: 16px 15px 14px; }
   .hero__visual { max-width: 340px; }
