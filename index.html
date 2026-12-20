@@ -1286,9 +1286,10 @@ html.is-transitioning .noise-overlay {
 }
 
 /* Stacked card deck */
-.deck { max-width: 820px; }
+#more-showcase { min-width: 0; max-width: 100%; }
+.deck { max-width: 900px; min-width: 0; }
 .deck__stage {
-  position: relative;
+  position: relative; min-width: 0; max-width: 100%;
   margin: 4px 44px 32px 0;
   outline: none;
   touch-action: pan-y;
@@ -1298,10 +1299,31 @@ html.is-transitioning .noise-overlay {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
 .more-card {
-  display: flex; flex-direction: column;
+  display: grid; grid-template-columns: minmax(0, 275px) minmax(0, 1fr);
   background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
-  padding: 26px 26px 22px;
+  padding: 0; overflow: hidden; min-width: 0; max-width: 100%;
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background 0.28s ease, border-color 0.22s ease, box-shadow 0.28s ease;
+}
+.deck-card__media {
+  margin: 0; position: relative; min-width: 0;
+  border-right: 1px solid var(--rule); background: var(--paper); overflow: hidden;
+  display: flex; align-items: stretch;
+}
+.deck-card__media img {
+  width: 100%; height: 100%; min-height: 230px; object-fit: cover; object-position: center; display: block;
+}
+.deck-card__media--facts {
+  flex-direction: column; justify-content: center; gap: 12px; padding: 20px 18px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--paper);
+}
+.deck-card__media--facts .facts__big { padding: 4px 8px 6px 0; }
+.deck-card__media--facts .facts__big span { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.deck-card__media--facts .facts__big p { font-size: 0.86rem; max-width: 24ch; }
+.deck-card__media--facts .facts__list li { font-size: 0.7rem; max-width: 100%; }
+.deck-card__body {
+  padding: 22px 24px 20px; display: flex; flex-direction: column; min-width: 0;
 }
 .deck-card {
   transform-origin: center center;
@@ -1399,11 +1421,12 @@ html.is-transitioning .noise-overlay {
   color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .mini__t {
-  font-family: var(--serif); font-size: 1.48rem; font-weight: 500; line-height: 1.18;
+  font-family: var(--serif); font-size: 1.42rem; font-weight: 500; line-height: 1.2;
   letter-spacing: -0.015em; color: var(--ink); margin-bottom: 10px;
+  overflow-wrap: anywhere;
 }
 .mini__d {
-  font-size: 0.96rem; line-height: 1.64; color: var(--ink-2); margin-bottom: 18px;
+  font-size: 0.93rem; line-height: 1.6; color: var(--ink-2); margin-bottom: 16px;
 }
 .more-card .mini__stack {
   margin-top: auto; padding-top: 4px; font-size: 0.72rem; line-height: 1.5;
@@ -1490,8 +1513,11 @@ html.is-transitioning .noise-overlay {
 .theme-8bit .deck__tick:active { transform: none !important; box-shadow: none !important; }
 .theme-8bit .deck__tick::before { border-radius: 2px; }
 .theme-8bit .more-card__cat { border-radius: 4px; }
-.theme-8bit .feat__media img { image-rendering: pixelated; }
-.theme-8bit .feat__t, .theme-8bit .mini__t { font-family: 'PixelUI', monospace; font-size: 0.88rem; line-height: 1.6; font-style: normal; }
+.theme-8bit .feat__media img, .theme-8bit .deck-card__media img { image-rendering: pixelated; }
+.theme-8bit .feat__t, .theme-8bit .mini__t {
+  font-family: 'PixelUI', monospace; font-size: 0.86rem; line-height: 1.55; font-style: normal;
+  overflow-wrap: anywhere; word-break: break-word; hyphens: auto;
+}
 
 /* --- Hero: split layout with photo and project prints --- */
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -1541,13 +1567,19 @@ html.is-transitioning .noise-overlay {
   .theme-8bit .hero__grid .hero__name { font-size: clamp(1.5rem, 6.4vw, 2.7rem); }
   .hero__visual { justify-self: center; max-width: 440px; margin-top: 8px; }
 }
+@media (max-width: 760px) {
+  .more-card { grid-template-columns: 1fr; }
+  .deck-card__media { border-right: 0; border-bottom: 1px solid var(--rule); aspect-ratio: 16 / 9; max-height: 220px; }
+  .deck-card__media img { min-height: 0; }
+  .deck-card__media--facts { aspect-ratio: auto; max-height: none; padding: 16px 18px; }
+  .deck-card__body { padding: 18px 18px 16px; }
+}
 @media (max-width: 640px) {
   .deck__stage { margin: 2px 0 26px; }
   .deck-card[data-layer="1"] { transform: translate3d(0, 9px, 0) scale(0.972); }
   .deck-card[data-layer="2"] { transform: translate3d(0, 17px, 0) scale(0.944); }
   .deck-card[data-layer="3"] { transform: translate3d(0, 24px, 0) scale(0.916); }
   .deck-card[data-layer="back"] { transform: translate3d(0, 24px, 0) scale(0.9); }
-  .more-card { padding: 19px 18px 17px; }
   .mini__t { font-size: 1.24rem; }
   .hero__grid .hero__btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .hero__grid .hero__btns .btn { width: 100%; padding: 12px 10px; text-align: center; min-width: 0; }
@@ -1561,7 +1593,12 @@ html.is-transitioning .noise-overlay {
 }
 @media (max-width: 480px) {
   .deck__btn { padding: 8px 12px; font-size: 0.68rem; }
-  .theme-8bit .deck__btn { padding: 7px 10px; font-size: 0.58rem; gap: 5px; }
+  .theme-8bit .deck__btn { padding: 7px 10px; font-size: 0.56rem; gap: 5px; }
+  .theme-8bit .more-filter { font-size: 0.56rem; padding: 5px 8px; }
+  .theme-8bit .mini__t { font-size: 0.72rem; line-height: 1.5; }
+  .deck-card__media { max-height: 185px; }
+  .deck-card__media--facts .facts__big span { font-size: 1.75rem; }
+  .deck-card__body { padding: 16px 15px 14px; }
   .hero__visual { max-width: 340px; }
   .plate--p2 { display: none; }
   .plate--photo { width: 66%; right: 6%; }
@@ -1611,12 +1648,12 @@ html.is-transitioning .noise-overlay {
 }
 @media print {
   .feat, .more-card { break-inside: avoid; }
-  .feat__media { display: none; }
+  .feat__media, .deck-card__media { display: none; }
   .feat-grid { grid-template-columns: 1fr; }
   .more-head, .deck__bar { display: none !important; }
   .deck__stage { margin: 0 !important; }
   .deck-card, .deck-card[hidden] {
-    display: flex !important; position: static !important; opacity: 1 !important; visibility: visible !important;
+    display: block !important; position: static !important; opacity: 1 !important; visibility: visible !important;
     transform: none !important; box-shadow: none !important; margin-bottom: 14px;
   }
   .deck-card:not([data-layer="0"]) > * { opacity: 1 !important; }
@@ -1935,187 +1972,242 @@ html.music-on #viz { opacity: 1; }
     
     <div id="more-showcase">
       <div class="more-head">
-        <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">13</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR & Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">8</span></button></div>
-        <span class="more-count" id="more-count">13 stacked cards · Flip ← →</span>
+        <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">14</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR & Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">9</span></button></div>
+        <span class="more-count" id="more-count">14 stacked cards · Flip ← →</span>
       </div>
       <div class="deck" id="more-deck">
         <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
         <article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="eng" data-layer="0" aria-hidden="false">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--eng">PLC Automation</span>
-              <span class="more-card__ctx">FH Aachen · B.Eng.</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>5</span><p>IEC 61131-3 PLC systems</p></div><ul class="facts__list"><li>PC Worx (LD, FBD, IL)</li><li>Circuit schematic to commissioning</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--eng">PLC Automation</span>
+                <span class="more-card__ctx">FH Aachen · B.Eng.</span>
+              </div>
+              <span class="more-card__no">01 / 14</span>
             </div>
-            <span class="more-card__no">01 / 13</span>
+            <h4 class="mini__t">Five PLC automation projects</h4>
+            <p class="mini__d">Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model — taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.</p>
+            <div class="mini__stack">IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">University lab project · No public repository</span></div></div>
           </div>
-          <h4 class="mini__t">Five PLC automation projects</h4>
-          <p class="mini__d">Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model — taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.</p>
-          <div class="mini__stack">IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink</div>
-          <div class="more-card__foot"><div class="links"><span class="links__note">University lab project · No public repository</span></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-1" data-index="1" data-group="xr" data-layer="1" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--xr">XR & Media</span>
-              <span class="more-card__ctx">Kellermann · Local AI</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>100%</span><p>Offline local AI pipeline</p></div><ul class="facts__list"><li>whisper.cpp German speech-to-text</li><li>Ollama + Remotion cutaways</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--xr">XR & Media</span>
+                <span class="more-card__ctx">Kellermann · Local AI</span>
+              </div>
+              <span class="more-card__no">02 / 14</span>
             </div>
-            <span class="more-card__no">02 / 13</span>
+            <h4 class="mini__t">Offline video pipeline</h4>
+            <p class="mini__d">Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.</p>
+            <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
-          <h4 class="mini__t">Offline video pipeline</h4>
-          <p class="mini__d">Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.</p>
-          <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
-          <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-2" data-index="2" data-group="xr" data-layer="2" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--xr">XR & Media</span>
-              <span class="more-card__ctx">RWTH Aachen · Audio</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>3D</span><p>Spatial audio & acoustics lab</p></div><ul class="facts__list"><li>HRTF binaural & crosstalk filters</li><li>VBAP & image-source RAVEN</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--xr">XR & Media</span>
+                <span class="more-card__ctx">RWTH Aachen · Audio</span>
+              </div>
+              <span class="more-card__no">03 / 14</span>
             </div>
-            <span class="more-card__no">03 / 13</span>
+            <h4 class="mini__t">Acoustic Virtual Reality lab</h4>
+            <p class="mini__d">Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.</p>
+            <div class="mini__stack">Python · pyfar · NumPy / SciPy · MATLAB · RAVEN</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">University lab work · Not public</span></div></div>
           </div>
-          <h4 class="mini__t">Acoustic Virtual Reality lab</h4>
-          <p class="mini__d">Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.</p>
-          <div class="mini__stack">Python · pyfar · NumPy / SciPy · MATLAB · RAVEN</div>
-          <div class="more-card__foot"><div class="links"><span class="links__note">University lab work · Not public</span></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-3" data-index="3" data-group="xr" data-layer="3" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--xr">XR & Media</span>
-              <span class="more-card__ctx">Personal project · Unity 6</span>
+          <figure class="deck-card__media"><img src="img/spatial-rift.webp" alt="Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--xr">XR & Media</span>
+                <span class="more-card__ctx">Personal project · Unity 6</span>
+              </div>
+              <span class="more-card__no">04 / 14</span>
             </div>
-            <span class="more-card__no">04 / 13</span>
+            <h4 class="mini__t">Spatial Rift Lab</h4>
+            <p class="mini__d">Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.</p>
+            <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Spatial Rift Lab</h4>
-          <p class="mini__d">Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.</p>
-          <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-4" data-index="4" data-group="xr" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--xr">XR & Media</span>
-              <span class="more-card__ctx">Personal project · Unity 6</span>
+          <figure class="deck-card__media"><img src="img/redline.webp" alt="Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--xr">XR & Media</span>
+                <span class="more-card__ctx">Personal project · Unity 6</span>
+              </div>
+              <span class="more-card__no">05 / 14</span>
             </div>
-            <span class="more-card__no">05 / 13</span>
+            <h4 class="mini__t">Redline Renegades</h4>
+            <p class="mini__d">3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.</p>
+            <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Redline Renegades</h4>
-          <p class="mini__d">3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.</p>
-          <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-5" data-index="5" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Developed at Kellermann</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>EN/DE</span><p>Live studio & shoot hub</p></div><ul class="facts__list"><li>Supabase PostgreSQL with RLS</li><li>Synced fullscreen teleprompter</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Developed at Kellermann</span>
+              </div>
+              <span class="more-card__no">06 / 14</span>
             </div>
-            <span class="more-card__no">06 / 13</span>
+            <h4 class="mini__t">Kellermann Content Studio</h4>
+            <p class="mini__d">Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.</p>
+            <div class="mini__stack">React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
-          <h4 class="mini__t">Kellermann Content Studio</h4>
-          <p class="mini__d">Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.</p>
-          <div class="mini__stack">React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS</div>
-          <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-6" data-index="6" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project</span>
+          <figure class="deck-card__media"><img src="img/quire.webp" alt="Quire showing a two-page book spread with the WebGL page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project · Cross-platform</span>
+              </div>
+              <span class="more-card__no">07 / 14</span>
             </div>
-            <span class="more-card__no">07 / 13</span>
+            <h4 class="mini__t">Quire</h4>
+            <p class="mini__d">Cross-platform EPUB, Kindle, FB2 and CBZ/CBR reader built around foliate-js for Windows, macOS, iOS and Android. Combines a WebGL page-curl effect, five paper themes, an offline ~150,000-entry dictionary (WordNet & CMU), local PDF-to-EPUB reflow conversion, 12 typefaces and IndexedDB device privacy.</p>
+            <div class="mini__stack">JavaScript · Electron · Capacitor 8 · foliate-js · WebGL</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Quire-Epub-Reader" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Manuscripta</h4>
-          <p class="mini__d">Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.</p>
-          <div class="mini__stack">Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand</div>
-          <div class="more-card__foot"><div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project</span>
+          <figure class="deck-card__media"><img src="img/manuscripta.webp" alt="Manuscripta Neural Net node graph connecting story characters, events and locations" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project</span>
+              </div>
+              <span class="more-card__no">08 / 14</span>
             </div>
-            <span class="more-card__no">08 / 13</span>
+            <h4 class="mini__t">Manuscripta</h4>
+            <p class="mini__d">Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.</p>
+            <div class="mini__stack">Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand</div>
+            <div class="more-card__foot"><div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Vinyl Deck</h4>
-          <p class="mini__d">Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.</p>
-          <div class="mini__stack">React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE & SDK</div>
-          <div class="more-card__foot"><div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project · Automation</span>
+          <figure class="deck-card__media"><img src="img/vinyl-deck.webp" alt="Vinyl Deck transparent acrylic direct-drive turntable deck design" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project</span>
+              </div>
+              <span class="more-card__no">09 / 14</span>
             </div>
-            <span class="more-card__no">09 / 13</span>
+            <h4 class="mini__t">Vinyl Deck</h4>
+            <p class="mini__d">Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.</p>
+            <div class="mini__stack">React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE & SDK</div>
+            <div class="more-card__foot"><div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Job search pipeline</h4>
-          <p class="mini__d">Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.</p>
-          <div class="mini__stack">Bundesagentur für Arbeit API · Supabase · SQL</div>
-          <div class="more-card__foot"><div class="links"><span class="links__note">Personal workflow · Private database</span></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-9" data-index="9" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Interview case study</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>API</span><p>Automated daily job ingest</p></div><ul class="facts__list"><li>Deduplicated role filtering</li><li>Application tracker in Supabase</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project · Automation</span>
+              </div>
+              <span class="more-card__no">10 / 14</span>
             </div>
-            <span class="more-card__no">10 / 13</span>
+            <h4 class="mini__t">Job search pipeline</h4>
+            <p class="mini__d">Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.</p>
+            <div class="mini__stack">Bundesagentur für Arbeit API · Supabase · SQL</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">Personal workflow · Private database</span></div></div>
           </div>
-          <h4 class="mini__t">Social media dashboard</h4>
-          <p class="mini__d">Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content & AI caption heatmaps, Products and Raw Data CSV views with live filtering.</p>
-          <div class="mini__stack">Python · Streamlit · Pandas · Plotly</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-10" data-index="10" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>180</span><p>Simulated posts analysed</p></div><ul class="facts__list"><li>8 Kellermann indicator lines</li><li>AI vs human caption heatmap</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Interview case study</span>
+              </div>
+              <span class="more-card__no">11 / 14</span>
             </div>
-            <span class="more-card__no">11 / 13</span>
+            <h4 class="mini__t">Social media dashboard</h4>
+            <p class="mini__d">Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content & AI caption heatmaps, Products and Raw Data CSV views with live filtering.</p>
+            <div class="mini__stack">Python · Streamlit · Pandas · Plotly</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">Jabalpur Generic Meds</h4>
-          <p class="mini__d">Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points — accompanied by a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.</p>
-          <div class="mini__stack">React · TypeScript · Vite · Recharts</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-11" data-index="11" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>EN/HI</span><p>Bilingual storefront & admin</p></div><ul class="facts__list"><li>Loyalty points & cart flow</li><li>Recharts & bulk CSV upload</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project</span>
+              </div>
+              <span class="more-card__no">12 / 14</span>
             </div>
-            <span class="more-card__no">12 / 13</span>
+            <h4 class="mini__t">Jabalpur Generic Meds</h4>
+            <p class="mini__d">Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points — accompanied by a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.</p>
+            <div class="mini__stack">React · TypeScript · Vite · Recharts</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">ChronoVerse</h4>
-          <p class="mini__d">Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi & Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.</p>
-          <div class="mini__stack">React · TypeScript · Vite · Web Audio API · Gemini API</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-12" data-index="12" data-group="sw" data-layer="back" aria-hidden="true">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--sw">Software</span>
-              <span class="more-card__ctx">Personal project</span>
+          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>14</span><p>Themed clock faces</p></div><ul class="facts__list"><li>Synthesised Web Audio alarms</li><li>12/24h toggle & Gemini quotes</li></ul></div>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project</span>
+              </div>
+              <span class="more-card__no">13 / 14</span>
             </div>
-            <span class="more-card__no">13 / 13</span>
+            <h4 class="mini__t">ChronoVerse</h4>
+            <p class="mini__d">Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi & Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.</p>
+            <div class="mini__stack">React · TypeScript · Vite · Web Audio API · Gemini API</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-          <h4 class="mini__t">This website</h4>
-          <p class="mini__d">Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.</p>
-          <div class="mini__stack">HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers</div>
-          <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
+        </article>
+        <article class="mini more-card deck-card" id="deck-card-13" data-index="13" data-group="sw" data-layer="back" aria-hidden="true">
+          <figure class="deck-card__media"><img src="img/cv-site.webp" alt="Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--sw">Software</span>
+                <span class="more-card__ctx">Personal project</span>
+              </div>
+              <span class="more-card__no">14 / 14</span>
+            </div>
+            <h4 class="mini__t">This website</h4>
+            <p class="mini__d">Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.</p>
+            <div class="mini__stack">HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers</div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
+          </div>
         </article></div>
         <div class="deck__bar">
           <div class="deck__nav">
             <button class="deck__btn" type="button" id="deck-prev" aria-label="Previous project">← <span>Previous</span></button>
-            <div class="deck__status" id="deck-status"><b>01</b><span>/ 13</span></div>
+            <div class="deck__status" id="deck-status"><b>01</b><span>/ 14</span></div>
             <button class="deck__btn" type="button" id="deck-next"><span>Next</span> →</button>
           </div>
-          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Manuscripta" title="07 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Vinyl Deck" title="08 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Job search pipeline" title="09 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Social media dashboard" title="10 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Jabalpur Generic Meds" title="11 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · ChronoVerse" title="12 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · This website" title="13 · This website" tabindex="-1"></button></div>
+          <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Quire" title="07 · Quire" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Manuscripta" title="08 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Vinyl Deck" title="09 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Job search pipeline" title="10 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Social media dashboard" title="11 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · Jabalpur Generic Meds" title="12 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · ChronoVerse" title="13 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="13" data-group="sw" aria-selected="false" aria-label="14 · This website" title="14 · This website" tabindex="-1"></button></div>
         </div>
       </div>
       <div class="more-foot">
@@ -2547,7 +2639,7 @@ const DATA = {
     }
   ],
 
-  /* Further projects: filterable portfolio cards */
+  /* Further projects: filterable stacked card deck */
   more: [
     {
       group:"eng",
@@ -2556,6 +2648,11 @@ const DATA = {
       d:{en:"Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model — taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.",
          de:"Fünf industrielle Steuerungsprojekte in PC Worx (KOP, FUP, AWL): Portalkrananlage, Stern-Dreieck-Anlauf, industrieller Waschzyklus, Straßenbeleuchtungssteuerung und Wasserreaktor-Prozessmodell — jeweils vom Schaltplan bis zur Inbetriebnahme und Fehlersuche umgesetzt und in MATLAB/Simulink modelliert."},
       stack:"IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink",
+      facts:[
+        {big:"5", k:{en:"IEC 61131-3 PLC systems", de:"IEC-61131-3-SPS-Anlagen"}},
+        {k:{en:"PC Worx (LD, FBD, IL)", de:"PC Worx (KOP, FUP, AWL)"}},
+        {k:{en:"Circuit schematic to commissioning", de:"Vom Schaltplan zur Inbetriebnahme"}}
+      ],
       note:{en:"University lab project · No public repository", de:"Hochschullabor · Kein öffentliches Repository"}
     },
     {
@@ -2565,6 +2662,11 @@ const DATA = {
       d:{en:"Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.",
          de:"Automatisiert den Schnitt interner Produktvideos vollständig auf lokaler Hardware, sodass unveröffentlichtes Material nie in die Cloud gelangt. Transkribiert deutsche Sprache mit whisper.cpp, erkennt Produkterwähnungen über lokale Ollama-Modelle und rendert passende Einblendungen mit Remotion."},
       stack:"Node.js · whisper.cpp · Ollama · Remotion",
+      facts:[
+        {big:"100%", k:{en:"Offline local AI pipeline", de:"Lokale Offline-KI-Pipeline"}},
+        {k:{en:"whisper.cpp German speech-to-text", de:"whisper.cpp Sprachtranskription"}},
+        {k:{en:"Ollama + Remotion cutaways", de:"Ollama & Remotion-Schnitte"}}
+      ],
       note:{en:"Internal company tool · Not public", de:"Internes Firmentool · Nicht öffentlich"}
     },
     {
@@ -2574,6 +2676,11 @@ const DATA = {
       d:{en:"Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.",
          de:"Masterlabor zur räumlichen Audiowahrnehmung über Kopfhörer und Lautsprecher-Arrays. Umsetzung HRTF-basierter binauraler Synthese, Crosstalk Cancellation und VBAP in Python (pyfar, NumPy, SciPy) sowie Raumakustik-Simulationen nach dem Spiegelschallquellenverfahren in MATLAB und RAVEN."},
       stack:"Python · pyfar · NumPy / SciPy · MATLAB · RAVEN",
+      facts:[
+        {big:"3D", k:{en:"Spatial audio & acoustics lab", de:"Raumklang- & Akustiklabor"}},
+        {k:{en:"HRTF binaural & crosstalk filters", de:"HRTF-Synthese & Crosstalk-Filter"}},
+        {k:{en:"VBAP & image-source RAVEN", de:"VBAP & Raumakustik in RAVEN"}}
+      ],
       note:{en:"University lab work · Not public", de:"Hochschullabor · Nicht öffentlich"}
     },
     {
@@ -2583,6 +2690,7 @@ const DATA = {
       d:{en:"Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.",
          de:"Adaptive Mixed-Reality-Kampfarena (v3) in Unity 6 zur automatischen Raumanpassung. Analysiert drei simulierte Raumscans (Compact Studio, Wide Lab, L-Shape Loft) per Constraint Solver, platziert Deckung, Spawnpunkte, Sicherheits- und Sperrzonen sowie Haptik-Anker über vier Wellen plus Bosskampf hinweg — direkt am Desktop spielbar."},
       stack:"Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge",
+      img:{src:"img/spatial-rift.webp", alt:{en:"Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room", de:"Spatial Rift Lab Arena-Übersicht mit prozeduralem Raster und simuliertem L-Shape-Loft"}},
       repo:"https://github.com/aayushmotwani-dev/NeonRiftArena"
     },
     {
@@ -2592,6 +2700,7 @@ const DATA = {
       d:{en:"3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.",
          de:"3D-Arcade-Motorradrennspiel im Stil klassischer Road-Rash-Titel. Rennen gegen fünf KI-Gegner über einen prozedural erzeugten 2,1-km-Bergpass mit Gegenverkehr, Nahkampf-Mechaniken, Micro-Normal-Straßenshadern, atmosphärischer Tiefenwirkung und spielbarem Windows-Build."},
       stack:"Unity 6 · C# · Procedural Generation · Windows Build",
+      img:{src:"img/redline.webp", alt:{en:"Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry", de:"Redline Renegades Motorradrennen auf dem prozeduralen Bergpass mit HUD-Anzeigen"}},
       repo:"https://github.com/aayushmotwani-dev/RedlineRenegades"
     },
     {
@@ -2601,7 +2710,22 @@ const DATA = {
       d:{en:"Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.",
          de:"Echtzeit-Produktionsplattform für interne Drehs bei Kellermann, damit Team und Moderation über alle Geräte hinweg synchron bleiben. Verwalten der Drehreihenfolge über Zustand und Supabase PostgreSQL (RLS), zweisprachige DE/EN-Skriptfreigabe sowie integrierter Live-Teleprompter."},
       stack:"React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS",
+      facts:[
+        {big:"EN/DE", k:{en:"Live studio & shoot hub", de:"Live-Studio- & Drehplattform"}},
+        {k:{en:"Supabase PostgreSQL with RLS", de:"Supabase PostgreSQL mit RLS"}},
+        {k:{en:"Synced fullscreen teleprompter", de:"Synchroner Vollbild-Teleprompter"}}
+      ],
       note:{en:"Internal company tool · Not public", de:"Internes Firmentool · Nicht öffentlich"}
+    },
+    {
+      group:"sw",
+      ctx:{en:"Personal project · Cross-platform", de:"Eigenes Projekt · Cross-Platform"},
+      t:{en:"Quire", de:"Quire"},
+      d:{en:"Cross-platform EPUB, Kindle, FB2 and CBZ/CBR reader built around foliate-js for Windows, macOS, iOS and Android. Combines a WebGL page-curl effect, five paper themes, an offline ~150,000-entry dictionary (WordNet & CMU), local PDF-to-EPUB reflow conversion, 12 typefaces and IndexedDB device privacy.",
+         de:"Plattformübergreifender Reader für EPUB, Kindle, FB2 sowie CBZ/CBR-Comics auf Basis von foliate-js für Windows, macOS, iOS und Android. Mit WebGL-Blätteranimation, fünf Lesethemen, Offline-Wörterbuch (~150.000 Einträge), lokaler PDF-zu-EPUB-Konvertierung und zwölf Schriften."},
+      stack:"JavaScript · Electron · Capacitor 8 · foliate-js · WebGL",
+      img:{src:"img/quire.webp", alt:{en:"Quire showing a two-page book spread with the WebGL page curl animation", de:"Quire mit Doppelseite und WebGL-Blätteranimation"}},
+      repo:"https://github.com/aayushmotwani-dev/Quire-Epub-Reader"
     },
     {
       group:"sw",
@@ -2610,6 +2734,7 @@ const DATA = {
       d:{en:"Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.",
          de:"Cloud-synchronisierte Schreibumgebung, die konzentriertes Schreiben mit visueller Story-Planung verbindet. Kombiniert einen Tiptap-Schreibmaschinen-Editor mit interaktiven React-Flow-Figuren- und Lore-Graphen, Szenen-Zeitleisten, Moodboards (Lookbook), Bücherregalen und einem integrierten Ambient-Player auf Basis von Supabase Auth."},
       stack:"Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand",
+      img:{src:"img/manuscripta.webp", alt:{en:"Manuscripta Neural Net node graph connecting story characters, events and locations", de:"Manuscripta Neural-Net-Graph mit Verknüpfungen zwischen Figuren, Szenen und Orten"}},
       repo:"https://github.com/aayushmotwani-dev/writing-app",
       demo:"https://writingapp-aayush.vercel.app"
     },
@@ -2620,6 +2745,7 @@ const DATA = {
       d:{en:"Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.",
          de:"Haptischer Spotify-Webplayer, der Playlists, Alben und Lieblingssongs als durchblätterbare Vinylkiste mit dynamischer Rückenstärke darstellt. Platten lassen sich auf drei wechselbaren Plattenspielern (Retro Wood, Clear Acrylic, Technics) mit flüssiger 60-fps-Tonarm- und Telleranimation abspielen — gesichert über OAuth PKCE mit Vercel-Serverless-Funktionen."},
       stack:"React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE & SDK",
+      img:{src:"img/vinyl-deck.webp", alt:{en:"Vinyl Deck transparent acrylic direct-drive turntable deck design", de:"Vinyl Deck transparentes Direktantrieb-Plattenspielerdesign"}},
       repo:"https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-",
       demo:"https://web-aayush-s-projectss.vercel.app"
     },
@@ -2630,6 +2756,11 @@ const DATA = {
       d:{en:"Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.",
          de:"Persönlicher Automatisierungs-Workflow gegen zeitraubende tägliche Portalsuchen: Fragt täglich die API der Bundesagentur für Arbeit nach passenden Stellen in Automatisierung, Elektrotechnik und Software ab, entfernt Dubletten, speichert Treffer in Supabase und verwaltet den Bewerbungsstatus."},
       stack:"Bundesagentur für Arbeit API · Supabase · SQL",
+      facts:[
+        {big:"API", k:{en:"Automated daily job ingest", de:"Tägliche BA-Jobabfrage"}},
+        {k:{en:"Deduplicated role filtering", de:"Automatische Dublettenfilterung"}},
+        {k:{en:"Application tracker in Supabase", de:"Bewerbungsstatus in Supabase"}}
+      ],
       note:{en:"Personal workflow · Private database", de:"Persönlicher Workflow · Private Datenbank"}
     },
     {
@@ -2639,6 +2770,11 @@ const DATA = {
       d:{en:"Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content & AI caption heatmaps, Products and Raw Data CSV views with live filtering.",
          de:"Interaktives Python- und Streamlit-Analyse-Dashboard aus einer Bewerbungs-Fallstudie auf Basis von 180 simulierten Beiträgen über Instagram, TikTok und YouTube zu acht Kellermann-Produktlinien (u. a. Atto DF, Blisk, Jetstream) — mit Performance-Charts, KI-vs.-Mensch-Heatmap, Produktanalyse und CSV-Export."},
       stack:"Python · Streamlit · Pandas · Plotly",
+      facts:[
+        {big:"180", k:{en:"Simulated posts analysed", de:"Simulierte Beiträge analysiert"}},
+        {k:{en:"8 Kellermann indicator lines", de:"8 Kellermann-Produktlinien"}},
+        {k:{en:"AI vs human caption heatmap", de:"KI-vs.-Mensch-Heatmap & CSV"}}
+      ],
       repo:"https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview"
     },
     {
@@ -2648,6 +2784,11 @@ const DATA = {
       d:{en:"Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points — accompanied by a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.",
          de:"Zweisprachige Apotheken-Webanwendung auf Englisch und Hindi mit moderner Produktansicht, hellem/dunklem Design, Warenkorb und einlösbarem Treuepunkte-System — ergänzt durch ein separates Recharts-Adminportal für Bestandsführung, CSV-Massenimport und Bestellverwaltung."},
       stack:"React · TypeScript · Vite · Recharts",
+      facts:[
+        {big:"EN/HI", k:{en:"Bilingual storefront & admin", de:"Zweisprachiger Shop & Admin"}},
+        {k:{en:"Loyalty points & cart flow", de:"Treuepunkte & Warenkorb"}},
+        {k:{en:"Recharts & bulk CSV upload", de:"Recharts & CSV-Massenimport"}}
+      ],
       repo:"https://github.com/aayushmotwani-dev/Pharmacy-Website"
     },
     {
@@ -2657,6 +2798,11 @@ const DATA = {
       d:{en:"Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi & Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.",
          de:"Anpassbare Desktop- und Browser-Uhr mit 14 gestalteten Zifferblättern von Swiss Analog, Retro Flip, Nixie Tube und Binary Matrix bis zu Washi & Lacquer, Kyoto, Jaipur und Beijing — inklusive lokal gespeicherten Web-Audio-Weckern, 12/24-Stunden-Ansicht, Skalierung und optionalen Gemini-Zitaten."},
       stack:"React · TypeScript · Vite · Web Audio API · Gemini API",
+      facts:[
+        {big:"14", k:{en:"Themed clock faces", de:"Gestaltete Zifferblätter"}},
+        {k:{en:"Synthesised Web Audio alarms", de:"Weckfunktion per Web Audio API"}},
+        {k:{en:"12/24h toggle & Gemini quotes", de:"12/24h-Ansicht & Gemini-Zitate"}}
+      ],
       repo:"https://github.com/aayushmotwani-dev/Clock-Widget"
     },
     {
@@ -2666,6 +2812,7 @@ const DATA = {
       d:{en:"Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.",
          de:"Zweisprachiges Ingenieur-Portfolio in reinem HTML, CSS und JavaScript ohne externe Laufzeit-Frameworks — mit direktem EN/DE-Wechsel, drei Themes (Paper, Ink, 8-BIT), Musik-Visualizer auf Canvas-Basis, responsivem Layout bis 320 px und strengen Vercel-Sicherheits-Headern."},
       stack:"HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers",
+      img:{src:"img/cv-site.webp", alt:{en:"Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates", de:"Paper-Monograph-Portfolio im hellen Paper-Theme mit schwebenden Projektkarten"}},
       repo:"https://github.com/aayushmotwani-dev/cv-website"
     }
   ],
@@ -3189,18 +3336,18 @@ function render() {
     if (!a.length && p.note) a.push(`<span class="links__note">${t(p.note)}</span>`);
     return a.length ? `<div class="links">${a.join("")}</div>` : "";
   };
-  const media = (p) => {
+  const renderMedia = (p, cls) => {
     if (p.img) {
-      return `<figure class="feat__media"><img src="${p.img.src}" alt="${t(p.img.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>`;
+      return `<figure class="${cls}"><img src="${p.img.src}" alt="${t(p.img.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>`;
     }
     const f = p.facts || [];
     const head = f[0] && f[0].big ? `<div class="facts__big"><span>${f[0].big}</span><p>${t(f[0].k)}</p></div>` : "";
     const rest = f.filter(x => !x.big).map(x => `<li>${t(x.k)}</li>`).join("");
-    return `<div class="feat__media feat__media--facts">${head}<ul class="facts__list">${rest}</ul></div>`;
+    return `<div class="${cls} ${cls}--facts">${head}<ul class="facts__list">${rest}</ul></div>`;
   };
   const featured = DATA.featured.map(p => `
     <article class="feat">
-      ${media(p)}
+      ${renderMedia(p, "feat__media")}
       <div class="feat__body">
         <div class="feat__ctx">${t(p.ctx)}</div>
         <h3 class="feat__t">${t(p.t)}</h3>
@@ -3234,17 +3381,20 @@ function render() {
     const layer = i === 0 ? "0" : (i <= 3 ? String(i) : "back");
     return `
         <article class="mini more-card deck-card" id="deck-card-${i}" data-index="${i}" data-group="${p.group}" data-layer="${layer}" aria-hidden="${i === 0 ? "false" : "true"}">
-          <div class="more-card__top">
-            <div class="more-card__meta">
-              <span class="more-card__cat more-card__cat--${p.group}">${t(grp[p.group])}</span>
-              <span class="more-card__ctx">${t(p.ctx)}</span>
+          ${renderMedia(p, "deck-card__media")}
+          <div class="deck-card__body">
+            <div class="more-card__top">
+              <div class="more-card__meta">
+                <span class="more-card__cat more-card__cat--${p.group}">${t(grp[p.group])}</span>
+                <span class="more-card__ctx">${t(p.ctx)}</span>
+              </div>
+              <span class="more-card__no">${pad2(i + 1)} / ${pad2(N)}</span>
             </div>
-            <span class="more-card__no">${pad2(i + 1)} / ${pad2(N)}</span>
+            <h4 class="mini__t">${t(p.t)}</h4>
+            <p class="mini__d">${t(p.d)}</p>
+            <div class="mini__stack">${p.stack}</div>
+            <div class="more-card__foot">${links(p)}</div>
           </div>
-          <h4 class="mini__t">${t(p.t)}</h4>
-          <p class="mini__d">${t(p.d)}</p>
-          <div class="mini__stack">${p.stack}</div>
-          <div class="more-card__foot">${links(p)}</div>
         </article>`;
   }).join("");
   const ticks = DATA.more.map((p, i) => `<button class="deck__tick${i === moreIndex ? " active" : ""}" type="button" role="tab" data-index="${i}" data-group="${p.group}" aria-selected="${i === moreIndex}" aria-label="${pad2(i + 1)} · ${t(p.t)}" title="${pad2(i + 1)} · ${t(p.t)}" tabindex="${i === moreIndex ? 0 : -1}"></button>`).join("");
