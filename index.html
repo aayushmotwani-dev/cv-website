@@ -2092,19 +2092,19 @@ html.music-on #viz { opacity: 1; }
     </article></div>
     <div class="proj-label proj-label--more">Further projects</div>
     
-    <div id="more-showcase">
+    <div id="more-showcase" class="is-list">
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">14</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR & Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">9</span></button></div>
         <div class="more-head__right">
-          <span class="more-count" id="more-count">14 stacked cards · Flip ← →</span>
+          <span class="more-count" id="more-count">14 projects · Select to inspect</span>
           <div class="more-view" role="group" aria-label="View mode">
-            <button class="more-view__btn active" type="button" data-view="deck" aria-pressed="true">Cards</button>
-            <button class="more-view__btn" type="button" data-view="list" aria-pressed="false">List</button>
+            <button class="more-view__btn active" type="button" data-view="list" aria-pressed="true">List</button>
+            <button class="more-view__btn" type="button" data-view="deck" aria-pressed="false">Cards</button>
           </div>
         </div>
       </div>
       <div class="more-split" id="more-split">
-        <div class="md-list" id="md-list" role="tablist" aria-label="Further projects" hidden>
+        <div class="md-list" id="md-list" role="tablist" aria-label="Further projects">
         <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="deck-card-0" aria-selected="true" tabindex="0" data-index="0" data-group="eng">
           <span class="md-tab__no">01</span>
           <span class="md-tab__title">Five PLC automation projects</span>
@@ -3145,7 +3145,7 @@ const t = (o) => {
 /* Stacked card deck + optional Master-Detail list controller (persists across EN/DE) */
 let moreFilter = "all";
 let moreIndex = 0;
-let moreView = "deck";
+let moreView = "list";
 let moreMobileMql = null;
 
 function getVisibleDeckCards(root) {
@@ -3717,10 +3717,10 @@ function render() {
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="${t(DATA.ui.more)}">${filterTabs}</div>
         <div class="more-head__right">
-          <span class="more-count" id="more-count">${t(DATA.ui.showingMany).replace("{n}", String(N))}</span>
+          <span class="more-count" id="more-count">${t(moreView === "list" ? DATA.ui.showingList : DATA.ui.showingMany).replace("{n}", String(N))}</span>
           <div class="more-view" role="group" aria-label="${t(DATA.ui.viewLabel)}">
-            <button class="more-view__btn${moreView === "deck" ? " active" : ""}" type="button" data-view="deck" aria-pressed="${moreView === "deck"}">${t(DATA.ui.viewDeck)}</button>
             <button class="more-view__btn${moreView === "list" ? " active" : ""}" type="button" data-view="list" aria-pressed="${moreView === "list"}">${t(DATA.ui.viewList)}</button>
+            <button class="more-view__btn${moreView === "deck" ? " active" : ""}" type="button" data-view="deck" aria-pressed="${moreView === "deck"}">${t(DATA.ui.viewDeck)}</button>
           </div>
         </div>
       </div>
