@@ -1360,15 +1360,15 @@ html.is-transitioning .noise-overlay {
 /* --- Company logos in the timeline --- */
 .tl__head { display: flex; align-items: center; gap: 12px; }
 .tl__logo {
-  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 9px;
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 9px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--rule); background: var(--card); overflow: hidden;
 }
 .tl__logo span {
   font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-2);
 }
-.tl__logo--img { background: #fff; padding: 5px; }
-.tl__logo--img img { width: 100%; height: 100%; object-fit: contain; }
+.tl__logo--img { padding: 0; background: transparent; }
+.tl__logo--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tl__head + .tl__role { margin-top: 6px; }
 .theme-8bit .tl__logo { border-radius: 6px !important; border: 2px solid var(--border) !important; }
 
@@ -1524,7 +1524,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Oct 2026 – present</time>
       <div>
-        <h3 class="tl__org">2Sync GmbH</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/2sync.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">2Sync GmbH</h3></div>
         <div class="tl__role">XR Development Intern</div>
         <div class="tl__loc">Potsdam, Germany · VR startup (first month on site, now remote)</div>
         <ul class="tl__list"><li>Built “Take One” from kick-off to the v46 standalone Quest 3 submission for the Meta VR Start competition: a hand-tracked VR/MR studio for planning film shots, with a 1:8 passthrough set on real tables, 1:1 room scouting, keyframed scenes and a live virtual camera monitor.</li><li>Implemented controller-free hand tracking (Meta XR SDK, OpenXR, XR Interaction Toolkit), “Take One Puppets” that record your own body onto virtual characters, room-scan demos on the headset and in-headset video generation (Kling, Seedance), and tested it in several external playtests.</li><li>Ran QA on three 2Sync games, represented 2Sync at Games Ground (5–6 Nov) with Spatial Strike (VR laser tag), and edited the Take One and Spatial Strike trailers in DaVinci Resolve (multi-cam sync, subtitles, film grade).</li><li>Improved the syncarena.io website, produced videos and posts for 2Sync’s LinkedIn and Instagram, and am building a small CRM tool that automates emails and marketing material.</li></ul>
@@ -1535,7 +1535,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Apr 2026 – present</time>
       <div>
-        <h3 class="tl__org">Kellermann Lighting GmbH &amp; Co. KG</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/kellermann.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">Kellermann Lighting GmbH &amp; Co. KG</h3></div>
         <div class="tl__role">Online Marketing &amp; Web Development (working student, now mini-job)</div>
         <div class="tl__loc">Würselen, Germany · Motorcycle lighting</div>
         <ul class="tl__list"><li>Produced photo and video content for the company’s Instagram, LinkedIn and Facebook channels in DaVinci Resolve and Photoshop, set up a green-screen studio, wrote bilingual scripts for “Der Kellermann Podcast” and worked on the Shopware 6 shop.</li><li>Built an offline Node.js video pipeline that places the right product photo into German videos at the moment the product is mentioned, using whisper.cpp for transcription, local Ollama models for matching and Remotion for rendering.</li><li>Developed the Kellermann Content Studio (React, TypeScript, Supabase) for shoot plans, script approval and a live teleprompter, plus a SolidWorks STEP to Blender rendering workflow for product images.</li><li>Prototyped a Python/Gradio background replacement tool with BiRefNet that keeps every product pixel unchanged, so the product photo stays authentic under EU AI Act Article 50.</li></ul>
@@ -1546,7 +1546,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Jul 2026 – Oct 2026</time>
       <div>
-        <h3 class="tl__org">FlyRank Corp.</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/flyrank.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FlyRank Corp.</h3></div>
         <div class="tl__role">Backend AI Engineering Intern (remote)</div>
         <div class="tl__loc">USA · Remote</div>
         <ul class="tl__list"><li>Completed 35 engineering assignments and two accepted capstone projects, building documented Node.js and Express services with PostgreSQL, SQLite and Docker that start straight from the README.</li><li>Validated every incoming request and every AI response before writing to the database, and built idempotent Inngest background jobs that retry safely without creating duplicates.</li><li>Finished the AI Fluency track: structured prompting, workflow automation, MCP concepts, automated PDF reports and React Flow decision pipelines.</li></ul>
@@ -1557,7 +1557,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Apr 2025 – Mar 2026</time>
       <div>
-        <h3 class="tl__org">API GmbH</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/api.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">API GmbH</h3></div>
         <div class="tl__role">Working Student, Outbound Goods</div>
         <div class="tl__loc">Germany</div>
         <ul class="tl__list"><li>Worked part-time next to my Master’s in a fully automated Industry 4.0 warehouse, handling outbound logistics and inventory together with the automated material flow and warehouse management systems.</li></ul>
@@ -1568,7 +1568,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Nov 2021 · 2 weeks</time>
       <div>
-        <h3 class="tl__org">MP Poorv Kshetra Vidyut Vitaran Co. Ltd.</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/mpez.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">MP Poorv Kshetra Vidyut Vitaran Co. Ltd.</h3></div>
         <div class="tl__role">Intern, Power Transmission and Distribution</div>
         <div class="tl__loc">Jabalpur, India · State power utility</div>
         <ul class="tl__list"><li>Two weeks at the utility’s Central Training Institute, learning live grid monitoring, protection and switching operations in SCADA.</li></ul>
@@ -1579,7 +1579,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">2020 – 2022 · Part-time</time>
       <div>
-        <h3 class="tl__org">TSD Corporation Limited</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/tsd.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">TSD Corporation Limited</h3></div>
         <div class="tl__role">Digital Marketing Intern</div>
         <div class="tl__loc">Remote</div>
         <ul class="tl__list"><li>Analysed campaign metrics and prepared structured Excel performance reports for client accounts.</li></ul>
@@ -1590,7 +1590,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">2018 – 2019</time>
       <div>
-        <h3 class="tl__org">Techniker Krankenkasse (TK)</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/tk.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">Techniker Krankenkasse (TK)</h3></div>
         <div class="tl__role">Customer Advisor</div>
         <div class="tl__loc">Germany</div>
         <ul class="tl__list"><li>Supported member acquisition and customer advice.</li></ul>
@@ -1804,7 +1804,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Apr 2024 – present</time>
       <div>
-        <h3 class="tl__org">RWTH Aachen University</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/rwth.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">RWTH Aachen University</h3></div>
         <div class="tl__role">M.Sc. Computer Engineering</div>
         <div class="tl__loc">Aachen</div>
         <ul class="tl__list"><li>Focus on XR, AI/ML and audio signal processing. Coursework includes Virtual Reality I &amp; II (VR II oral exam: 1.3), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.</li><li>Research seminar on VLA-JEPA (a vision-language-action model for robotics) with a written paper and a talk. While checking the derivations I found two mathematical errors in the original paper.</li><li>Acoustic Virtual Reality lab: HRTF binaural synthesis, crosstalk cancellation and VBAP in Python (pyfar, NumPy, SciPy), plus image-source room acoustics in MATLAB and RAVEN.</li></ul>
@@ -1815,7 +1815,7 @@ html.is-transitioning .noise-overlay {
     <div class="tl__item">
       <time class="tl__when">Sep 2018 – Dec 2023</time>
       <div>
-        <h3 class="tl__org">FH Aachen University of Applied Sciences</h3>
+        <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/fh-aachen.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FH Aachen University of Applied Sciences</h3></div>
         <div class="tl__role">B.Eng. Electrical Engineering</div>
         <div class="tl__loc">Campus Jülich</div>
         <ul class="tl__list"><li>Taught fully in German, specialising in power engineering. Core modules: Control Engineering, Automation &amp; Process Control, Electrical Drives, Measurement Technology, Power Distribution and High-Voltage Engineering.</li><li>Five independent IEC 61131-3 PLC projects in PC Worx, from circuit schematics to commissioning and fault finding, plus PID and state-space control in MATLAB/Simulink.</li><li>Bachelor’s thesis on India’s energy mix and the role of nuclear power in decarbonisation (grade: good).</li></ul>
@@ -1906,6 +1906,7 @@ html.is-transitioning .noise-overlay {
   
   
   
+  
   </div>
 
   <footer class="foot">
@@ -1976,7 +1977,7 @@ const DATA = {
   experience: [
     {
       when: {en: "Oct 2026 – present", de: "seit Okt 2026"},
-      org: "2Sync GmbH", mono: "2S",
+      org: "2Sync GmbH", mono: "2S", logo: "img/logos/2sync.webp",
       role: {en: "XR Development Intern", de: "Praktikant XR-Entwicklung"},
       loc: {en: "Potsdam, Germany · VR startup (first month on site, now remote)", de: "Potsdam, Deutschland · VR-Start-up (erster Monat vor Ort, jetzt remote)"},
       bullets: [
@@ -1993,7 +1994,7 @@ const DATA = {
     },
     {
       when: {en: "Apr 2026 – present", de: "seit Apr 2026"},
-      org: "Kellermann Lighting GmbH &amp; Co. KG", mono: "K",
+      org: "Kellermann Lighting GmbH &amp; Co. KG", mono: "K", logo: "img/logos/kellermann.webp",
       role: {en: "Online Marketing &amp; Web Development (working student, now mini-job)", de: "Online-Marketing &amp; Webentwicklung (Werkstudent, jetzt Minijob)"},
       loc: {en: "Würselen, Germany · Motorcycle lighting", de: "Würselen, Deutschland · Motorradbeleuchtung"},
       bullets: [
@@ -2010,7 +2011,7 @@ const DATA = {
     },
     {
       when: {en: "Jul 2026 – Oct 2026", de: "Jul 2026 – Okt 2026"},
-      org: "FlyRank Corp.", mono: "FR",
+      org: "FlyRank Corp.", mono: "FR", logo: "img/logos/flyrank.webp",
       role: {en: "Backend AI Engineering Intern (remote)", de: "Praktikant Backend AI Engineering (remote)"},
       loc: {en: "USA · Remote", de: "USA · Remote"},
       bullets: [
@@ -2025,7 +2026,7 @@ const DATA = {
     },
     {
       when: {en: "Apr 2025 – Mar 2026", de: "Apr 2025 – Mär 2026"},
-      org: "API GmbH", mono: "API",
+      org: "API GmbH", mono: "API", logo: "img/logos/api.webp",
       role: {en: "Working Student, Outbound Goods", de: "Werkstudent Warenausgang"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
@@ -2040,7 +2041,7 @@ const DATA = {
     },
     {
       when: {en: "Nov 2021 · 2 weeks", de: "Nov 2021 · 2 Wochen"},
-      org: "MP Poorv Kshetra Vidyut Vitaran Co. Ltd.", mono: "MP",
+      org: "MP Poorv Kshetra Vidyut Vitaran Co. Ltd.", mono: "MP", logo: "img/logos/mpez.webp",
       role: {en: "Intern, Power Transmission and Distribution", de: "Praktikant Energieübertragung und -verteilung"},
       loc: {en: "Jabalpur, India · State power utility", de: "Jabalpur, Indien · Staatlicher Stromversorger"},
       bullets: [
@@ -2051,7 +2052,7 @@ const DATA = {
     },
     {
       when: {en: "2020 – 2022 · Part-time", de: "2020 – 2022 · Teilzeit"},
-      org: "TSD Corporation Limited", mono: "TSD",
+      org: "TSD Corporation Limited", mono: "TSD", logo: "img/logos/tsd.webp",
       role: {en: "Digital Marketing Intern", de: "Praktikant Digital Marketing"},
       loc: {en: "Remote", de: "Remote"},
       bullets: [
@@ -2062,7 +2063,7 @@ const DATA = {
     },
     {
       when: {en: "2018 – 2019", de: "2018 – 2019"},
-      org: "Techniker Krankenkasse (TK)", mono: "TK",
+      org: "Techniker Krankenkasse (TK)", mono: "TK", logo: "img/logos/tk.webp",
       role: {en: "Customer Advisor", de: "Kundenberater"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
@@ -2075,7 +2076,7 @@ const DATA = {
 
   education: [
     {
-      org:"RWTH Aachen University", mono:"RWTH",
+      org:"RWTH Aachen University", mono:"RWTH", logo:"img/logos/rwth.webp",
       role:{en:"M.Sc. Computer Engineering", de:"M.Sc. Computer Engineering"},
       when:{en:"Apr 2024 – present", de:"seit Apr 2024"},
       loc:{en:"Aachen", de:"Aachen"},
@@ -2090,7 +2091,7 @@ const DATA = {
       tags:["XR","AI / ML",{en:"Audio Signal Processing", de:"Audiosignalverarbeitung"},"Python","MATLAB"]
     },
     {
-      org:"FH Aachen University of Applied Sciences", mono:"FH",
+      org:"FH Aachen University of Applied Sciences", mono:"FH", logo:"img/logos/fh-aachen.webp",
       role:{en:"B.Eng. Electrical Engineering", de:"B.Eng. Elektrotechnik"},
       when:{en:"Sep 2018 – Dec 2023", de:"Sep 2018 – Dez 2023"},
       loc:{en:"Campus Jülich", de:"Campus Jülich"},
