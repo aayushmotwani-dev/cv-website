@@ -1304,6 +1304,58 @@ html.is-transitioning .noise-overlay {
   .hero__now { font-size: 0.88rem; }
   .proj-label--more { margin-top: 48px; }
 }
+
+/* --- Hero: split layout with photo and project prints --- */
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero__text { min-width: 0; }
+.hero__grid .hero__name { font-size: clamp(3rem, 6.6vw, 5.8rem); }
+.hero__grid .hero__tag { max-width: 30ch; }
+.hero__grid .hero__btns { gap: 10px; }
+.hero__grid .hero__btns .btn { padding-left: 20px; padding-right: 20px; }
+.hero__visual { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1.08; justify-self: end; }
+.plate {
+  position: absolute; margin: 0; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 10px; padding: 7px 7px 0;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 18px 40px -18px rgba(44, 36, 29, 0.35);
+}
+.dark-theme .plate { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+.plate img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.plate figcaption, .plate span {
+  display: block; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); padding: 7px 2px 8px;
+}
+.plate--photo { right: 4%; top: 0; width: 64%; padding: 9px; border-radius: 999px 999px 12px 12px; z-index: 1; }
+.plate--photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 6px 6px; }
+.plate--photo figcaption { text-align: center; }
+.plate--proj { width: 46%; z-index: 2; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.plate--proj img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.plate--p1 { left: 0; top: 12%; transform: rotate(-4deg); }
+.plate--p2 { left: 5%; bottom: 3%; transform: rotate(3deg); }
+.plate--p3 { right: 0; bottom: 0; width: 42%; transform: rotate(-2deg); z-index: 3; }
+.plate--p3 img { object-position: center; }
+@media (hover: hover) {
+  .plate--p1:hover { transform: rotate(-2deg) translateY(-6px); }
+  .plate--p2:hover { transform: rotate(1deg) translateY(-6px); }
+  .plate--p3:hover { transform: rotate(0deg) translateY(-6px); }
+}
+.theme-8bit .plate { border: 2px solid var(--border) !important; box-shadow: 4px 4px 0 var(--shadow) !important; }
+.theme-8bit .plate--photo, .theme-8bit .plate--photo img { border-radius: 8px !important; }
+@media (max-width: 1024px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+}
+@media (max-width: 860px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__visual { justify-self: center; max-width: 440px; margin-top: 8px; }
+}
+@media (max-width: 480px) {
+  .hero__visual { max-width: 340px; }
+  .plate--p2 { display: none; }
+  .plate--photo { width: 66%; right: 6%; }
+  .plate--p1 { top: 18%; width: 50%; }
+  .plate--p3 { width: 48%; bottom: 4%; }
+}
+@media print { .hero__visual { display: none; } .hero__grid { display: block; } }
+
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
   .links { gap: 0 22px; margin-top: 4px; }
@@ -1407,11 +1459,29 @@ html.is-transitioning .noise-overlay {
   <div class="wrap">
 
     <section id="hero">
-      <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles anywhere in Germany</div>
-      <h1 class="hero__name">Aayush Motwani</h1>
-      <p class="hero__tag" id="heroTag">Electrical engineer (B.Eng., FH Aachen) and Computer Engineering Master’s student at RWTH Aachen. I build across <em>automation, software and XR</em>.</p>
-      <p class="hero__now" id="heroNow"><b>Now</b> XR intern at 2Sync (Unity, C#, Meta Quest) · Online marketing and web development at Kellermann Lighting</p>
-      <div class="hero__btns" id="heroBtns"><a class="btn btn--primary" href="#projects">View projects</a><a class="btn" href="mailto:aayushmotwani@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/aayush-motwani-668996103/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/aayushmotwani-dev" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles anywhere in Germany</div>
+          <h1 class="hero__name">Aayush Motwani</h1>
+          <p class="hero__tag" id="heroTag">Electrical engineer (B.Eng., FH Aachen) and Computer Engineering Master’s student at RWTH Aachen. I build across <em>automation, software and XR</em>.</p>
+          <p class="hero__now" id="heroNow"><b>Now</b> XR intern at 2Sync (Unity, C#, Meta Quest) · Online marketing and web development at Kellermann Lighting</p>
+          <div class="hero__btns" id="heroBtns"><a class="btn btn--primary" href="#projects">View projects</a><a class="btn" href="mailto:aayushmotwani@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/aayush-motwani-668996103/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/aayushmotwani-dev" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+        <div class="hero__visual">
+          <figure class="plate plate--photo">
+            <img src="img/aayush.webp" alt="Portrait of Aayush Motwani" width="800" height="1000" fetchpriority="high" decoding="async">
+          </figure>
+          <a class="plate plate--proj plate--p1" href="#projects" tabindex="-1" aria-hidden="true">
+            <img src="img/fernblick.webp" alt="" width="1200" height="750" decoding="async"><span>Fernblick · IEC 104</span>
+          </a>
+          <a class="plate plate--proj plate--p2" href="#projects" tabindex="-1" aria-hidden="true">
+            <img src="img/energieklar.webp" alt="" width="1200" height="750" decoding="async"><span>EnergieKlar · Unity</span>
+          </a>
+          <a class="plate plate--proj plate--p3" href="#projects" tabindex="-1" aria-hidden="true">
+            <img src="img/take-one.webp" alt="" width="1200" height="750" decoding="async"><span>Take One · Quest 3</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section id="focus">
@@ -1816,6 +1886,8 @@ html.is-transitioning .noise-overlay {
       </div>
     </section>
 
+  
+  
   
   
   </div>
