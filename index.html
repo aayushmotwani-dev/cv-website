@@ -1356,6 +1356,22 @@ html.is-transitioning .noise-overlay {
 }
 @media print { .hero__visual { display: none; } .hero__grid { display: block; } }
 
+
+/* --- Company logos in the timeline --- */
+.tl__head { display: flex; align-items: center; gap: 12px; }
+.tl__logo {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--rule); background: var(--card); overflow: hidden;
+}
+.tl__logo span {
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-2);
+}
+.tl__logo--img { background: #fff; padding: 5px; }
+.tl__logo--img img { width: 100%; height: 100%; object-fit: contain; }
+.tl__head + .tl__role { margin-top: 6px; }
+.theme-8bit .tl__logo { border-radius: 6px !important; border: 2px solid var(--border) !important; }
+
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
   .links { gap: 0 22px; margin-top: 4px; }
@@ -1960,7 +1976,7 @@ const DATA = {
   experience: [
     {
       when: {en: "Oct 2026 – present", de: "seit Okt 2026"},
-      org: "2Sync GmbH",
+      org: "2Sync GmbH", mono: "2S",
       role: {en: "XR Development Intern", de: "Praktikant XR-Entwicklung"},
       loc: {en: "Potsdam, Germany · VR startup (first month on site, now remote)", de: "Potsdam, Deutschland · VR-Start-up (erster Monat vor Ort, jetzt remote)"},
       bullets: [
@@ -1977,7 +1993,7 @@ const DATA = {
     },
     {
       when: {en: "Apr 2026 – present", de: "seit Apr 2026"},
-      org: "Kellermann Lighting GmbH &amp; Co. KG",
+      org: "Kellermann Lighting GmbH &amp; Co. KG", mono: "K",
       role: {en: "Online Marketing &amp; Web Development (working student, now mini-job)", de: "Online-Marketing &amp; Webentwicklung (Werkstudent, jetzt Minijob)"},
       loc: {en: "Würselen, Germany · Motorcycle lighting", de: "Würselen, Deutschland · Motorradbeleuchtung"},
       bullets: [
@@ -1994,7 +2010,7 @@ const DATA = {
     },
     {
       when: {en: "Jul 2026 – Oct 2026", de: "Jul 2026 – Okt 2026"},
-      org: "FlyRank Corp.",
+      org: "FlyRank Corp.", mono: "FR",
       role: {en: "Backend AI Engineering Intern (remote)", de: "Praktikant Backend AI Engineering (remote)"},
       loc: {en: "USA · Remote", de: "USA · Remote"},
       bullets: [
@@ -2009,7 +2025,7 @@ const DATA = {
     },
     {
       when: {en: "Apr 2025 – Mar 2026", de: "Apr 2025 – Mär 2026"},
-      org: "API GmbH",
+      org: "API GmbH", mono: "API",
       role: {en: "Working Student, Outbound Goods", de: "Werkstudent Warenausgang"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
@@ -2024,7 +2040,7 @@ const DATA = {
     },
     {
       when: {en: "Nov 2021 · 2 weeks", de: "Nov 2021 · 2 Wochen"},
-      org: "MP Poorv Kshetra Vidyut Vitaran Co. Ltd.",
+      org: "MP Poorv Kshetra Vidyut Vitaran Co. Ltd.", mono: "MP",
       role: {en: "Intern, Power Transmission and Distribution", de: "Praktikant Energieübertragung und -verteilung"},
       loc: {en: "Jabalpur, India · State power utility", de: "Jabalpur, Indien · Staatlicher Stromversorger"},
       bullets: [
@@ -2035,7 +2051,7 @@ const DATA = {
     },
     {
       when: {en: "2020 – 2022 · Part-time", de: "2020 – 2022 · Teilzeit"},
-      org: "TSD Corporation Limited",
+      org: "TSD Corporation Limited", mono: "TSD",
       role: {en: "Digital Marketing Intern", de: "Praktikant Digital Marketing"},
       loc: {en: "Remote", de: "Remote"},
       bullets: [
@@ -2046,7 +2062,7 @@ const DATA = {
     },
     {
       when: {en: "2018 – 2019", de: "2018 – 2019"},
-      org: "Techniker Krankenkasse (TK)",
+      org: "Techniker Krankenkasse (TK)", mono: "TK",
       role: {en: "Customer Advisor", de: "Kundenberater"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
@@ -2463,7 +2479,7 @@ function render() {
     <div class="tl__item">
       <time class="tl__when">${t(it.when)}</time>
       <div>
-        <h3 class="tl__org">${it.org}</h3>
+        <div class="tl__head">${(it.logo || it.mono) ? `<span class="tl__logo${it.logo ? " tl__logo--img" : ""}" aria-hidden="true">${it.logo ? `<img src="${it.logo}" alt="" width="96" height="96" loading="lazy" decoding="async">` : `<span>${it.mono}</span>`}</span>` : ""}<h3 class="tl__org">${it.org}</h3></div>
         <div class="tl__role">${t(it.role)}</div>
         <div class="tl__loc">${t(it.loc)}</div>
         <ul class="tl__list">${it.bullets.map(b => `<li>${t(b)}</li>`).join("")}</ul>
