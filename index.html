@@ -2010,6 +2010,34 @@ html.music-on #viz { opacity: 1; }
 .nav-dd__panel--wide .nav-dd__group + .nav-dd__group .nav-sub__txt { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nav-dd__panel--wide .nav-dd__group + .nav-dd__group .nav-sub { padding-top: 6px; padding-bottom: 6px; }
 .nav-dd__panel--wide .nav-dd__group + .nav-dd__group .nav-sub__m { flex: none; }
+
+/* whole pictures: no cropping, soft blurred fill behind */
+.media-fit { position: relative; isolation: isolate; overflow: hidden; }
+.media-fit::before {
+  content: ""; position: absolute; inset: -40px; z-index: -1;
+  background: var(--img) center / cover no-repeat;
+  filter: blur(30px) saturate(1.15); opacity: 0.55; transform: scale(1.08);
+}
+.media-fit img { position: relative; object-fit: contain !important; object-position: center !important; background: transparent; }
+.feat__media.media-fit img { width: 100%; height: 100%; }
+.feat-grid.is-stack .feat__media.media-fit { display: flex; align-items: center; justify-content: center; padding: 18px; }
+.feat-grid.is-stack .feat__media.media-fit img { height: auto; max-height: 100%; border-radius: 8px; box-shadow: 0 14px 30px -16px rgba(0,0,0,0.5); }
+.deck-card__media.media-fit { align-items: center; justify-content: center; padding: 18px; }
+.deck-card__media.media-fit img { height: auto; max-height: 100%; min-height: 0 !important; border-radius: 8px; box-shadow: 0 14px 30px -16px rgba(0,0,0,0.5); }
+#more-showcase.is-list .deck-card__media.media-fit { padding: 12px; }
+
+/* stacks: the card on top stays solid, the ones behind turn see-through */
+.is-stack > .stack-card { opacity: calc(1 - min(var(--d), 1) * 0.5); transition: opacity 0.15s linear; }
+.deck-card:not([data-layer="0"]):not([data-layer="back"]) {
+  background: color-mix(in srgb, var(--card) 38%, transparent) !important;
+  border-color: color-mix(in srgb, var(--rule) 60%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+}
+.deck-card[data-layer="1"] { opacity: 0.85; }
+.deck-card[data-layer="2"] { opacity: 0.6; }
+.deck-card[data-layer="3"] { opacity: 0.4; }
+.deck-card[data-layer="0"] { opacity: 1; }
+@media print { .is-stack > .stack-card { opacity: 1 !important; } .media-fit::before { display: none; } }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2278,7 +2306,7 @@ html.music-on #viz { opacity: 1; }
     <span class="stack-anchor" id="feat-0" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="0">
       <span class="stack-count" aria-hidden="true">01 / 05</span>
-      <figure class="feat__media"><img src="img/fernblick.webp" alt="Fernblick control centre with measurements, single-line diagram and station inputs" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <figure class="feat__media media-fit" style="--img:url('img/fernblick.webp')"><img src="img/fernblick.webp" alt="Fernblick control centre with measurements, single-line diagram and station inputs" width="1200" height="750" loading="lazy" decoding="async"></figure>
       <div class="feat__body">
         <div class="feat__ctx">Personal project · Automation &amp; energy</div>
         <h3 class="feat__t">Fernblick</h3>
@@ -2294,7 +2322,7 @@ html.music-on #viz { opacity: 1; }
     <span class="stack-anchor" id="feat-1" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="1">
       <span class="stack-count" aria-hidden="true">02 / 05</span>
-      <figure class="feat__media"><img src="img/energieklar.webp" alt="EnergieKlar overview with the forecast balance, annual cost and monthly usage chart" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <figure class="feat__media media-fit" style="--img:url('img/energieklar.webp')"><img src="img/energieklar.webp" alt="EnergieKlar overview with the forecast balance, annual cost and monthly usage chart" width="1200" height="750" loading="lazy" decoding="async"></figure>
       <div class="feat__body">
         <div class="feat__ctx">Personal project · Energy &amp; software</div>
         <h3 class="feat__t">EnergieKlar</h3>
@@ -2310,7 +2338,7 @@ html.music-on #viz { opacity: 1; }
     <span class="stack-anchor" id="feat-2" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="2">
       <span class="stack-count" aria-hidden="true">03 / 05</span>
-      <figure class="feat__media"><img src="img/take-one.webp" alt="Take One logo: a film clapperboard with a camera lens, VR film pre-visualization" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <figure class="feat__media media-fit" style="--img:url('img/take-one.webp')"><img src="img/take-one.webp" alt="Take One logo: a film clapperboard with a camera lens, VR film pre-visualization" width="1200" height="750" loading="lazy" decoding="async"></figure>
       <div class="feat__body">
         <div class="feat__ctx">Developed at 2Sync · XR</div>
         <h3 class="feat__t">Take One</h3>
@@ -2326,7 +2354,7 @@ html.music-on #viz { opacity: 1; }
     <span class="stack-anchor" id="feat-3" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="3">
       <span class="stack-count" aria-hidden="true">04 / 05</span>
-      <figure class="feat__media"><img src="img/vr-imax.webp" alt="VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <figure class="feat__media media-fit" style="--img:url('img/vr-imax.webp')"><img src="img/vr-imax.webp" alt="VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats" width="1200" height="750" loading="lazy" decoding="async"></figure>
       <div class="feat__body">
         <div class="feat__ctx">Side project · XR</div>
         <h3 class="feat__t">VR IMAX Theatre</h3>
@@ -2491,7 +2519,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-3" data-index="3" data-group="xr" data-layer="3" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/spatial-rift.webp" alt="Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/spatial-rift.webp')"><img src="img/spatial-rift.webp" alt="Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2507,7 +2535,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-4" data-index="4" data-group="xr" data-layer="back" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/redline.webp" alt="Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/redline.webp')"><img src="img/redline.webp" alt="Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2539,7 +2567,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-6" data-index="6" data-group="sw" data-layer="back" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/quire.webp" alt="Quire showing a two-page book spread with the WebGL page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/quire.webp')"><img src="img/quire.webp" alt="Quire showing a two-page book spread with the WebGL page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2555,7 +2583,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="sw" data-layer="back" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/manuscripta.webp" alt="Manuscripta Neural Net node graph connecting story characters, events and locations" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/manuscripta.webp')"><img src="img/manuscripta.webp" alt="Manuscripta Neural Net node graph connecting story characters, events and locations" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2571,7 +2599,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="sw" data-layer="back" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/vinyl-deck.webp" alt="Vinyl Deck transparent acrylic direct-drive turntable deck design" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/vinyl-deck.webp')"><img src="img/vinyl-deck.webp" alt="Vinyl Deck transparent acrylic direct-drive turntable deck design" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2651,7 +2679,7 @@ html.music-on #viz { opacity: 1; }
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-13" data-index="13" data-group="sw" data-layer="back" aria-hidden="true">
-          <figure class="deck-card__media"><img src="img/cv-site.webp" alt="Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates" width="1200" height="750" loading="lazy" decoding="async"></figure>
+          <figure class="deck-card__media media-fit" style="--img:url('img/cv-site.webp')"><img src="img/cv-site.webp" alt="Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
@@ -2797,6 +2825,7 @@ html.music-on #viz { opacity: 1; }
       </div>
     </section>
 
+  
   
   
   
@@ -4120,7 +4149,7 @@ function render() {
   };
   const renderMedia = (p, cls) => {
     if (p.img) {
-      return `<figure class="${cls}"><img src="${p.img.src}" alt="${t(p.img.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>`;
+      return `<figure class="${cls} media-fit" style="--img:url('${p.img.src}')"><img src="${p.img.src}" alt="${t(p.img.alt)}" width="1200" height="750" loading="lazy" decoding="async"></figure>`;
     }
     const f = p.facts || [];
     const head = f[0] && f[0].big ? `<div class="facts__big"><span>${f[0].big}</span><p>${t(f[0].k)}</p></div>` : "";
