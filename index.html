@@ -2,12 +2,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Aayush Motwani</title>
-<meta name="description" content="Aayush Motwani, electrical engineer (B.Eng.) and Computer Engineering M.Sc. student at RWTH Aachen, working across PLC automation, software and XR. Open to full-time roles across Germany.">
+<meta name="description" content="Aayush Motwani, electrical engineer (B.Eng.) and Master’s student at RWTH Aachen. PLCs, software and XR. Looking for a full-time job in Germany.">
 <meta name="theme-color" id="meta-theme-color" content="#F0EAD6">
 
 <!-- Open Graph & Twitter Cards -->
 <meta property="og:title" content="Aayush Motwani">
-<meta property="og:description" content="Electrical engineer (B.Eng.) and Computer Engineering M.Sc. student at RWTH Aachen: PLC automation, software and XR.">
+<meta property="og:description" content="Electrical engineer (B.Eng.) and Master’s student at RWTH Aachen. PLCs, software and XR.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://aayushmotwani.vercel.app/">
 <meta name="twitter:card" content="summary">
@@ -2398,6 +2398,43 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
   .mobile-nav-item { display: inline-flex; align-items: center; min-height: 44px; }
   .more-view__btn { min-height: 40px; padding: 5px 14px; }
 }
+
+/* ============================================================
+   CARD BY CARD, second edition: one clear stop per card
+   ============================================================ */
+.is-stack > .stack-card { margin-bottom: 22vh; border-radius: 18px; }
+.is-stack > .stack-card.is-last, .is-stack > .stack-card:last-of-type { margin-bottom: 0; }
+.is-stack > .stack-card::before { display: none; }
+.is-stack > .stack-card {
+  scale: calc(1 - var(--d) * 0.028);
+  box-shadow: 0 1px 2px rgba(40, 28, 16, 0.07), 0 -10px 30px -18px rgba(40, 28, 16, 0.28), 0 30px 60px -34px rgba(40, 28, 16, 0.45);
+}
+:root.dark-theme .is-stack > .stack-card { box-shadow: 0 1px 0 rgba(255,255,255,0.07) inset, 0 -12px 34px -16px rgba(0,0,0,0.7), 0 30px 60px -30px rgba(0,0,0,0.85); }
+
+/* quieter labels: normal letters instead of code-style capitals */
+.sec-marker .sec-num, .sec-marker .sec-sep { display: none; }
+html:not(.theme-8bit) :is(.feat__ctx, .feat__pb dt, .tl.is-stack .tl__when, .stack-count, .stack-index__l small, .proj-label, .hero__mark, .hero__now b, .quick dt, .contact-k, .more-count, .more-card__ctx, .more-view__btn, .more-filter, .links a, .all-repos, .links__note, .nav-sub__m, .nav-dd__title, .tag, .md-tab__cat, .more-card__cat, .feat__stack, .mini__stack, .facts__list li, .deck__btn, .deck__btn span, .foot span, .more-foot__note, .stack-index__n) {
+  font-family: var(--sans); text-transform: none; letter-spacing: 0;
+}
+html:not(.theme-8bit) :is(.feat__ctx, .feat__stack, .mini__stack, .links a, .all-repos, .hero__now b, .hero__mark, .quick dt, .contact-k, .deck__btn, .deck__btn span) { font-size: 0.88rem; }
+html:not(.theme-8bit) .feat__pb dt { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 10px; }
+html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
+.stack-count, .stack-index__n { font-variant-numeric: lining-nums tabular-nums; }
+
+@media (max-width: 860px) { .is-stack > .stack-card { margin-bottom: 16vh; } }
+@media (max-width: 640px) {
+  .is-stack > .stack-card { margin-bottom: 14vh; border-radius: 16px; scale: calc(1 - var(--d) * 0.02); }
+  .tl__list:not(.open) .is-extra-m { display: none; }
+  .tl.is-stack > .tl__item, .tl.is-stack > .tl__item:first-of-type { padding: 18px 18px 18px; row-gap: 10px; }
+  .tl__loc { display: none; }
+  .feat__pb:not(.open) ~ .feat__stack { display: none; }
+  .feat-grid.is-stack .feat__body { padding: 16px 18px 12px; }
+  .feat__sub { margin-bottom: 12px; }
+  .feat__more { margin-bottom: 6px; }
+  .feat__stats li, .feat__stats li:first-child { padding: 10px 8px 12px 14px; }
+}
+@media (min-width: 641px) { .tl__list .is-extra-m { display: list-item; } }
+@media print { .tl__list .is-extra-m { display: list-item !important; } .feat__stack { display: block !important; } }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2455,7 +2492,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
       <button type="button" class="nav-dd__btn" aria-expanded="false" aria-label="Projects: show contents"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button>
       <div class="nav-dd__panel nav-dd__panel--wide">
         <div class="nav-dd__group"><div class="nav-dd__title">Featured projects</div>
-          <a class="nav-sub nav-sub--thumb" href="#feat-0"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/fernblick.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Fernblick</span><span class="nav-sub__m">Telecontrol demonstrator using IEC 60870-5-104 and CODESYS</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-1"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lastwaechter.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lastwächter S7</span><span class="nav-sub__m">Peak-load manager for a small factory on a Siemens S7-1200 G2</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-2"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lichttest.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lichttest S7</span><span class="nav-sub__m">End-of-line test station for LED modules on a Siemens S7-1200 G2</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-3"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/energieklar.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">EnergieKlar</span><span class="nav-sub__m">Electricity bill forecasting with an interactive 3D apartment</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-4"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/take-one.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Take One</span><span class="nav-sub__m">Hand-tracked mixed-reality film studio for Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-5"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/vr-imax.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">VR IMAX Theatre</span><span class="nav-sub__m">Full-scale virtual cinema for local films and the web on Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-6"><span class="nav-sub__ic nav-sub__ic--thumb nav-sub__ic--mono" aria-hidden="true">FB</span><span class="nav-sub__txt"><span class="nav-sub__t">FlyRank backend portfolio</span><span class="nav-sub__m">Nine tested Node.js and Express backend services</span></span></a>
+          <a class="nav-sub nav-sub--thumb" href="#feat-0"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/fernblick.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Fernblick</span><span class="nav-sub__m">A substation and its control centre, simulated over IEC 60870-5-104</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-1"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lastwaechter.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lastwächter S7</span><span class="nav-sub__m">Keeps a small factory below its power limit, on a Siemens S7-1200 G2</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-2"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lichttest.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lichttest S7</span><span class="nav-sub__m">Test station for LED modules, on a Siemens S7-1200 G2</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-3"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/energieklar.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">EnergieKlar</span><span class="nav-sub__m">Shows early if your electricity bill will be too high</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-4"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/take-one.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Take One</span><span class="nav-sub__m">Plan a film scene with your hands, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-5"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/vr-imax.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">VR IMAX Theatre</span><span class="nav-sub__m">A full-size cinema for your own films, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-6"><span class="nav-sub__ic nav-sub__ic--thumb nav-sub__ic--mono" aria-hidden="true">FB</span><span class="nav-sub__txt"><span class="nav-sub__t">FlyRank backend portfolio</span><span class="nav-sub__m">Nine backend services in Node.js and Express</span></span></a>
         </div>
         <div class="nav-dd__group"><div class="nav-dd__title">Further projects</div>
           <a class="nav-sub" href="#more-showcase" data-more="0"><span class="nav-sub__dot nav-sub__dot--eng" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Five PLC automation projects</span><span class="nav-sub__m">PLC Automation</span></span></a><a class="nav-sub" href="#more-showcase" data-more="1"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Offline video pipeline</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="2"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Acoustic Virtual Reality lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="3"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Spatial Rift Lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="4"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Redline Renegades</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="5"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Kellermann Content Studio</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="6"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Quire</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="7"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Manuscripta</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="8"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Vinyl Deck</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="9"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Job search pipeline</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="10"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Social media dashboard</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="11"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Jabalpur Generic Meds</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="12"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">ChronoVerse</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="13"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">This website</span><span class="nav-sub__m">Software</span></span></a>
@@ -2526,9 +2563,9 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
     <section id="hero">
       <div class="hero__grid">
         <div class="hero__text">
-          <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Open to full-time positions across Germany</div>
+          <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Looking for a full-time job in Germany</div>
           <h1 class="hero__name">Aayush Motwani</h1>
-          <p class="hero__tag" id="heroTag">Electrical engineer (B.Eng., FH Aachen) and Computer Engineering Master’s student at RWTH Aachen, working across <em>PLC automation, software and XR</em>.</p>
+          <p class="hero__tag" id="heroTag">I’m an electrical engineer (B.Eng., FH Aachen) and I’m doing my Master’s in Computer Engineering at RWTH Aachen. I work with <em>PLCs, software and XR</em>.</p>
           <p class="hero__now" id="heroNow"><b>Currently</b> XR Development Intern at 2Sync (Unity, C#, Meta Quest) · Online Marketing &amp; Web Development at Kellermann Lighting</p>
           <div class="hero__btns" id="heroBtns"><a class="btn btn--primary" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/aayush-motwani-668996103/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/aayushmotwani-dev" target="_blank" rel="noopener noreferrer">GitHub</a></div><p id="heroPick" class="hero__pick"><span>Straight to projects in</span> <a href="#projects" data-field="eng">Automation</a><a href="#projects" data-field="sw">Software</a><a href="#projects" data-field="xr">XR</a></p>
         </div>
@@ -2557,16 +2594,16 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="sec-body">
           <div class="focus-grid" id="pillars"><dl class="quick"><div><dt>Looking for</dt><dd>Full-time role, anywhere in Germany</dd></div><div><dt>Can start</dt><dd>Four weeks after an offer</dd></div><div><dt>Degree</dt><dd>B.Eng. Electrical Engineering</dd></div><div><dt>Languages</dt><dd>German B2, English C1, Hindi</dd></div></dl>
     <div class="focus-item">
-      <h3 class="focus-item__h">Electrical engineering first</h3>
-      <div class="focus-item__b">I am an electrical engineer with a B.Eng. from FH Aachen, completed entirely in German with a focus on power engineering, control systems and PLC automation. Across five IEC 61131-3 projects, I took each system from electrical schematics through programming and commissioning to systematic fault finding, learning first-hand how industrial plants behave under real operating conditions. To explore substation telecontrol in depth, I later built Fernblick, an open-source IEC 60870-5-104 demonstrator.</div>
+      <h3 class="focus-item__h">Electrical engineering</h3>
+      <div class="focus-item__b">I studied electrical engineering at FH Aachen, all of it in German, with a focus on power engineering, control and PLC programming. In five PLC projects I went from the schematic to the program, got the thing running and then went looking for the faults. Later I wanted to understand how a substation talks to its control centre, so I built Fernblick.</div>
     </div>
     <div class="focus-item">
-      <h3 class="focus-item__h">Then software and XR</h3>
-      <div class="focus-item__b">In my Master’s in Computer Engineering at RWTH Aachen, I have broadened that engineering foundation into software development, XR and spatial audio. At Kellermann Lighting I build internal tools, including an offline local-AI video pipeline and the Kellermann Content Studio. During my backend internship at FlyRank I shipped tested Node.js services, and at the Potsdam VR start-up 2Sync I took “Take One”, a hand-tracked film pre-visualisation studio for Meta Quest 3, from the initial concept to the Meta VR Start competition submission.</div>
+      <h3 class="focus-item__h">Software and XR</h3>
+      <div class="focus-item__b">The Master’s at RWTH added software, XR and audio. At Kellermann I shoot photos and videos, and I’ve written some of the tools we use for that. At FlyRank I wrote backend services in Node.js. At 2Sync I built Take One, a film studio for the Meta Quest 3 that you control with your hands. 2Sync entered it in the Meta VR Start competition.</div>
     </div>
     <div class="focus-item">
-      <h3 class="focus-item__h">What I am looking for</h3>
-      <div class="focus-item__b">I enjoy turning complex technical challenges into dependable tools that make everyday work simpler. I am looking for a full-time engineering role across Germany where I can bring together electrical engineering, software and thoughtful product design.</div>
+      <h3 class="focus-item__h">What I’m looking for</h3>
+      <div class="focus-item__b">A full-time job, anywhere in Germany. I like work best when I can build something, test it and then see it run, no matter if that’s a PLC, an app or a headset. I’d like to find a company where I can stay and grow.</div>
     </div></div>
         </div>
       </div>
@@ -2587,8 +2624,8 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/2sync.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">2Sync GmbH</h3></div>
         <div class="tl__role">XR Development Intern</div>
         <div class="tl__loc">Potsdam, Germany · VR start-up (first month on site, remote since)</div>
-        <ul class="tl__list" id="exp-list-0"><li>Designed and built <b>“Take One”</b>, a hand-tracked mixed-reality film pre-visualisation studio for Meta Quest 3, taking it from initial kick-off concept to the <b>signed v46 release build</b> submitted to Meta VR Start.</li><li>Profiled Quest 3 performance for a <b>locked 72 fps target</b>: cut camera-preview frame times from 10–11 ms to 6.4–7.9 ms, reduced repeated frames from up to 127 to 6 per minute, trimmed the APK from 125 MB to 70 MB, traced an external tester’s crash to foveated rendering and backed it with <b>215 automated tests</b>.</li><li>Rebuilt the <b>syncarena.io commercial site</b> in Astro with Stripe checkout tiers, a venue revenue calculator, dated cost guides, dark mode, a strict Content Security Policy and <b>123 automated tests</b> (100 Lighthouse scores for Accessibility and SEO), and set up the HubSpot lead workflow.</li><li class="is-extra">Engineered the spatial mixed-reality core: a 1:8 tabletop set placed on real surfaces via depth sensing, room scans turned into colour-coded block environments with on-device YOLO object recognition, and a 1:1 “Real scale” scout mode aligned to the physical room.</li><li class="is-extra">Created “Take One Puppets” so directors can act out scenes themselves: full-body motion recorded at 72 fps with hand and foot inverse kinematics retargeted directly onto digital puppet actors.</li><li class="is-extra">Built an in-headset AI video generation pipeline featuring hardware MP4 encoding via Android MediaCodec, automatic scene-driven prompts and resumable Seedance jobs.</li><li class="is-extra">Prototyped “Room Restyle” for SpatialRift, replacing scanned furniture volumes with proportionally matched sci-fi 3D assets built with Gemini, Hyper3D Rodin, WorldGen and Blender scripts, validated against overlap and wall-clearance rules.</li><li class="is-extra">Represented 2Sync at Games Ground with Spatial Strike, filmed event footage, edited frame-synced trailers combining camera and headset capture, tested three studio titles and produced the SyncArena website loop.</li></ul>
-        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-0" data-n="5">Show 5 more points</button>
+        <ul class="tl__list" id="exp-list-0"><li>Film shots usually get planned on flat storyboards. I designed and built <b>Take One</b>, a mixed-reality film studio for the Quest 3 where you plan them with your hands. The <b>signed release (v46)</b> went to Meta VR Start.</li><li>The app has to run at <b>72 fps</b>, or people feel sick. I got the camera preview from 10–11 ms down to 6.4–7.9 ms per frame, repeated frames from up to 127 to 6 a minute and the APK from 125 to 70 MB. I also found out why it crashed for an external tester (foveated rendering). <b>215 automated tests</b> back it up.</li><li class="is-extra-m">Rebuilt <b>syncarena.io</b>, the sales website, in Astro: Stripe checkout, a calculator that shows venues what they could earn, cost guides and dark mode. It has <b>123 automated tests</b> and scores 100 in Lighthouse for accessibility and SEO. New leads go straight into HubSpot.</li><li class="is-extra">In Take One the film set stands on your real table at 1:8. Scanned rooms turn into coloured block sets, YOLO recognises the objects right on the headset, and in “Real scale” you walk through the set at full size.</li><li class="is-extra">Built Take One Puppets: directors act out a scene themselves, and the headset records their whole body at 72 fps and moves the characters with it.</li><li class="is-extra">You can also turn a scene into an AI video without taking the headset off. The clip is encoded on the device, the prompt comes from the scene, and a job that gets cut off picks up where it stopped (MediaCodec, Seedance).</li><li class="is-extra">For SpatialRift I tried out “Room Restyle”: it swaps your scanned furniture for sci-fi models of the same size, made with Gemini, Hyper3D Rodin, WorldGen and Blender scripts. It checks that nothing overlaps or ends up inside a wall.</li><li class="is-extra">Showed Spatial Strike at Games Ground, filmed there and cut trailers that match camera and headset footage frame by frame. I also tested three of the studio’s games and made the video loop on the SyncArena website.</li></ul>
+        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-0">Show more</button>
         
         <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Meta Quest 3</span><span class="tag">Meta XR SDK</span><span class="tag">MRUK</span><span class="tag">OpenXR</span><span class="tag">Hand &amp; Body Tracking</span><span class="tag">Passthrough MR</span><span class="tag">Hyper3D Rodin</span><span class="tag">Blender</span><span class="tag">Astro</span><span class="tag">Premiere Pro</span><span class="tag">ffmpeg</span><span class="tag">Git</span></div>
       </div>
@@ -2601,8 +2638,8 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/kellermann.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">Kellermann Lighting GmbH &amp; Co. KG</h3></div>
         <div class="tl__role">Online Marketing &amp; Web Development · working student, now mini-job</div>
         <div class="tl__loc">Würselen, Germany · Motorcycle lighting manufacturer</div>
-        <ul class="tl__list" id="exp-list-1"><li>Produced photo and video campaigns for Instagram, LinkedIn and Facebook, set up an in-house <b>green-screen studio</b> and authored bilingual scripts for “Der Kellermann Podcast”.</li><li>Built an <b>offline Node.js pipeline</b> that transcribes German videos with whisper.cpp, matches product mentions via local Ollama models and overlays the right product shots with Remotion, keeping internal footage strictly on local hardware.</li><li>Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase) to coordinate shoot schedules, bilingual script approvals and live teleprompting across devices.</li><li class="is-extra">Established a SolidWorks <b>STEP-to-Blender rendering workflow</b> for product visuals and contributed updates to the Shopware 6 online shop.</li><li class="is-extra">Prototyped an EU AI Act Article 50–aware background replacement tool (Python, Gradio, BiRefNet) that isolates products while leaving every product pixel completely untouched.</li></ul>
-        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-1" data-n="2">Show 2 more points</button>
+        <ul class="tl__list" id="exp-list-1"><li>I shoot photos and videos for Instagram, LinkedIn and Facebook, set up our own <b>green-screen studio</b> and write the scripts for “Der Kellermann Podcast” in German and English.</li><li>Putting product photos into every video by hand took too long, and unreleased footage can’t go to the cloud. So I wrote a <b>Node.js pipeline that runs offline</b>: whisper.cpp writes down what is said, a local model finds the products and Remotion puts in the right photo.</li><li class="is-extra-m">Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase). We plan our shoots in it, approve scripts in both languages and use it as a teleprompter.</li><li class="is-extra">Set up a way to turn our <b>SolidWorks files into Blender renders</b> for product pictures, and help out with the Shopware 6 shop.</li><li class="is-extra">Made a prototype that swaps the background of a product photo and doesn’t touch a single pixel of the product. I kept Article 50 of the EU AI Act in mind while building it (Python, Gradio, BiRefNet).</li></ul>
+        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-1">Show more</button>
         
         <div class="tags"><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">whisper.cpp</span><span class="tag">Remotion</span><span class="tag">Blender</span><span class="tag">DaVinci Resolve</span><span class="tag">Photoshop</span><span class="tag">Shopware 6</span></div>
       </div>
@@ -2615,7 +2652,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/flyrank.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FlyRank Corp.</h3></div>
         <div class="tl__role">Backend AI Engineering Intern (remote)</div>
         <div class="tl__loc">USA · Remote</div>
-        <ul class="tl__list" id="exp-list-2"><li>Completed <b>35 engineering assignments and two accepted capstone projects</b>, shipping well-documented Node.js and Express services backed by PostgreSQL, SQLite and Docker.</li><li>Enforced <b>strict validation</b> of incoming API requests and LLM outputs prior to persistence, paired with idempotent Inngest background workers that retry safely without duplicates.</li><li>Completed the <b>AI Fluency track</b> covering structured prompting, workflow automation, MCP architecture, automated PDF reporting and React Flow decision pipelines.</li></ul>
+        <ul class="tl__list" id="exp-list-2"><li><b>35 assignments and two final projects</b>, both accepted. Mostly Node.js and Express services with PostgreSQL, SQLite and Docker, and with documentation somebody else can follow.</li><li>APIs get sent wrong data, and language models make things up. So everything is <b>checked before it is saved</b>, and background jobs (Inngest) can run again without creating duplicates.</li><li>Also finished the <b>AI Fluency track</b>: prompting, workflow automation, MCP, automatic PDF reports and decision flows in React Flow.</li></ul>
         
         
         <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Inngest</span><span class="tag">REST APIs</span></div>
@@ -2629,7 +2666,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/api.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">API GmbH</h3></div>
         <div class="tl__role">Working Student, Outbound Goods</div>
         <div class="tl__loc">Germany</div>
-        <ul class="tl__list" id="exp-list-3"><li>Managed outbound shipping and inventory accuracy inside a fully automated Industry 4.0 distribution centre, working daily with automated material-flow and warehouse management systems.</li></ul>
+        <ul class="tl__list" id="exp-list-3"><li>Worked in outgoing goods in a fully automated warehouse, every day with the material-flow and warehouse management systems.</li></ul>
         
         
         <div class="tags"><span class="tag">Industry 4.0</span><span class="tag">Material Flow</span><span class="tag">WMS</span></div>
@@ -2643,7 +2680,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/mpez.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">MP Poorv Kshetra Vidyut Vitaran Co. Ltd.</h3></div>
         <div class="tl__role">Intern, Power Transmission and Distribution</div>
         <div class="tl__loc">Jabalpur, India · State power distribution utility</div>
-        <ul class="tl__list" id="exp-list-4"><li>Completed a two-week intensive placement at the Central Training Institute covering live grid monitoring, protection schemes and SCADA switching operations.</li></ul>
+        <ul class="tl__list" id="exp-list-4"><li>Two weeks at the utility’s training institute. I learned how they monitor the grid, how protection works and how switching is done through SCADA.</li></ul>
         
         
         <div class="tags"><span class="tag">SCADA</span><span class="tag">Power Distribution</span></div>
@@ -2657,7 +2694,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/tsd.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">TSD Corporation Limited</h3></div>
         <div class="tl__role">Digital Marketing Intern</div>
         <div class="tl__loc">Remote</div>
-        <ul class="tl__list" id="exp-list-5"><li>Evaluated campaign metrics and compiled structured Excel performance reports for client accounts.</li></ul>
+        <ul class="tl__list" id="exp-list-5"><li>Looked at how campaigns were doing and put the numbers into Excel reports for clients.</li></ul>
         
         
         <div class="tags"><span class="tag">Excel</span><span class="tag">Data Analysis</span></div>
@@ -2671,7 +2708,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/tk.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">Techniker Krankenkasse (TK)</h3></div>
         <div class="tl__role">Customer Advisor</div>
         <div class="tl__loc">Germany</div>
-        <ul class="tl__list" id="exp-list-6"><li>Advised customers directly and supported member acquisition.</li></ul>
+        <ul class="tl__list" id="exp-list-6"><li>Advised customers in person and helped win new members.</li></ul>
         
         
         
@@ -2698,17 +2735,17 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
     <article class="feat stack-card" data-key="feat" data-i="0" data-group="eng">
       <div class="feat__left">
         <figure class="feat__media media-fit" style="--img:url('img/fernblick.webp')"><img src="img/fernblick.webp" alt="Fernblick control centre with measurements, single-line diagram and station inputs" width="1200" height="750" loading="lazy" decoding="async"></figure>
-        <ul class="feat__stats"><li><b>18</b><span>CODESYS checks passed</span></li><li><b>IEC 104</b><span>genuine telegrams</span></li><li><b>2</b><span>linked simulators</span></li></ul>
+        <ul class="feat__stats"><li><b>18</b><span>CODESYS checks passed</span></li><li><b>IEC 104</b><span>real telegrams</span></li><li><b>2</b><span>linked simulators</span></li></ul>
       </div>
       <div class="feat__body">
         <span class="stack-count" aria-hidden="true">01 / 07</span>
         <div class="feat__ctx">Personal project · Automation &amp; energy</div>
         <h3 class="feat__t">Fernblick</h3>
-        <p class="feat__sub">Telecontrol demonstrator using IEC 60870-5-104 and CODESYS</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-0">Read how it works</button>
+        <p class="feat__sub">A substation and its control centre, simulated over IEC 60870-5-104</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-0">Read more</button>
         <dl class="feat__pb" id="feat-pb-0">
-          <dt>Challenge</dt><dd>Industrial telecontrol protocols are hard to inspect and demonstrate without access to live substation hardware.</dd>
-          <dt>Solution</dt><dd>A simulated substation and control centre in Python that exchange genuine IEC 104 telegrams, with interlocks, general interrogation on connect and a React HMI in the browser. The circuit-breaker logic is a separate CODESYS program in FBD.</dd>
+          <dt>Why</dt><dd>I wanted to learn telecontrol, but I don’t have a substation at home.</dd>
+          <dt>What I built</dt><dd>So I simulated one in Python, plus the control centre. The two send each other real IEC 104 telegrams, switching is interlocked, and you run it from the browser. The circuit breaker logic is its own CODESYS program.</dd>
         </dl>
         <div class="feat__stack">Python · IEC 60870-5-104 · CODESYS (FBD) · React · CI tests</div>
         <div class="links"><a href="https://aayushmotwani-dev.github.io/Fernblick-IEC104/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Fernblick-IEC104" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2724,11 +2761,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">02 / 07</span>
         <div class="feat__ctx">Personal project · Automation &amp; energy</div>
         <h3 class="feat__t">Lastwächter S7</h3>
-        <p class="feat__sub">Peak-load manager for a small factory on a Siemens S7-1200 G2</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-1">Read how it works</button>
+        <p class="feat__sub">Keeps a small factory below its power limit, on a Siemens S7-1200 G2</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-1">Read more</button>
         <dl class="feat__pb" id="feat-pb-1">
-          <dt>Challenge</dt><dd>A single 15-minute load peak sets a factory's capacity charge for the whole year, and under §14a EnWG the grid operator may also dim wallboxes and heat pumps.</dd>
-          <dt>Solution</dt><dd>An SCL program that reads the meters over Modbus TCP, forecasts the 15-minute average and pauses wallboxes, heat pump and compressor before the limit is reached. It also carries out the §14a dimming signal. Tested as a CODESYS port with an operator panel and a Unity 3D twin that the PLC drives live.</dd>
+          <dt>Why</dt><dd>One bad quarter of an hour can make a factory’s electricity more expensive for the whole year. And under §14a EnWG the grid operator can turn down wallboxes and heat pumps.</dd>
+          <dt>What I built</dt><dd>The PLC reads the meters over Modbus TCP and works out where the quarter hour will end up. If it gets tight, it pauses the wallboxes, the heat pump and the compressor. It follows the §14a signal too. I tested it in CODESYS, with a 3D model of the plant in Unity that the PLC controls live.</dd>
         </dl>
         <div class="feat__stack">Siemens S7-1200 G2 · SCL · Modbus TCP · CODESYS ST · Python · Unity</div>
         <div class="links"><a href="https://aayushmotwani-dev.github.io/Lastwaechter-S7/web/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Lastwaechter-S7" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2744,11 +2781,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">03 / 07</span>
         <div class="feat__ctx">Personal project · Automation &amp; quality testing</div>
         <h3 class="feat__t">Lichttest S7</h3>
-        <p class="feat__sub">End-of-line test station for LED modules on a Siemens S7-1200 G2</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-2">Read how it works</button>
+        <p class="feat__sub">Test station for LED modules, on a Siemens S7-1200 G2</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-2">Read more</button>
         <dl class="feat__pb" id="feat-pb-2">
-          <dt>Challenge</dt><dd>Every LED module has to be checked for voltage, current and brightness before it ships, and a failed part must never find its way back onto the line.</dd>
-          <dt>Solution</dt><dd>An SCL step sequence that clamps the module, powers it, measures it, decides OK or NOK and saves the result with the serial number. E-stop, guard door and a locked reject box are built in. Tested as a CODESYS port with an operator panel and a Unity 3D twin that the PLC drives live.</dd>
+          <dt>Why</dt><dd>Every LED module needs a check before it ships, and a bad one must not slip back in with the good ones.</dd>
+          <dt>What I built</dt><dd>The station clamps the module, powers it, measures voltage, current and brightness and saves the result with the serial number. If a part fails, it has to go into a locked reject box before the next test can start. There is an E-stop and a guard door as well. Tested in CODESYS, with a 3D model in Unity that the PLC controls live.</dd>
         </dl>
         <div class="feat__stack">Siemens S7-1200 G2 · SCL · CODESYS ST · Python · Unity · Blender</div>
         <div class="links"><a href="https://aayushmotwani-dev.github.io/Lichttest-S7/web/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Lichttest-S7" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2764,11 +2801,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">04 / 07</span>
         <div class="feat__ctx">Personal project · Energy &amp; software</div>
         <h3 class="feat__t">EnergieKlar</h3>
-        <p class="feat__sub">Electricity bill forecasting with an interactive 3D apartment</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-3">Read how it works</button>
+        <p class="feat__sub">Shows early if your electricity bill will be too high</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-3">Read more</button>
         <dl class="feat__pb" id="feat-pb-3">
-          <dt>Challenge</dt><dd>Most households only discover whether their monthly electricity advance was too high or too low when the annual bill arrives.</dd>
-          <dt>Solution</dt><dd>A bilingual web app that forecasts the annual bill, compares it with the payments already made and shows consumption inside an interactive 3D apartment, in the browser or as Unity WebGL.</dd>
+          <dt>Why</dt><dd>Most people only find out when the yearly bill arrives that they paid too little every month.</dd>
+          <dt>What I built</dt><dd>A web app in German and English. It estimates the yearly bill, compares it with what you have already paid and shows in a 3D apartment where the power goes. The apartment runs in the browser or as a Unity version.</dd>
         </dl>
         <div class="feat__stack">React · TypeScript · Vite · Unity · Vitest · Playwright</div>
         <div class="links"><a href="https://aayushmotwani-dev.github.io/EnergieKlar/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/EnergieKlar" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2784,11 +2821,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">05 / 07</span>
         <div class="feat__ctx">Developed at 2Sync · XR</div>
         <h3 class="feat__t">Take One</h3>
-        <p class="feat__sub">Hand-tracked mixed-reality film studio for Meta Quest 3</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-4">Read how it works</button>
+        <p class="feat__sub">Plan a film scene with your hands, on a Meta Quest 3</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-4">Read more</button>
         <dl class="feat__pb" id="feat-pb-4">
-          <dt>Challenge</dt><dd>Film shots are usually planned on flat storyboards and guesswork rather than inside the real location.</dd>
-          <dt>Solution</dt><dd>A Quest 3 studio controlled by hands alone. Directors place a miniature film set on a real table, scan rooms into block stages, scout at 1:1 scale, animate cameras with keyframes and act out the characters themselves. AI video is generated inside the headset. Submitted to Meta VR Start as release v46.</dd>
+          <dt>Why</dt><dd>Storyboards are flat, and you only see on set if a shot really works.</dd>
+          <dt>What I built</dt><dd>You put a small film set on your own table, move the cameras and act out the characters yourself. You can scan a room and use it as the set, or walk through the scene at full size. It also makes AI videos right on the headset. Version 46 went to Meta VR Start.</dd>
         </dl>
         <div class="feat__stack">Unity · C# · Meta XR SDK · MRUK · Hand &amp; Body Tracking · Passthrough MR</div>
         <div class="links"><span class="links__note">Company project · Source code not public</span></div>
@@ -2804,11 +2841,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">06 / 07</span>
         <div class="feat__ctx">Side project · XR</div>
         <h3 class="feat__t">VR IMAX Theatre</h3>
-        <p class="feat__sub">Full-scale virtual cinema for local films and the web on Meta Quest 3</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-5">Read how it works</button>
+        <p class="feat__sub">A full-size cinema for your own films, on a Meta Quest 3</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-5">Read more</button>
         <dl class="feat__pb" id="feat-pb-5">
-          <dt>Challenge</dt><dd>Watching movies in VR usually feels like staring at a floating rectangle rather than sitting in an atmospheric auditorium.</dd>
-          <dt>Solution</dt><dd>A cinema hall with a curved screen, seats modelled in Blender, path-traced Cycles lighting, a ray-marched projector beam and light that follows the film. It plays local videos and has a built-in web browser.</dd>
+          <dt>Why</dt><dd>Films in VR mostly look like a rectangle floating in the dark. I wanted it to feel like sitting in a cinema.</dd>
+          <dt>What I built</dt><dd>So I built the whole hall: curved screen, seats made in Blender, a projector beam you can see and light that changes with the film. It plays your own videos and has a web browser.</dd>
         </dl>
         <div class="feat__stack">Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView</div>
         <div class="links"><a href="https://github.com/aayushmotwani-dev/VR-IMAX-Theatre" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2824,11 +2861,11 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <span class="stack-count" aria-hidden="true">07 / 07</span>
         <div class="feat__ctx">Internship · Backend</div>
         <h3 class="feat__t">FlyRank backend portfolio</h3>
-        <p class="feat__sub">Nine tested Node.js and Express backend services</p>
-        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-6">Read how it works</button>
+        <p class="feat__sub">Nine backend services in Node.js and Express</p>
+        <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-6">Read more</button>
         <dl class="feat__pb" id="feat-pb-6">
-          <dt>Challenge</dt><dd>Backend engineering only proves its value when services validate input strictly, handle retries safely and boot cleanly in containers.</dd>
-          <dt>Solution</dt><dd>Nine standalone backend services from my FlyRank internship, each with its own test suite: REST and authentication APIs, Dockerised PostgreSQL, idempotent Inngest retry queues, automated PDF reports and a polite web scraper.</dd>
+          <dt>Why</dt><dd>A demo that works once is easy. It gets hard when someone sends bad data or a job fails halfway.</dd>
+          <dt>What I built</dt><dd>Nine small services from my internship, each with its own tests: APIs, logins, PostgreSQL in Docker, jobs that can safely run twice, PDF reports and a scraper that doesn’t hammer other people’s websites.</dd>
         </dl>
         <div class="feat__stack">Node.js · Express · PostgreSQL · SQLite · Docker · Inngest</div>
         <div class="links"><a href="https://github.com/aayushmotwani-dev/flyrank-internship" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
@@ -2840,7 +2877,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter active" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">14</span></button><button class="more-filter" type="button" data-filter="eng" aria-pressed="false">PLC Automation <span class="more-filter__count">1</span></button><button class="more-filter" type="button" data-filter="xr" aria-pressed="false">XR &amp; Media <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="sw" aria-pressed="false">Software <span class="more-filter__count">9</span></button></div>
         <div class="more-head__right">
-          <span class="more-count" id="more-count">14 projects · Select to inspect</span>
+          <span class="more-count" id="more-count">14 projects · pick one</span>
           <div class="more-view" role="group" aria-label="View mode">
             <button class="more-view__btn active" type="button" data-view="list" aria-pressed="true">List</button>
             <button class="more-view__btn" type="button" data-view="deck" aria-pressed="false">Cards</button>
@@ -2932,7 +2969,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">01 / 14</span>
             </div>
             <h4 class="mini__t">Five PLC automation projects</h4>
-            <p class="mini__d">Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model, taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.</p>
+            <p class="mini__d">Five controllers from my Bachelor’s, written in PC Worx: a gantry crane, a star-delta starter, a washing cycle, street lights and a water reactor. Each one went from the schematic to a running program, faults included. I also modelled them in MATLAB/Simulink.</p>
             <div class="mini__stack">IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University lab project · No public repository</span></div></div>
           </div>
@@ -2948,7 +2985,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">02 / 14</span>
             </div>
             <h4 class="mini__t">Offline video pipeline</h4>
-            <p class="mini__d">Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.</p>
+            <p class="mini__d">Puts product photos into Kellermann’s videos at the right moment, without anything leaving the computer. whisper.cpp writes down what is said in German, a local Ollama model spots the products and Remotion adds the photo.</p>
             <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
@@ -2964,7 +3001,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">03 / 14</span>
             </div>
             <h4 class="mini__t">Acoustic Virtual Reality lab</h4>
-            <p class="mini__d">Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.</p>
+            <p class="mini__d">How do you make a sound seem to come from behind you? In this lab I built 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP) and simulated room acoustics in MATLAB and RAVEN.</p>
             <div class="mini__stack">Python · pyfar · NumPy / SciPy · MATLAB · RAVEN</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University lab work · Not public</span></div></div>
           </div>
@@ -2980,7 +3017,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">04 / 14</span>
             </div>
             <h4 class="mini__t">Spatial Rift Lab</h4>
-            <p class="mini__d">Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.</p>
+            <p class="mini__d">A mixed-reality shooter that fits itself to the room. The game gets one of three simulated room scans and works out where cover, enemies and safe zones can go. Four waves and a boss, and you can play it on a normal PC.</p>
             <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -2996,7 +3033,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">05 / 14</span>
             </div>
             <h4 class="mini__t">Redline Renegades</h4>
-            <p class="mini__d">3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.</p>
+            <p class="mini__d">A motorcycle racer in the spirit of the old Road Rash games. You race five AI riders up a 2.1 km mountain road, dodge traffic and can hit the others left and right. There is a Windows version to play.</p>
             <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3012,7 +3049,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">06 / 14</span>
             </div>
             <h4 class="mini__t">Kellermann Content Studio</h4>
-            <p class="mini__d">Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.</p>
+            <p class="mini__d">The web app we use for our shoots at Kellermann. It shows everyone what gets filmed next, scripts are checked in German and English, and the speaker reads from the teleprompter. Everything updates live on all devices.</p>
             <div class="mini__stack">React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
@@ -3028,7 +3065,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">07 / 14</span>
             </div>
             <h4 class="mini__t">Quire</h4>
-            <p class="mini__d">Cross-platform EPUB, Kindle, FB2 and CBZ/CBR reader built around foliate-js for Windows, macOS, iOS and Android. Combines a WebGL page-curl effect, five paper themes, an offline ~150,000-entry dictionary (WordNet &amp; CMU), local PDF-to-EPUB reflow conversion and 12 typefaces.</p>
+            <p class="mini__d">I wanted an e-book reader that looks and works the way I like, so I made one. It opens EPUB, Kindle, FB2 and comics on Windows, Mac, iPhone and Android. Pages curl like paper, the dictionary works offline and PDFs can be turned into EPUBs.</p>
             <div class="mini__stack">JavaScript · Electron · Capacitor 8 · foliate-js · WebGL</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Quire-Epub-Reader" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3044,7 +3081,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">08 / 14</span>
             </div>
             <h4 class="mini__t">Manuscripta</h4>
-            <p class="mini__d">Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.</p>
+            <p class="mini__d">A writing app for stories and screenplays. There is a quiet editor for writing, and next to it a map of all the characters, a timeline of the scenes, mood boards and some background sound. Everything is saved in the cloud.</p>
             <div class="mini__stack">Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand</div>
             <div class="more-card__foot"><div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3060,7 +3097,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">09 / 14</span>
             </div>
             <h4 class="mini__t">Vinyl Deck</h4>
-            <p class="mini__d">Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.</p>
+            <p class="mini__d">Spotify as a record shelf. You flip through your albums and playlists, and the more songs one has, the thicker its spine. Pick a record, put it on one of three turntables and it plays.</p>
             <div class="mini__stack">React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE &amp; SDK</div>
             <div class="more-card__foot"><div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3076,7 +3113,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">10 / 14</span>
             </div>
             <h4 class="mini__t">Job search pipeline</h4>
-            <p class="mini__d">Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.</p>
+            <p class="mini__d">I got tired of checking job boards every day. This asks the Bundesagentur für Arbeit for new jobs each day, throws out the ones I’ve already seen and keeps track of where I’ve applied.</p>
             <div class="mini__stack">Bundesagentur für Arbeit API · Supabase · SQL</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Personal workflow · Private database</span></div></div>
           </div>
@@ -3092,7 +3129,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">11 / 14</span>
             </div>
             <h4 class="mini__t">Social media dashboard</h4>
-            <p class="mini__d">Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content &amp; AI caption heatmaps, Products and Raw Data CSV views with live filtering.</p>
+            <p class="mini__d">Made for a job interview: a dashboard over 180 made-up posts on Instagram, TikTok and YouTube for eight Kellermann product lines. It shows which posts and products do well, and if captions written by AI do better or worse.</p>
             <div class="mini__stack">Python · Streamlit · Pandas · Plotly</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3108,7 +3145,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">12 / 14</span>
             </div>
             <h4 class="mini__t">Jabalpur Generic Meds</h4>
-            <p class="mini__d">Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points, plus a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.</p>
+            <p class="mini__d">An online pharmacy in English and Hindi, named after my hometown. Customers get a shop with a cart and loyalty points, the owner gets an admin page for stock, orders and uploading the whole catalogue as a CSV.</p>
             <div class="mini__stack">React · TypeScript · Vite · Recharts</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3124,7 +3161,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">13 / 14</span>
             </div>
             <h4 class="mini__t">ChronoVerse</h4>
-            <p class="mini__d">Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi &amp; Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.</p>
+            <p class="mini__d">A clock for the browser with 14 faces, from a Swiss analog dial to Nixie tubes, Kyoto and Jaipur. It has alarms, 12 or 24 hours and, if you like, a quote to go with it.</p>
             <div class="mini__stack">React · TypeScript · Vite · Web Audio API · Gemini API</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3140,7 +3177,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
               <span class="more-card__no">14 / 14</span>
             </div>
             <h4 class="mini__t">This website</h4>
-            <p class="mini__d">Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.</p>
+            <p class="mini__d">Plain HTML, CSS and JavaScript, no framework. German and English, three looks (try 8-bit), and if you press play, the background moves with the music.</p>
             <div class="mini__stack">HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
@@ -3156,7 +3193,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         </div>
       </div>
       <div class="more-foot">
-        <span class="more-foot__note">Selected public repositories, commercial work and university prototypes.</span>
+        <span class="more-foot__note">Public repos, work for companies and things from university.</span>
         <a class="all-repos" href="https://github.com/aayushmotwani-dev?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
       </div>
     </div></div>
@@ -3179,7 +3216,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/rwth.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">RWTH Aachen University</h3></div>
         <div class="tl__role">M.Sc. Computer Engineering</div>
         <div class="tl__loc">Aachen</div>
-        <ul class="tl__list" id="edu-list-0"><li>Specialisation in XR, AI/ML and audio signal processing; modules include Virtual Reality I &amp; II (VR II oral exam: 1.3), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.</li><li>Research seminar on VLA-JEPA, a vision-language-action model for robotics, with written paper and presentation; uncovered <b>two mathematical errors</b> in the original paper while verifying derivations.</li><li><b>Acoustic Virtual Reality lab</b>: implemented HRTF-based binaural synthesis, crosstalk cancellation and VBAP in Python (pyfar, NumPy, SciPy), plus image-source room acoustics simulation in MATLAB and RAVEN.</li></ul>
+        <ul class="tl__list" id="edu-list-0"><li>My focus is XR, AI and audio. Courses so far include Virtual Reality I &amp; II (<b>1.3</b> in the VR II oral exam), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.</li><li>Seminar on VLA-JEPA, a robotics model that connects vision, language and movement. While redoing the maths I found <b>two mistakes in the original paper</b>.</li><li><b>Acoustic Virtual Reality lab</b>: 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP), and room acoustics in MATLAB and RAVEN.</li></ul>
         
         
         <div class="tags"><span class="tag">XR</span><span class="tag">AI / ML</span><span class="tag">Audio Signal Processing</span><span class="tag">Python</span><span class="tag">MATLAB</span></div>
@@ -3193,7 +3230,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/fh-aachen.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FH Aachen University of Applied Sciences</h3></div>
         <div class="tl__role">B.Eng. Electrical Engineering</div>
         <div class="tl__loc">Campus Jülich</div>
-        <ul class="tl__list" id="edu-list-1"><li><b>Completed entirely in German</b> with a specialisation in power engineering; core subjects included Control Engineering, Automation &amp; Process Control, Electrical Drives, Measurement Technology, Power Distribution and High-Voltage Engineering.</li><li>Delivered <b>five independent IEC 61131-3 PLC projects</b> in PC Worx, from circuit schematics to commissioning and fault diagnosis, alongside PID and state-space control design in MATLAB/Simulink.</li><li>Bachelor’s thesis examining India’s energy mix and the role of nuclear power in decarbonisation (grade: good).</li></ul>
+        <ul class="tl__list" id="edu-list-1"><li><b>The whole degree was in German</b>, with power engineering as my focus. Main subjects: control, automation, electrical drives, measurement, power distribution and high voltage.</li><li><b>Five PLC projects</b> in PC Worx (IEC 61131-3), each from the schematic to a running program. I also designed PID and state-space controllers in MATLAB/Simulink.</li><li>Bachelor’s thesis on India’s energy mix and what nuclear power can do for cutting CO₂ (grade: good).</li></ul>
         
         
         <div class="tags"><span class="tag">Power Engineering</span><span class="tag">Control Systems</span><span class="tag">PLC</span><span class="tag">MATLAB / Simulink</span><span class="tag">High-Voltage Engineering</span></div>
@@ -3269,7 +3306,7 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
           <span class="sec-num">06</span><span class="sec-sep"> / </span><span id="t-contact">Contact</span>
         </h2>
         <div class="sec-body">
-          <p class="contact-line" id="contact-line">I am looking for a full-time position across PLC automation, software engineering or XR. Available four weeks after an offer and ready to relocate anywhere in Germany. Email is the fastest way to reach me.</p><div id="contactCta" class="contact-cta"><a class="btn btn--primary" href="mailto:aayushmotwani@gmail.com">Write me an email</a><button type="button" class="btn" id="copyMail" aria-live="polite">Copy address</button></div>
+          <p class="contact-line" id="contact-line">I’m looking for a full-time job in PLC automation, software or XR. I can start four weeks after an offer, and I’m happy to move anywhere in Germany. Email is the quickest way to reach me.</p><div id="contactCta" class="contact-cta"><a class="btn btn--primary" href="mailto:aayushmotwani@gmail.com">Write me an email</a><button type="button" class="btn" id="copyMail" aria-live="polite">Copy address</button></div>
           <div class="contact-list" id="contact-grid"><a href="mailto:aayushmotwani@gmail.com" class="contact-item">
       <span class="contact-k">Email</span><span class="contact-v">aayushmotwani@gmail.com</span></a><a href="https://www.linkedin.com/in/aayush-motwani-668996103/" class="contact-item" target="_blank" rel="noopener noreferrer">
       <span class="contact-k">LinkedIn</span><span class="contact-v">aayush-motwani</span></a><a href="https://github.com/aayushmotwani-dev" class="contact-item" target="_blank" rel="noopener noreferrer">
@@ -3278,6 +3315,8 @@ html:not(.theme-8bit) .nav__links .nav-item { font-family: var(--sans); font-siz
       </div>
     </section>
 
+  
+  
   
   
   
@@ -3336,13 +3375,13 @@ const DATA = {
     featured:     {en:"Featured projects", de:"Ausgewählte Projekte"},
     more:         {en:"Further projects", de:"Weitere Projekte"},
     allRepos:     {en:"All repositories on GitHub", de:"Alle Repositories auf GitHub"},
-    moreFootNote: {en:"Selected public repositories, commercial work and university prototypes.", de:"Ausgewählte öffentliche Repositories, Praxisprojekte und Hochschulprototypen."},
+    moreFootNote: {en:"Public repos, work for companies and things from university.", de:"Öffentliche Repos, Arbeit für Firmen und Projekte aus dem Studium."},
     filterAll:    {en:"All", de:"Alle"},
     viewLabel:    {en:"View mode", de:"Ansicht"},
     viewDeck:     {en:"Cards", de:"Stapel"},
     viewList:     {en:"List", de:"Liste"},
-    showingMany:  {en:"{n} stacked cards · Flip ← →", de:"{n} Karten im Stapel · Blättern ← →"},
-    showingList:  {en:"{n} projects · Select to inspect", de:"{n} Projekte · Zum Ansehen wählen"},
+    showingMany: {en:"{n} cards · flip ← →", de:"{n} Karten · blättern ← →"},
+    showingList: {en:"{n} projects · pick one", de:"{n} Projekte · eins auswählen"},
     showingOne:   {en:"{n} project", de:"{n} Projekt"},
     prevShort:    {en:"Previous", de:"Zurück"},
     nextShort:    {en:"Next", de:"Weiter"},
@@ -3351,7 +3390,7 @@ const DATA = {
     jumpTo:       {en:"Jump to project", de:"Zum Projekt springen"},
     menu:         {en:"show contents", de:"Inhalte anzeigen"},
     skip:         {en:"Skip to content", de:"Zum Inhalt springen"},
-    showMore:     {en:"Show {n} more points", de:"{n} weitere Punkte anzeigen"},
+    showMore:     {en:"Show more", de:"Mehr anzeigen"},
     showLess:     {en:"Show less", de:"Weniger anzeigen"},
     fieldLabel:   {en:"Which field are you hiring for?", de:"Für welchen Bereich suchen Sie?"},
     heroPick:     {en:"Straight to projects in", de:"Direkt zu Projekten in"},
@@ -3362,12 +3401,12 @@ const DATA = {
       xr:  {en:"XR", de:"XR"}
     },
     writeMail:    {en:"Write me an email", de:"E-Mail schreiben"},
-    details:      {en:"Read how it works", de:"So funktioniert es"},
+    details: {en:"Read more", de:"Mehr dazu"},
     copyMail:     {en:"Copy address", de:"Adresse kopieren"},
     copied:       {en:"Copied", de:"Kopiert"},
     design:       {en:"Design", de:"Design"},
-    problem:      {en:"Challenge", de:"Ausgangslage"},
-    built:        {en:"Solution", de:"Lösung"},
+    problem: {en:"Why", de:"Warum"},
+    built: {en:"What I built", de:"Was ich gebaut habe"},
     code:         {en:"Source code", de:"Quellcode"},
     demo:         {en:"Live demo", de:"Live-Demo"},
     internal:     {en:"Internal tool · Not public", de:"Internes Tool · Nicht öffentlich"},
@@ -3378,11 +3417,9 @@ const DATA = {
   },
 
   hero: {
-    status: {en:"Open to full-time positions across Germany", de:"Offen für Vollzeitstellen in ganz Deutschland"},
-    tag: {
-      en:"Electrical engineer (B.Eng., FH Aachen) and Computer Engineering Master’s student at RWTH Aachen, working across <em>PLC automation, software and XR</em>.",
-      de:"Elektroingenieur (B.Eng., FH Aachen) und Masterstudent Computer Engineering an der RWTH Aachen mit Schwerpunkt auf <em>SPS-Automatisierung, Software und XR</em>."
-    },
+    status: {en:"Looking for a full-time job in Germany", de:"Auf der Suche nach einer Vollzeitstelle"},
+    tag: {en:"I’m an electrical engineer (B.Eng., FH Aachen) and I’m doing my Master’s in Computer Engineering at RWTH Aachen. I work with <em>PLCs, software and XR</em>.",
+          de:"Ich bin Elektroingenieur (B.Eng., FH Aachen) und mache gerade meinen Master in Computer Engineering an der RWTH Aachen. Ich arbeite mit <em>SPS, Software und XR</em>."},
     now: {
       en:"<b>Currently</b> XR Development Intern at 2Sync (Unity, C#, Meta Quest) · Online Marketing &amp; Web Development at Kellermann Lighting",
       de:"<b>Aktuell</b> Praktikant XR-Entwicklung bei 2Sync (Unity, C#, Meta Quest) · Online-Marketing &amp; Webentwicklung bei Kellermann Lighting"
@@ -3400,19 +3437,19 @@ const DATA = {
 
   focus: [
     {
-      t:{en:"Electrical engineering first", de:"Elektrotechnik als Fundament"},
-      b:{en:"I am an electrical engineer with a B.Eng. from FH Aachen, completed entirely in German with a focus on power engineering, control systems and PLC automation. Across five IEC 61131-3 projects, I took each system from electrical schematics through programming and commissioning to systematic fault finding, learning first-hand how industrial plants behave under real operating conditions. To explore substation telecontrol in depth, I later built Fernblick, an open-source IEC 60870-5-104 demonstrator.",
-         de:"Ich bin Elektroingenieur (B.Eng., FH Aachen) und habe mein Bachelorstudium vollständig auf Deutsch mit den Schwerpunkten Energietechnik, Regelungstechnik und SPS-Automatisierung abgeschlossen. In fünf IEC-61131-3-Projekten habe ich jede Anlage vom Schaltplan über die Programmierung und Inbetriebnahme bis zur gezielten Fehlersuche begleitet und aus erster Hand gelernt, wie sich industrielle Systeme im realen Betrieb verhalten. Um die Fernwirktechnik weiter zu vertiefen, habe ich anschließend mit Fernblick einen eigenen IEC-60870-5-104-Demonstrator entwickelt."}
+      t:{en:"Electrical engineering", de:"Elektrotechnik"},
+      b:{en:"I studied electrical engineering at FH Aachen, all of it in German, with a focus on power engineering, control and PLC programming. In five PLC projects I went from the schematic to the program, got the thing running and then went looking for the faults. Later I wanted to understand how a substation talks to its control centre, so I built Fernblick.",
+          de:"Ich habe an der FH Aachen Elektrotechnik studiert, komplett auf Deutsch. Meine Schwerpunkte waren Energietechnik, Regelungstechnik und SPS. In fünf SPS-Projekten bin ich vom Schaltplan zum Programm gegangen, habe die Steuerung zum Laufen gebracht und danach die Fehler gesucht. Später wollte ich verstehen, wie ein Umspannwerk mit der Leitstelle spricht. Deshalb habe ich Fernblick gebaut."}
     },
     {
-      t:{en:"Then software and XR", de:"Dazu Software und XR"},
-      b:{en:"In my Master’s in Computer Engineering at RWTH Aachen, I have broadened that engineering foundation into software development, XR and spatial audio. At Kellermann Lighting I build internal tools, including an offline local-AI video pipeline and the Kellermann Content Studio. During my backend internship at FlyRank I shipped tested Node.js services, and at the Potsdam VR start-up 2Sync I took “Take One”, a hand-tracked film pre-visualisation studio for Meta Quest 3, from the initial concept to the Meta VR Start competition submission.",
-         de:"Im Masterstudium Computer Engineering an der RWTH Aachen erweitere ich dieses Fundament um Softwareentwicklung, XR und Raumakustik. Bei Kellermann Lighting entwickle ich interne Werkzeuge wie eine lokale KI-Videopipeline und das Kellermann Content Studio. Während meines Backend-Praktikums bei FlyRank habe ich getestete Node.js-Dienste geliefert, und beim Potsdamer VR-Start-up 2Sync habe ich „Take One“, ein rein handgesteuertes Filmstudio für die Meta Quest 3, vom ersten Konzept bis zur Einreichung bei Meta VR Start umgesetzt."}
+      t:{en:"Software and XR", de:"Software und XR"},
+      b:{en:"The Master’s at RWTH added software, XR and audio. At Kellermann I shoot photos and videos, and I’ve written some of the tools we use for that. At FlyRank I wrote backend services in Node.js. At 2Sync I built Take One, a film studio for the Meta Quest 3 that you control with your hands. 2Sync entered it in the Meta VR Start competition.",
+          de:"Im Master an der RWTH kamen Software, XR und Audio dazu. Bei Kellermann mache ich Fotos und Videos und habe auch eigene Tools dafür programmiert. Bei FlyRank habe ich Backend-Dienste in Node.js geschrieben. Bei 2Sync habe ich Take One gebaut, ein Filmstudio für die Meta Quest 3, das man mit den Händen bedient. 2Sync hat es beim Wettbewerb Meta VR Start eingereicht."}
     },
     {
-      t:{en:"What I am looking for", de:"Was ich suche"},
-      b:{en:"I enjoy turning complex technical challenges into dependable tools that make everyday work simpler. I am looking for a full-time engineering role across Germany where I can bring together electrical engineering, software and thoughtful product design.",
-         de:"Mir liegt es besonders, aus anspruchsvollen technischen Aufgaben verlässliche Werkzeuge zu machen, die den Arbeitsalltag spürbar erleichtern. Ich suche eine Vollzeitstelle in Deutschland, in der ich Elektrotechnik, Softwareentwicklung und praxisnahe Gestaltung miteinander verbinden kann."}
+      t:{en:"What I’m looking for", de:"Was ich suche"},
+      b:{en:"A full-time job, anywhere in Germany. I like work best when I can build something, test it and then see it run, no matter if that’s a PLC, an app or a headset. I’d like to find a company where I can stay and grow.",
+          de:"Eine Vollzeitstelle, egal wo in Deutschland. Am liebsten baue ich etwas, teste es und sehe es am Ende laufen. Ob das eine SPS ist, eine App oder eine VR-Brille, ist mir gleich. Ich suche eine Firma, in der ich lange bleiben und mich weiterentwickeln kann."}
     }
   ],
   /* Quick facts above the profile text */
@@ -3430,22 +3467,22 @@ const DATA = {
       role: {en: "XR Development Intern", de: "Praktikant XR-Entwicklung"},
       loc: {en: "Potsdam, Germany · VR start-up (first month on site, remote since)", de: "Potsdam · VR-Start-up (erster Monat vor Ort, seitdem remote)"},
       bullets: [
-        {en: "Designed and built <b>“Take One”</b>, a hand-tracked mixed-reality film pre-visualisation studio for Meta Quest 3, taking it from initial kick-off concept to the <b>signed v46 release build</b> submitted to Meta VR Start.",
-         de: "Konzeption und Entwicklung von <b>„Take One“</b>, einem handgesteuerten Mixed-Reality-Filmstudio für die Meta Quest 3, vom ersten Entwurf bis zum <b>signierten Release-Build (v46)</b> für den Wettbewerb Meta VR Start."},
-        {en: "Profiled Quest 3 performance for a <b>locked 72 fps target</b>: cut camera-preview frame times from 10–11 ms to 6.4–7.9 ms, reduced repeated frames from up to 127 to 6 per minute, trimmed the APK from 125 MB to 70 MB, traced an external tester’s crash to foveated rendering and backed it with <b>215 automated tests</b>.",
-         de: "Gezielte Leistungsoptimierung auf der Quest 3 für <b>stabile 72 fps</b>: Frame-Zeit mit Kameravorschau von 10–11 ms auf 6,4–7,9 ms gesenkt, wiederholte Frames von bis zu 127 auf 6 pro Minute reduziert, APK von 125 MB auf 70 MB verkleinert, einen Tester-Absturz auf Foveated Rendering zurückgeführt und alles durch <b>215 automatisierte Tests</b> abgesichert."},
-        {en: "Rebuilt the <b>syncarena.io commercial site</b> in Astro with Stripe checkout tiers, a venue revenue calculator, dated cost guides, dark mode, a strict Content Security Policy and <b>123 automated tests</b> (100 Lighthouse scores for Accessibility and SEO), and set up the HubSpot lead workflow.",
-         de: "Relaunch der <b>Vertriebswebsite syncarena.io</b> mit Astro: Preiskarten mit Stripe-Checkout, Umsatzrechner für Betreiber, Kostenratgeber mit datierten Quellen, Dark Mode, strenge Content Security Policy und <b>123 automatisierte Tests</b> (jeweils 100 Lighthouse-Punkte für Barrierefreiheit und SEO) sowie Einrichtung des HubSpot-Lead-Workflows."},
-        {en: "Engineered the spatial mixed-reality core: a 1:8 tabletop set placed on real surfaces via depth sensing, room scans turned into colour-coded block environments with on-device YOLO object recognition, and a 1:1 “Real scale” scout mode aligned to the physical room.",
-         de: "Umsetzung des Mixed-Reality-Kerns: ein über den Tiefensensor auf echten Tischen platziertes 1:8-Filmset, Raumscans als farbcodierte Blockräume mit direkter YOLO-Objekterkennung auf dem Headset sowie ein maßstabsgetreuer 1:1-Modus."},
-        {en: "Created “Take One Puppets” so directors can act out scenes themselves: full-body motion recorded at 72 fps with hand and foot inverse kinematics retargeted directly onto digital puppet actors.",
-         de: "Entwicklung von „Take One Puppets“, um Szenen selbst einzuspielen: Ganzkörper-Tracking mit 72 fps und inverser Kinematik für Hände und Füße, direkt übertragen auf digitale Figuren."},
-        {en: "Built an in-headset AI video generation pipeline featuring hardware MP4 encoding via Android MediaCodec, automatic scene-driven prompts and resumable Seedance jobs.",
-         de: "Aufbau einer vollständig auf dem Headset laufenden KI-Videopipeline mit Hardware-MP4-Kodierung (Android MediaCodec), szenenbezogener Prompt-Erzeugung und fortsetzbaren Seedance-Jobs."},
-        {en: "Prototyped “Room Restyle” for SpatialRift, replacing scanned furniture volumes with proportionally matched sci-fi 3D assets built with Gemini, Hyper3D Rodin, WorldGen and Blender scripts, validated against overlap and wall-clearance rules.",
-         de: "Prototyp „Room Restyle“ für SpatialRift: Ersatz gescannter Möbelvolumen durch größengetreue Sci-Fi-3D-Modelle (Gemini, Hyper3D Rodin, WorldGen, Blender-Skripting), abgesichert durch Regeln für Überlappungen und Wandabstände."},
-        {en: "Represented 2Sync at Games Ground with Spatial Strike, filmed event footage, edited frame-synced trailers combining camera and headset capture, tested three studio titles and produced the SyncArena website loop.",
-         de: "Messeauftritt für 2Sync auf der Games Ground mit Spatial Strike, Event-Dreh und Schnitt bildgenau synchronisierter Trailer aus Kamera- und Headset-Aufnahmen, Test dreier Studiotitel sowie Produktion des SyncArena-Website-Loops."}
+        {en:"Film shots usually get planned on flat storyboards. I designed and built <b>Take One</b>, a mixed-reality film studio for the Quest 3 where you plan them with your hands. The <b>signed release (v46)</b> went to Meta VR Start.",
+          de:"Filmszenen plant man meistens auf flachen Storyboards. Ich habe <b>Take One</b> entworfen und gebaut, ein Mixed-Reality-Filmstudio für die Quest 3, in dem man das mit den Händen macht. Der <b>fertige Release (v46)</b> ging an Meta VR Start."},
+        {en:"The app has to run at <b>72 fps</b>, or people feel sick. I got the camera preview from 10–11 ms down to 6.4–7.9 ms per frame, repeated frames from up to 127 to 6 a minute and the APK from 125 to 70 MB. I also found out why it crashed for an external tester (foveated rendering). <b>215 automated tests</b> back it up.",
+          de:"Die App muss mit <b>72 fps</b> laufen, sonst wird einem schlecht. Die Kameravorschau braucht jetzt 6,4–7,9 ms pro Bild statt 10–11 ms, doppelte Bilder sind von bis zu 127 auf 6 pro Minute runter und die APK von 125 auf 70 MB. Außerdem habe ich gefunden, warum sie bei einem externen Tester abgestürzt ist (Foveated Rendering). <b>215 automatische Tests</b> sichern das ab."},
+        {en:"Rebuilt <b>syncarena.io</b>, the sales website, in Astro: Stripe checkout, a calculator that shows venues what they could earn, cost guides and dark mode. It has <b>123 automated tests</b> and scores 100 in Lighthouse for accessibility and SEO. New leads go straight into HubSpot.",
+          de:"Die Verkaufswebsite <b>syncarena.io</b> in Astro neu gebaut: Stripe-Checkout, ein Rechner, der Betreibern zeigt, was sie verdienen können, Kostenratgeber und Dark Mode. Dazu <b>123 automatische Tests</b> und je 100 Punkte in Lighthouse für Barrierefreiheit und SEO. Neue Anfragen landen direkt in HubSpot."},
+        {en:"In Take One the film set stands on your real table at 1:8. Scanned rooms turn into coloured block sets, YOLO recognises the objects right on the headset, and in “Real scale” you walk through the set at full size.",
+          de:"In Take One steht das Filmset im Maßstab 1:8 auf dem echten Tisch. Gescannte Räume werden zu farbigen Block-Sets, YOLO erkennt die Gegenstände direkt auf der Brille, und mit „Real scale“ läuft man in echter Größe durch das Set."},
+        {en:"Built Take One Puppets: directors act out a scene themselves, and the headset records their whole body at 72 fps and moves the characters with it.",
+          de:"Take One Puppets gebaut: Regisseure spielen eine Szene selbst vor, die Brille nimmt den ganzen Körper mit 72 fps auf und bewegt damit die Figuren."},
+        {en:"You can also turn a scene into an AI video without taking the headset off. The clip is encoded on the device, the prompt comes from the scene, and a job that gets cut off picks up where it stopped (MediaCodec, Seedance).",
+          de:"Man kann aus einer Szene auch ein KI-Video machen, ohne die Brille abzusetzen. Der Clip wird auf dem Gerät kodiert, der Prompt kommt aus der Szene, und ein abgebrochener Job läuft später weiter (MediaCodec, Seedance)."},
+        {en:"For SpatialRift I tried out “Room Restyle”: it swaps your scanned furniture for sci-fi models of the same size, made with Gemini, Hyper3D Rodin, WorldGen and Blender scripts. It checks that nothing overlaps or ends up inside a wall.",
+          de:"Für SpatialRift habe ich „Room Restyle“ ausprobiert: Gescannte Möbel werden durch gleich große Sci-Fi-Modelle ersetzt, gemacht mit Gemini, Hyper3D Rodin, WorldGen und Blender-Skripten. Dabei wird geprüft, dass sich nichts überschneidet oder in der Wand steckt."},
+        {en:"Showed Spatial Strike at Games Ground, filmed there and cut trailers that match camera and headset footage frame by frame. I also tested three of the studio’s games and made the video loop on the SyncArena website.",
+          de:"Spatial Strike auf der Games Ground gezeigt, dort gefilmt und Trailer geschnitten, in denen Kamera und Brille bildgenau zusammenpassen. Außerdem drei Spiele des Studios getestet und das Video für die SyncArena-Website gemacht."}
       ],
       tags: ["Unity", "C#", "Meta Quest 3", "Meta XR SDK", "MRUK", "OpenXR", {en:"Hand & Body Tracking", de:"Hand- & Body-Tracking"}, "Passthrough MR", "Hyper3D Rodin", "Blender", "Astro", "Premiere Pro", "ffmpeg", "Git"]
     },
@@ -3455,16 +3492,16 @@ const DATA = {
       role: {en: "Online Marketing &amp; Web Development · working student, now mini-job", de: "Online-Marketing &amp; Webentwicklung · Werkstudent, jetzt Minijob"},
       loc: {en: "Würselen, Germany · Motorcycle lighting manufacturer", de: "Würselen · Hersteller von Motorradbeleuchtung"},
       bullets: [
-        {en: "Produced photo and video campaigns for Instagram, LinkedIn and Facebook, set up an in-house <b>green-screen studio</b> and authored bilingual scripts for “Der Kellermann Podcast”.",
-         de: "Produktion von Foto- und Videoinhalten für Instagram, LinkedIn und Facebook, Einrichtung eines eigenen <b>Greenscreen-Studios</b> sowie zweisprachige Skripte für „Der Kellermann Podcast“."},
-        {en: "Built an <b>offline Node.js pipeline</b> that transcribes German videos with whisper.cpp, matches product mentions via local Ollama models and overlays the right product shots with Remotion, keeping internal footage strictly on local hardware.",
-         de: "Entwicklung einer <b>lokalen Offline-Pipeline in Node.js</b>, die deutsche Videos mit whisper.cpp transkribiert, Produkterwähnungen über lokale Ollama-Modelle erkennt und passende Produktfotos mit Remotion zeitgenau einblendet, ganz ohne Upload vertraulicher Aufnahmen."},
-        {en: "Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase) to coordinate shoot schedules, bilingual script approvals and live teleprompting across devices.",
-         de: "Entwicklung des <b>Kellermann Content Studio</b> (React, TypeScript, Supabase) für gemeinsame Drehplanung, zweisprachige Skriptfreigabe und Live-Teleprompter."},
-        {en: "Established a SolidWorks <b>STEP-to-Blender rendering workflow</b> for product visuals and contributed updates to the Shopware 6 online shop.",
-         de: "Aufbau eines <b>Rendering-Workflows</b> von SolidWorks-STEP-Dateien nach Blender für Produktbilder sowie Mitarbeit am Shopware-6-Onlineshop."},
-        {en: "Prototyped an EU AI Act Article 50–aware background replacement tool (Python, Gradio, BiRefNet) that isolates products while leaving every product pixel completely untouched.",
-         de: "Prototyp eines Hintergrund-Tools (Python, Gradio, BiRefNet), das Hintergründe ersetzt, aber jedes einzelne Produktpixel unverändert lässt, für authentische Produktbilder im Sinne von Artikel 50 des EU AI Act."}
+        {en:"I shoot photos and videos for Instagram, LinkedIn and Facebook, set up our own <b>green-screen studio</b> and write the scripts for “Der Kellermann Podcast” in German and English.",
+          de:"Ich mache Fotos und Videos für Instagram, LinkedIn und Facebook, habe unser eigenes <b>Greenscreen-Studio</b> eingerichtet und schreibe die Skripte für „Der Kellermann Podcast“ auf Deutsch und Englisch."},
+        {en:"Putting product photos into every video by hand took too long, and unreleased footage can’t go to the cloud. So I wrote a <b>Node.js pipeline that runs offline</b>: whisper.cpp writes down what is said, a local model finds the products and Remotion puts in the right photo.",
+          de:"Produktfotos von Hand in jedes Video zu setzen hat zu lange gedauert, und unveröffentlichtes Material darf nicht in die Cloud. Deshalb habe ich eine <b>Node.js-Pipeline geschrieben, die offline läuft</b>: whisper.cpp schreibt mit, ein lokales Modell findet die Produkte und Remotion setzt das passende Foto ein."},
+        {en:"Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase). We plan our shoots in it, approve scripts in both languages and use it as a teleprompter.",
+          de:"Das <b>Kellermann Content Studio</b> gebaut (React, TypeScript, Supabase). Damit planen wir Drehs, geben Skripte in beiden Sprachen frei und nutzen es als Teleprompter."},
+        {en:"Set up a way to turn our <b>SolidWorks files into Blender renders</b> for product pictures, and help out with the Shopware 6 shop.",
+          de:"Einen Weg aufgebaut, wie aus unseren <b>SolidWorks-Dateien Blender-Renderings</b> für Produktbilder werden. Dazu helfe ich beim Shopware-6-Shop mit."},
+        {en:"Made a prototype that swaps the background of a product photo and doesn’t touch a single pixel of the product. I kept Article 50 of the EU AI Act in mind while building it (Python, Gradio, BiRefNet).",
+          de:"Einen Prototyp gebaut, der bei Produktfotos den Hintergrund austauscht und am Produkt kein einziges Pixel ändert. Artikel 50 des EU AI Act habe ich dabei mitgedacht (Python, Gradio, BiRefNet)."}
       ],
       tags: ["Node.js", "React", "TypeScript", "Supabase", "Python", "Ollama", "whisper.cpp", "Remotion", "Blender", "DaVinci Resolve", "Photoshop", "Shopware 6"]
     },
@@ -3474,12 +3511,12 @@ const DATA = {
       role: {en: "Backend AI Engineering Intern (remote)", de: "Praktikant Backend AI Engineering (remote)"},
       loc: {en: "USA · Remote", de: "USA · Remote"},
       bullets: [
-        {en: "Completed <b>35 engineering assignments and two accepted capstone projects</b>, shipping well-documented Node.js and Express services backed by PostgreSQL, SQLite and Docker.",
-         de: "Bearbeitung von <b>35 Praxisaufgaben und zwei abgenommenen Abschlussprojekten</b> mit gut dokumentierten Node.js- und Express-Diensten auf Basis von PostgreSQL, SQLite und Docker."},
-        {en: "Enforced <b>strict validation</b> of incoming API requests and LLM outputs prior to persistence, paired with idempotent Inngest background workers that retry safely without duplicates.",
-         de: "Konsequente <b>Validierung eingehender API-Anfragen</b> und KI-Antworten vor jeder Speicherung sowie idempotente Inngest-Hintergrundjobs, die Wiederholungen ohne Dubletten abfangen."},
-        {en: "Completed the <b>AI Fluency track</b> covering structured prompting, workflow automation, MCP architecture, automated PDF reporting and React Flow decision pipelines.",
-         de: "Abschluss des <b>AI-Fluency-Tracks</b> mit strukturiertem Prompting, Workflow-Automatisierung, MCP-Konzepten, automatischen PDF-Berichten und Entscheidungs-Pipelines in React Flow."}
+        {en:"<b>35 assignments and two final projects</b>, both accepted. Mostly Node.js and Express services with PostgreSQL, SQLite and Docker, and with documentation somebody else can follow.",
+          de:"<b>35 Aufgaben und zwei Abschlussprojekte</b>, beide abgenommen. Meistens Node.js- und Express-Dienste mit PostgreSQL, SQLite und Docker, und mit einer Doku, die auch andere verstehen."},
+        {en:"APIs get sent wrong data, and language models make things up. So everything is <b>checked before it is saved</b>, and background jobs (Inngest) can run again without creating duplicates.",
+          de:"APIs bekommen falsche Daten, und Sprachmodelle erfinden Dinge. Deshalb wird alles <b>geprüft, bevor es gespeichert wird</b>, und Hintergrundjobs (Inngest) können noch mal laufen, ohne etwas doppelt anzulegen."},
+        {en:"Also finished the <b>AI Fluency track</b>: prompting, workflow automation, MCP, automatic PDF reports and decision flows in React Flow.",
+          de:"Auch den <b>AI-Fluency-Track</b> abgeschlossen: Prompting, Automatisierung von Abläufen, MCP, automatische PDF-Berichte und Entscheidungsabläufe in React Flow."}
       ],
       tags: ["Node.js", "Express", "PostgreSQL", "SQLite", "Docker", "Inngest", "REST APIs"]
     },
@@ -3489,8 +3526,8 @@ const DATA = {
       role: {en: "Working Student, Outbound Goods", de: "Werkstudent Warenausgang"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
-        {en: "Managed outbound shipping and inventory accuracy inside a fully automated Industry 4.0 distribution centre, working daily with automated material-flow and warehouse management systems.",
-         de: "Warenausgang und Bestandssicherheit in einem vollautomatisierten Industrie-4.0-Logistikzentrum im täglichen Umgang mit Materialfluss- und Lagerverwaltungssystemen."}
+        {en:"Worked in outgoing goods in a fully automated warehouse, every day with the material-flow and warehouse management systems.",
+          de:"Im Warenausgang eines vollautomatischen Lagers gearbeitet, jeden Tag mit Materialfluss- und Lagerverwaltungssystemen."}
       ],
       tags: [
         {en: "Industry 4.0", de: "Industrie 4.0"},
@@ -3504,8 +3541,8 @@ const DATA = {
       role: {en: "Intern, Power Transmission and Distribution", de: "Praktikant Energieübertragung und -verteilung"},
       loc: {en: "Jabalpur, India · State power distribution utility", de: "Jabalpur, Indien · Staatliches Energieversorgungsunternehmen"},
       bullets: [
-        {en: "Completed a two-week intensive placement at the Central Training Institute covering live grid monitoring, protection schemes and SCADA switching operations.",
-         de: "Zweiwöchiges Intensivpraktikum am zentralen Ausbildungsinstitut des Versorgers mit Schwerpunkten auf Netzüberwachung, Netzschutz und Schalthandlungen im laufenden SCADA-Betrieb."}
+        {en:"Two weeks at the utility’s training institute. I learned how they monitor the grid, how protection works and how switching is done through SCADA.",
+          de:"Zwei Wochen am Ausbildungsinstitut des Versorgers. Dort habe ich gelernt, wie das Netz überwacht wird, wie der Netzschutz funktioniert und wie man über SCADA schaltet."}
       ],
       tags: ["SCADA", {en: "Power Distribution", de: "Energieverteilung"}]
     },
@@ -3515,8 +3552,8 @@ const DATA = {
       role: {en: "Digital Marketing Intern", de: "Praktikant Digital Marketing"},
       loc: {en: "Remote", de: "Remote"},
       bullets: [
-        {en: "Evaluated campaign metrics and compiled structured Excel performance reports for client accounts.",
-         de: "Auswertung von Kampagnenkennzahlen und Erstellung strukturierter Excel-Berichte für Kundenprojekte."}
+        {en:"Looked at how campaigns were doing and put the numbers into Excel reports for clients.",
+          de:"Ausgewertet, wie Kampagnen laufen, und die Zahlen in Excel-Berichten für Kunden zusammengefasst."}
       ],
       tags: ["Excel", {en: "Data Analysis", de: "Datenanalyse"}]
     },
@@ -3526,8 +3563,8 @@ const DATA = {
       role: {en: "Customer Advisor", de: "Kundenberater"},
       loc: {en: "Germany", de: "Deutschland"},
       bullets: [
-        {en: "Advised customers directly and supported member acquisition.",
-         de: "Kundenberatung im direkten Kontakt sowie Unterstützung bei der Mitgliedergewinnung."}
+        {en:"Advised customers in person and helped win new members.",
+          de:"Kunden persönlich beraten und geholfen, neue Mitglieder zu gewinnen."}
       ],
       tags: []
     }
@@ -3540,12 +3577,12 @@ const DATA = {
       when:{en:"Apr 2024 – present", de:"seit Apr 2024"},
       loc:{en:"Aachen", de:"Aachen"},
       bullets:[
-        {en:"Specialisation in XR, AI/ML and audio signal processing; modules include Virtual Reality I &amp; II (VR II oral exam: 1.3), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.",
-         de:"Schwerpunkte XR, KI/ML und Audiosignalverarbeitung; Module u. a. Virtual Reality I &amp; II (mündliche Prüfung VR II: 1,3), Acoustic Virtual Reality, Digitale Bildverarbeitung und Einführung in die KI."},
-        {en:"Research seminar on VLA-JEPA, a vision-language-action model for robotics, with written paper and presentation; uncovered <b>two mathematical errors</b> in the original paper while verifying derivations.",
-         de:"Forschungsseminar zu VLA-JEPA, einem Vision-Language-Action-Modell für die Robotik, mit schriftlicher Ausarbeitung und Vortrag; beim Nachrechnen der Herleitungen <b>zwei mathematische Fehler</b> in der Originalpublikation entdeckt."},
-        {en:"<b>Acoustic Virtual Reality lab</b>: implemented HRTF-based binaural synthesis, crosstalk cancellation and VBAP in Python (pyfar, NumPy, SciPy), plus image-source room acoustics simulation in MATLAB and RAVEN.",
-         de:"<b>Labor Acoustic Virtual Reality</b>: binaurale Synthese mit HRTFs, Crosstalk Cancellation und VBAP in Python (pyfar, NumPy, SciPy) sowie Raumakustik-Simulation mit dem Spiegelschallquellenverfahren in MATLAB und RAVEN."}
+        {en:"My focus is XR, AI and audio. Courses so far include Virtual Reality I &amp; II (<b>1.3</b> in the VR II oral exam), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.",
+          de:"Meine Schwerpunkte sind XR, KI und Audio. Bisher hatte ich unter anderem Virtual Reality I &amp; II (<b>1,3</b> in der mündlichen Prüfung VR II), Acoustic Virtual Reality, Digitale Bildverarbeitung und Einführung in die KI."},
+        {en:"Seminar on VLA-JEPA, a robotics model that connects vision, language and movement. While redoing the maths I found <b>two mistakes in the original paper</b>.",
+          de:"Seminar über VLA-JEPA, ein Robotik-Modell, das Sehen, Sprache und Bewegung verbindet. Beim Nachrechnen habe ich <b>zwei Fehler im Original-Paper</b> gefunden."},
+        {en:"<b>Acoustic Virtual Reality lab</b>: 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP), and room acoustics in MATLAB and RAVEN.",
+          de:"<b>Labor Acoustic Virtual Reality</b>: 3D-Klang für Kopfhörer und Lautsprecher in Python (HRTF, Crosstalk Cancellation, VBAP) und Raumakustik in MATLAB und RAVEN."}
       ],
       tags:["XR","AI / ML",{en:"Audio Signal Processing", de:"Audiosignalverarbeitung"},"Python","MATLAB"]
     },
@@ -3555,12 +3592,12 @@ const DATA = {
       when:{en:"Sep 2018 – Dec 2023", de:"Sep 2018 – Dez 2023"},
       loc:{en:"Campus Jülich", de:"Campus Jülich"},
       bullets:[
-        {en:"<b>Completed entirely in German</b> with a specialisation in power engineering; core subjects included Control Engineering, Automation &amp; Process Control, Electrical Drives, Measurement Technology, Power Distribution and High-Voltage Engineering.",
-         de:"<b>Studium vollständig auf Deutsch</b> mit Vertiefung Energietechnik; Kernmodule u. a. Regelungstechnik, Automatisierungs- und Leittechnik, Elektrische Antriebe, Messtechnik, Energieverteilung und Hochspannungstechnik."},
-        {en:"Delivered <b>five independent IEC 61131-3 PLC projects</b> in PC Worx, from circuit schematics to commissioning and fault diagnosis, alongside PID and state-space control design in MATLAB/Simulink.",
-         de:"Umsetzung von <b>fünf eigenständigen SPS-Projekten</b> nach IEC 61131-3 in PC Worx, vom Schaltplan über die Inbetriebnahme bis zur Fehlersuche, ergänzt durch PID- und Zustandsregler in MATLAB/Simulink."},
-        {en:"Bachelor’s thesis examining India’s energy mix and the role of nuclear power in decarbonisation (grade: good).",
-         de:"Bachelorarbeit zum indischen Energiemix und zur Rolle der Kernenergie bei der Dekarbonisierung (Note: gut)."}
+        {en:"<b>The whole degree was in German</b>, with power engineering as my focus. Main subjects: control, automation, electrical drives, measurement, power distribution and high voltage.",
+          de:"<b>Das ganze Studium war auf Deutsch</b>, mit Energietechnik als Vertiefung. Wichtige Fächer: Regelungstechnik, Automatisierungs- und Leittechnik, elektrische Antriebe, Messtechnik, Energieverteilung und Hochspannungstechnik."},
+        {en:"<b>Five PLC projects</b> in PC Worx (IEC 61131-3), each from the schematic to a running program. I also designed PID and state-space controllers in MATLAB/Simulink.",
+          de:"<b>Fünf SPS-Projekte</b> in PC Worx (IEC 61131-3), jedes vom Schaltplan bis zum laufenden Programm. Dazu PID- und Zustandsregler in MATLAB/Simulink."},
+        {en:"Bachelor’s thesis on India’s energy mix and what nuclear power can do for cutting CO₂ (grade: good).",
+          de:"Bachelorarbeit über den Energiemix in Indien und was Kernenergie beim CO₂-Sparen bringt (Note: gut)."}
       ],
       tags:[
         {en:"Power Engineering", de:"Energietechnik"},
@@ -3578,11 +3615,13 @@ const DATA = {
       group:"eng",
       ctx:{en:"Personal project · Automation &amp; energy", de:"Eigenes Projekt · Automatisierung &amp; Energie"},
       t:{en:"Fernblick", de:"Fernblick"},
-      sub:{en:"Telecontrol demonstrator using IEC 60870-5-104 and CODESYS", de:"Fernwirk-Demonstrator mit IEC 60870-5-104 und CODESYS"},
-      problem:{en:"Industrial telecontrol protocols are hard to inspect and demonstrate without access to live substation hardware.", de:"Fernwirktechnik lässt sich ohne Zugang zu einem realen Umspannwerk kaum anschaulich demonstrieren."},
-      built:{en:"A simulated substation and control centre in Python that exchange genuine IEC 104 telegrams, with interlocks, general interrogation on connect and a React HMI in the browser. The circuit-breaker logic is a separate CODESYS program in FBD.",
-             de:"Ein simuliertes Umspannwerk und eine Leitstelle in Python, die echte IEC-104-Telegramme austauschen, mit Verriegelungen, Generalabfrage beim Verbindungsaufbau und einer React-HMI im Browser. Die Logik des Leistungsschalters ist ein eigenes CODESYS-Programm in FUP."},
-      stats:[{n:{en:"18", de:"18"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"IEC 104", de:"IEC 104"}, k:{en:"genuine telegrams", de:"echte Telegramme"}}, {n:{en:"2", de:"2"}, k:{en:"linked simulators", de:"gekoppelte Simulatoren"}}],
+      sub:{en:"A substation and its control centre, simulated over IEC 60870-5-104",
+          de:"Ein Umspannwerk und seine Leitstelle, simuliert über IEC 60870-5-104"},
+      problem:{en:"I wanted to learn telecontrol, but I don’t have a substation at home.",
+          de:"Ich wollte Fernwirktechnik lernen, habe aber kein Umspannwerk zu Hause."},
+      built:{en:"So I simulated one in Python, plus the control centre. The two send each other real IEC 104 telegrams, switching is interlocked, and you run it from the browser. The circuit breaker logic is its own CODESYS program.",
+          de:"Also habe ich eins in Python simuliert, samt Leitstelle. Beide schicken sich echte IEC-104-Telegramme, das Schalten ist verriegelt, und bedient wird das Ganze im Browser. Die Logik für den Leistungsschalter ist ein eigenes CODESYS-Programm."},
+      stats:[{n:{en:"18", de:"18"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"IEC 104", de:"IEC 104"}, k:{en:"real telegrams", de:"echte Telegramme"}}, {n:{en:"2", de:"2"}, k:{en:"linked simulators", de:"gekoppelte Simulatoren"}}],
       stack:"Python · IEC 60870-5-104 · CODESYS (FBD) · React · CI tests",
       img:{src:"img/fernblick.webp", w:1200, h:750, alt:{en:"Fernblick control centre with measurements, single-line diagram and station inputs", de:"Fernblick-Leitstelle mit Messwerten, Einliniendiagramm und Stationseingängen"}},
       repo:"https://github.com/aayushmotwani-dev/Fernblick-IEC104",
@@ -3592,10 +3631,12 @@ const DATA = {
       group:"eng",
       ctx:{en:"Personal project · Automation &amp; energy", de:"Eigenes Projekt · Automatisierung &amp; Energie"},
       t:{en:"Lastwächter S7", de:"Lastwächter S7"},
-      sub:{en:"Peak-load manager for a small factory on a Siemens S7-1200 G2", de:"Lastspitzen-Manager für einen kleinen Betrieb auf einer Siemens S7-1200 G2"},
-      problem:{en:"A single 15-minute load peak sets a factory's capacity charge for the whole year, and under §14a EnWG the grid operator may also dim wallboxes and heat pumps.", de:"Eine einzige 15-Minuten-Lastspitze bestimmt den Leistungspreis eines Betriebs für das ganze Jahr, und nach §14a EnWG darf der Netzbetreiber zusätzlich Wallboxen und Wärmepumpen dimmen."},
-      built:{en:"An SCL program that reads the meters over Modbus TCP, forecasts the 15-minute average and pauses wallboxes, heat pump and compressor before the limit is reached. It also carries out the §14a dimming signal. Tested as a CODESYS port with an operator panel and a Unity 3D twin that the PLC drives live.",
-             de:"Ein SCL-Programm, das die Zähler über Modbus TCP liest, den 15-Minuten-Mittelwert vorhersagt und Wallboxen, Wärmepumpe und Kompressor pausiert, bevor der Grenzwert erreicht ist. Auch das §14a-Dimmsignal setzt es um. Getestet als CODESYS-Portierung mit Bedienpanel und einem Unity-3D-Zwilling, den die SPS live steuert."},
+      sub:{en:"Keeps a small factory below its power limit, on a Siemens S7-1200 G2",
+          de:"Hält einen kleinen Betrieb unter seinem Leistungslimit, auf einer Siemens S7-1200 G2"},
+      problem:{en:"One bad quarter of an hour can make a factory’s electricity more expensive for the whole year. And under §14a EnWG the grid operator can turn down wallboxes and heat pumps.",
+          de:"Eine einzige schlechte Viertelstunde kann einem Betrieb den Strom für das ganze Jahr teurer machen. Und nach §14a EnWG darf der Netzbetreiber Wallboxen und Wärmepumpen drosseln."},
+      built:{en:"The PLC reads the meters over Modbus TCP and works out where the quarter hour will end up. If it gets tight, it pauses the wallboxes, the heat pump and the compressor. It follows the §14a signal too. I tested it in CODESYS, with a 3D model of the plant in Unity that the PLC controls live.",
+          de:"Die SPS liest die Zähler über Modbus TCP und rechnet aus, wo die Viertelstunde landet. Wird es eng, macht sie Pause bei Wallboxen, Wärmepumpe und Kompressor. Auch das §14a-Signal setzt sie um. Getestet habe ich das in CODESYS, mit einem 3D-Modell der Anlage in Unity, das die SPS live steuert."},
       stats:[{n:{en:"−19.5 kW", de:"−19,5 kW"}, k:{en:"peak load on a simulated day", de:"Lastspitze am simulierten Tag"}}, {n:{en:"75", de:"75"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"83", de:"83"}, k:{en:"Python tests", de:"Python-Tests"}}],
       stack:"Siemens S7-1200 G2 · SCL · Modbus TCP · CODESYS ST · Python · Unity",
       img:{src:"img/lastwaechter.webp", w:1100, h:728, alt:{en:"Lastwächter 3D twin of the plant: meter and PLC cabinets, air compressor, heat pump and two wallboxes charging cars", de:"Lastwächter-3D-Zwilling der Anlage: Zähler- und SPS-Schrank, Kompressor, Wärmepumpe und zwei Wallboxen mit ladenden Autos"}},
@@ -3606,10 +3647,12 @@ const DATA = {
       group:"eng",
       ctx:{en:"Personal project · Automation &amp; quality testing", de:"Eigenes Projekt · Automatisierung &amp; Prüftechnik"},
       t:{en:"Lichttest S7", de:"Lichttest S7"},
-      sub:{en:"End-of-line test station for LED modules on a Siemens S7-1200 G2", de:"End-of-Line-Prüfstand für LED-Module auf einer Siemens S7-1200 G2"},
-      problem:{en:"Every LED module has to be checked for voltage, current and brightness before it ships, and a failed part must never find its way back onto the line.", de:"Jedes LED-Modul muss vor der Auslieferung auf Spannung, Strom und Helligkeit geprüft werden, und ein fehlerhaftes Teil darf nie zurück in die Linie gelangen."},
-      built:{en:"An SCL step sequence that clamps the module, powers it, measures it, decides OK or NOK and saves the result with the serial number. E-stop, guard door and a locked reject box are built in. Tested as a CODESYS port with an operator panel and a Unity 3D twin that the PLC drives live.",
-             de:"Eine SCL-Schrittkette, die das Modul spannt, bestromt, misst, über IO oder NIO entscheidet und das Ergebnis mit der Seriennummer speichert. Not-Halt, Schutztür und verriegelte Ausschussbox gehören dazu. Getestet als CODESYS-Portierung mit Bedienpanel und einem Unity-3D-Zwilling, den die SPS live steuert."},
+      sub:{en:"Test station for LED modules, on a Siemens S7-1200 G2",
+          de:"Prüfstand für LED-Module, auf einer Siemens S7-1200 G2"},
+      problem:{en:"Every LED module needs a check before it ships, and a bad one must not slip back in with the good ones.",
+          de:"Jedes LED-Modul muss vor dem Versand geprüft werden, und ein schlechtes darf nicht wieder zwischen die guten rutschen."},
+      built:{en:"The station clamps the module, powers it, measures voltage, current and brightness and saves the result with the serial number. If a part fails, it has to go into a locked reject box before the next test can start. There is an E-stop and a guard door as well. Tested in CODESYS, with a 3D model in Unity that the PLC controls live.",
+          de:"Die Station spannt das Modul ein, schaltet es ein, misst Spannung, Strom und Helligkeit und speichert das Ergebnis mit der Seriennummer. Fällt ein Teil durch, muss es erst in eine verriegelte Ausschussbox, bevor der nächste Test startet. Not-Halt und Schutztür gibt es auch. Getestet in CODESYS, mit einem 3D-Modell in Unity, das die SPS live steuert."},
       stats:[{n:{en:"112", de:"112"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"73", de:"73"}, k:{en:"Python tests", de:"Python-Tests"}}, {n:{en:"3", de:"3"}, k:{en:"values measured per module", de:"Messwerte pro Modul"}}],
       stack:"Siemens S7-1200 G2 · SCL · CODESYS ST · Python · Unity · Blender",
       img:{src:"img/lichttest.webp", w:1100, h:910, alt:{en:"Lichttest 3D twin: test station measuring an LED module, with reject box and operator panel", de:"Lichttest-3D-Zwilling: Prüfstand misst ein LED-Modul, mit Ausschussbox und Bedienpanel"}},
@@ -3620,10 +3663,12 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project · Energy &amp; software", de:"Eigenes Projekt · Energie &amp; Software"},
       t:{en:"EnergieKlar", de:"EnergieKlar"},
-      sub:{en:"Electricity bill forecasting with an interactive 3D apartment", de:"Stromkosten-Prognose mit interaktiver 3D-Wohnung"},
-      problem:{en:"Most households only discover whether their monthly electricity advance was too high or too low when the annual bill arrives.", de:"Die meisten Haushalte erfahren erst mit der Jahresabrechnung, ob ihr monatlicher Stromabschlag passend angesetzt war."},
-      built:{en:"A bilingual web app that forecasts the annual bill, compares it with the payments already made and shows consumption inside an interactive 3D apartment, in the browser or as Unity WebGL.",
-             de:"Eine zweisprachige Web-App, die die Jahresabrechnung vorhersagt, sie mit den gezahlten Abschlägen vergleicht und den Verbrauch in einer klickbaren 3D-Wohnung zeigt, im Browser oder als Unity WebGL."},
+      sub:{en:"Shows early if your electricity bill will be too high",
+          de:"Zeigt früh, ob eine Nachzahlung kommt"},
+      problem:{en:"Most people only find out when the yearly bill arrives that they paid too little every month.",
+          de:"Die meisten merken erst bei der Jahresabrechnung, dass ihr Abschlag zu niedrig war."},
+      built:{en:"A web app in German and English. It estimates the yearly bill, compares it with what you have already paid and shows in a 3D apartment where the power goes. The apartment runs in the browser or as a Unity version.",
+          de:"Eine Web-App auf Deutsch und Englisch. Sie schätzt die Jahresabrechnung, vergleicht sie mit dem, was man schon gezahlt hat, und zeigt in einer 3D-Wohnung, wo der Strom hingeht. Die Wohnung läuft im Browser oder als Unity-Version."},
       stats:[{n:{en:"31", de:"31"}, k:{en:"unit tests", de:"Unit-Tests"}}, {n:{en:"64", de:"64"}, k:{en:"browser tests on every push", de:"Browsertests bei jedem Push"}}, {n:{en:"3D", de:"3D"}, k:{en:"clickable apartment", de:"klickbare Wohnung"}}],
       stack:"React · TypeScript · Vite · Unity · Vitest · Playwright",
       img:{src:"img/energieklar.webp", w:1200, h:750, alt:{en:"EnergieKlar overview with the forecast balance, annual cost and monthly usage chart", de:"EnergieKlar-Übersicht mit Prognose, Jahreskosten und Verbrauchsdiagramm"}},
@@ -3634,10 +3679,12 @@ const DATA = {
       group:"xr",
       ctx:{en:"Developed at 2Sync · XR", de:"Bei 2Sync entwickelt · XR"},
       t:{en:"Take One", de:"Take One"},
-      sub:{en:"Hand-tracked mixed-reality film studio for Meta Quest 3", de:"Handgesteuertes Mixed-Reality-Filmstudio für die Meta Quest 3"},
-      problem:{en:"Film shots are usually planned on flat storyboards and guesswork rather than inside the real location.", de:"Kameraeinstellungen werden meist anhand flacher Storyboards und Schätzungen über den realen Drehort geplant."},
-      built:{en:"A Quest 3 studio controlled by hands alone. Directors place a miniature film set on a real table, scan rooms into block stages, scout at 1:1 scale, animate cameras with keyframes and act out the characters themselves. AI video is generated inside the headset. Submitted to Meta VR Start as release v46.",
-             de:"Ein Quest-3-Studio, das nur mit den Händen bedient wird. Regisseure stellen ein Miniatur-Filmset auf einen echten Tisch, scannen Räume als Blockbühne, erkunden den Drehort im Maßstab 1:1, animieren Kameras mit Keyframes und spielen die Figuren selbst ein. KI-Videos entstehen direkt auf dem Headset. Als Build v46 bei Meta VR Start eingereicht."},
+      sub:{en:"Plan a film scene with your hands, on a Meta Quest 3",
+          de:"Eine Filmszene mit den Händen planen, auf der Meta Quest 3"},
+      problem:{en:"Storyboards are flat, and you only see on set if a shot really works.",
+          de:"Storyboards sind flach, und ob eine Einstellung wirklich passt, sieht man erst am Set."},
+      built:{en:"You put a small film set on your own table, move the cameras and act out the characters yourself. You can scan a room and use it as the set, or walk through the scene at full size. It also makes AI videos right on the headset. Version 46 went to Meta VR Start.",
+          de:"Man stellt sich ein kleines Filmset auf den eigenen Tisch, bewegt die Kameras und spielt die Figuren selbst. Man kann einen Raum scannen und als Set benutzen oder in echter Größe durch die Szene laufen. KI-Videos macht die App direkt auf der Brille. Version 46 ging an Meta VR Start."},
       stats:[{n:{en:"72 fps", de:"72 fps"}, k:{en:"full-body motion recording", de:"Ganzkörper-Aufnahme"}}, {n:{en:"215", de:"215"}, k:{en:"automated tests", de:"automatisierte Tests"}}, {n:{en:"1:8", de:"1:8"}, k:{en:"tabletop film set", de:"Filmset auf dem Tisch"}}],
       stack:"Unity · C# · Meta XR SDK · MRUK · Hand & Body Tracking · Passthrough MR",
       img:{src:"img/take-one.webp", w:1200, h:750, alt:{en:"Take One logo: a film clapperboard with a camera lens, VR film pre-visualization", de:"Take-One-Logo: Filmklappe mit Kameraobjektiv, VR-Film-Previsualisierung"}},
@@ -3647,10 +3694,12 @@ const DATA = {
       group:"xr",
       ctx:{en:"Side project · XR", de:"Nebenprojekt · XR"},
       t:{en:"VR IMAX Theatre", de:"VR-IMAX-Kino"},
-      sub:{en:"Full-scale virtual cinema for local films and the web on Meta Quest 3", de:"Virtuelles Kino in Originalgröße für eigene Filme und das Web"},
-      problem:{en:"Watching movies in VR usually feels like staring at a floating rectangle rather than sitting in an atmospheric auditorium.", de:"Filme im Headset wirken meist wie ein schwebendes Rechteck im Dunkeln statt wie ein echter Kinosaal."},
-      built:{en:"A cinema hall with a curved screen, seats modelled in Blender, path-traced Cycles lighting, a ray-marched projector beam and light that follows the film. It plays local videos and has a built-in web browser.",
-             de:"Ein Kinosaal mit gebogener Leinwand, in Blender modellierten Sitzen, vorberechneter Cycles-Beleuchtung, sichtbarem Projektorstrahl und Licht, das dem Film folgt. Er spielt eigene Videos ab und hat einen eingebauten Webbrowser."},
+      sub:{en:"A full-size cinema for your own films, on a Meta Quest 3",
+          de:"Ein Kino in echter Größe für eigene Filme, auf der Meta Quest 3"},
+      problem:{en:"Films in VR mostly look like a rectangle floating in the dark. I wanted it to feel like sitting in a cinema.",
+          de:"Filme in VR sehen meistens aus wie ein Rechteck, das im Dunkeln schwebt. Ich wollte, dass es sich nach Kino anfühlt."},
+      built:{en:"So I built the whole hall: curved screen, seats made in Blender, a projector beam you can see and light that changes with the film. It plays your own videos and has a web browser.",
+          de:"Also habe ich den ganzen Saal gebaut: gebogene Leinwand, Sitze aus Blender, ein Projektorstrahl, den man sieht, und Licht, das sich mit dem Film ändert. Es spielt eigene Videos und hat einen Webbrowser."},
       stats:[{n:{en:"852 m²", de:"852 m²"}, k:{en:"curved screen", de:"gebogene Leinwand"}}, {n:{en:"1,320", de:"1.320"}, k:{en:"seats in the hall", de:"Sitze im Saal"}}, {n:{en:"9", de:"9"}, k:{en:"spatial speakers", de:"virtuelle Lautsprecher"}}],
       stack:"Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView",
       img:{src:"img/vr-imax.webp", w:1200, h:750, alt:{en:"VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats", de:"VR-IMAX-Kino: ein Film auf der gebogenen Leinwand beleuchtet den dunklen Saal und die Sitze"}},
@@ -3660,10 +3709,12 @@ const DATA = {
       group:"sw",
       ctx:{en:"Internship · Backend", de:"Praktikum · Backend"},
       t:{en:"FlyRank backend portfolio", de:"FlyRank-Backend-Portfolio"},
-      sub:{en:"Nine tested Node.js and Express backend services", de:"Neun getestete Backend-Dienste mit Node.js und Express"},
-      problem:{en:"Backend engineering only proves its value when services validate input strictly, handle retries safely and boot cleanly in containers.", de:"Backend-Kenntnisse zählen erst dann, wenn Dienste Eingaben sauber prüfen, Wiederholungen sicher abfangen und stabil in Containern laufen."},
-      built:{en:"Nine standalone backend services from my FlyRank internship, each with its own test suite: REST and authentication APIs, Dockerised PostgreSQL, idempotent Inngest retry queues, automated PDF reports and a polite web scraper.",
-             de:"Neun eigenständige Backend-Dienste aus meinem FlyRank-Praktikum mit jeweils eigener Testsuite: REST- und Auth-APIs, PostgreSQL in Docker, idempotente Inngest-Warteschlangen, automatische PDF-Berichte und ein rücksichtsvoller Web-Scraper."},
+      sub:{en:"Nine backend services in Node.js and Express",
+          de:"Neun Backend-Dienste in Node.js und Express"},
+      problem:{en:"A demo that works once is easy. It gets hard when someone sends bad data or a job fails halfway.",
+          de:"Eine Demo, die einmal läuft, ist leicht. Schwer wird es, wenn jemand falsche Daten schickt oder ein Job mittendrin abbricht."},
+      built:{en:"Nine small services from my internship, each with its own tests: APIs, logins, PostgreSQL in Docker, jobs that can safely run twice, PDF reports and a scraper that doesn’t hammer other people’s websites.",
+          de:"Neun kleine Dienste aus meinem Praktikum, jeder mit eigenen Tests: APIs, Logins, PostgreSQL in Docker, Jobs, die auch zweimal laufen dürfen, PDF-Berichte und ein Scraper, der fremde Websites nicht überlastet."},
       stack:"Node.js · Express · PostgreSQL · SQLite · Docker · Inngest",
       facts:[
         {big:"9", k:{en:"Backend services with tests", de:"Backend-Dienste mit Tests"}},
@@ -3680,8 +3731,8 @@ const DATA = {
       group:"eng",
       ctx:{en:"FH Aachen · B.Eng.", de:"FH Aachen · B.Eng."},
       t:{en:"Five PLC automation projects", de:"Fünf SPS-Automatisierungsprojekte"},
-      d:{en:"Five industrial control projects implemented in PC Worx across LD, FBD and IL: an overhead gantry crane, a star-delta motor starter, an automated industrial wash cycle, street-lighting logic and a water reactor process model, taken from electrical schematics to commissioning and fault diagnosis, paired with MATLAB/Simulink control models.",
-         de:"Fünf industrielle Steuerungsprojekte in PC Worx (KOP, FUP, AWL): Portalkrananlage, Stern-Dreieck-Anlauf, industrieller Waschzyklus, Straßenbeleuchtungssteuerung und Wasserreaktor-Prozessmodell, jeweils vom Schaltplan bis zur Inbetriebnahme und Fehlersuche umgesetzt und in MATLAB/Simulink modelliert."},
+      d:{en:"Five controllers from my Bachelor’s, written in PC Worx: a gantry crane, a star-delta starter, a washing cycle, street lights and a water reactor. Each one went from the schematic to a running program, faults included. I also modelled them in MATLAB/Simulink.",
+          de:"Fünf Steuerungen aus dem Bachelor, geschrieben in PC Worx: Portalkran, Stern-Dreieck-Anlauf, Waschanlage, Straßenbeleuchtung und Wasserreaktor. Jede ging vom Schaltplan bis zum laufenden Programm, Fehlersuche inklusive. Dazu gab es Modelle in MATLAB/Simulink."},
       stack:"IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink",
       facts:[
         {big:"5", k:{en:"IEC 61131-3 PLC systems", de:"IEC-61131-3-SPS-Anlagen"}},
@@ -3694,8 +3745,8 @@ const DATA = {
       group:"xr",
       ctx:{en:"Kellermann · Local AI", de:"Kellermann · Lokale KI"},
       t:{en:"Offline video pipeline", de:"Offline-Videopipeline"},
-      d:{en:"Automates visual cutaway assembly for internal product videos on local hardware so unreleased footage stays off third-party clouds. Transcribes spoken German with whisper.cpp, identifies product mentions using local Ollama models and renders matching overlays via Remotion.",
-         de:"Automatisiert den Schnitt interner Produktvideos vollständig auf lokaler Hardware, sodass unveröffentlichtes Material nie in die Cloud gelangt. Transkribiert deutsche Sprache mit whisper.cpp, erkennt Produkterwähnungen über lokale Ollama-Modelle und rendert passende Einblendungen mit Remotion."},
+      d:{en:"Puts product photos into Kellermann’s videos at the right moment, without anything leaving the computer. whisper.cpp writes down what is said in German, a local Ollama model spots the products and Remotion adds the photo.",
+          de:"Setzt in Kellermann-Videos an der richtigen Stelle Produktfotos ein, ohne dass etwas den Rechner verlässt. whisper.cpp schreibt mit, was auf Deutsch gesagt wird, ein lokales Ollama-Modell erkennt die Produkte und Remotion fügt das Foto ein."},
       stack:"Node.js · whisper.cpp · Ollama · Remotion",
       facts:[
         {big:"100%", k:{en:"Offline local AI pipeline", de:"Lokale Offline-KI-Pipeline"}},
@@ -3708,8 +3759,8 @@ const DATA = {
       group:"xr",
       ctx:{en:"RWTH Aachen · Audio", de:"RWTH Aachen · Audio"},
       t:{en:"Acoustic Virtual Reality lab", de:"Labor Acoustic Virtual Reality"},
-      d:{en:"Master’s acoustics lab exploring spatial audio perception across headphones and loudspeaker arrays. Implemented HRTF-based binaural synthesis, crosstalk cancellation filters and VBAP panning in Python (pyfar, NumPy, SciPy), complemented by image-source room acoustics simulations in MATLAB and RAVEN.",
-         de:"Masterlabor zur räumlichen Audiowahrnehmung über Kopfhörer und Lautsprecher-Arrays. Umsetzung HRTF-basierter binauraler Synthese, Crosstalk Cancellation und VBAP in Python (pyfar, NumPy, SciPy) sowie Raumakustik-Simulationen nach dem Spiegelschallquellenverfahren in MATLAB und RAVEN."},
+      d:{en:"How do you make a sound seem to come from behind you? In this lab I built 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP) and simulated room acoustics in MATLAB and RAVEN.",
+          de:"Wie klingt etwas so, als käme es von hinten? In diesem Labor habe ich 3D-Klang für Kopfhörer und Lautsprecher in Python gebaut (HRTF, Crosstalk Cancellation, VBAP) und Raumakustik in MATLAB und RAVEN simuliert."},
       stack:"Python · pyfar · NumPy / SciPy · MATLAB · RAVEN",
       facts:[
         {big:"3D", k:{en:"Spatial audio & acoustics lab", de:"Raumklang- & Akustiklabor"}},
@@ -3722,8 +3773,8 @@ const DATA = {
       group:"xr",
       ctx:{en:"Personal project · Unity 6", de:"Eigenes Projekt · Unity 6"},
       t:{en:"Spatial Rift Lab", de:"Spatial Rift Lab"},
-      d:{en:"Adaptive mixed-reality combat arena (v3) in Unity 6 exploring automatic spatial level layout across varying rooms. Evaluates three simulated room scans (Compact Studio, Wide Lab, L-Shape Loft) via a constraint solver to place cover, spawn points, safe zones, no-go volumes and haptic anchors across four combat waves and a boss encounter.",
-         de:"Adaptive Mixed-Reality-Kampfarena (v3) in Unity 6 zur automatischen Raumanpassung. Analysiert drei simulierte Raumscans (Compact Studio, Wide Lab, L-Shape Loft) per Constraint Solver, platziert Deckung, Spawnpunkte, Sicherheits- und Sperrzonen sowie Haptik-Anker über vier Wellen plus Bosskampf hinweg, direkt am Desktop spielbar."},
+      d:{en:"A mixed-reality shooter that fits itself to the room. The game gets one of three simulated room scans and works out where cover, enemies and safe zones can go. Four waves and a boss, and you can play it on a normal PC.",
+          de:"Ein Mixed-Reality-Shooter, der sich an den Raum anpasst. Das Spiel bekommt einen von drei simulierten Raumscans und rechnet aus, wo Deckung, Gegner und sichere Zonen hinpassen. Vier Wellen und ein Boss, auch am normalen PC spielbar."},
       stack:"Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge",
       img:{src:"img/spatial-rift.webp", alt:{en:"Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room", de:"Spatial Rift Lab Arena-Übersicht mit prozeduralem Raster und simuliertem L-Shape-Loft"}},
       repo:"https://github.com/aayushmotwani-dev/NeonRiftArena"
@@ -3732,8 +3783,8 @@ const DATA = {
       group:"xr",
       ctx:{en:"Personal project · Unity 6", de:"Eigenes Projekt · Unity 6"},
       t:{en:"Redline Renegades", de:"Redline Renegades"},
-      d:{en:"3D arcade motorcycle-combat racer inspired by classic Road Rash vertical slices. Race five AI rivals up a procedurally generated 2.1 km mountain pass while weaving past civilian traffic, pulling off directional melee strikes and viewing custom micro-normal road shaders with aerial-perspective haze in a standalone Windows build.",
-         de:"3D-Arcade-Motorradrennspiel im Stil klassischer Road-Rash-Titel. Rennen gegen fünf KI-Gegner über einen prozedural erzeugten 2,1-km-Bergpass mit Gegenverkehr, Nahkampf-Mechaniken, Micro-Normal-Straßenshadern, atmosphärischer Tiefenwirkung und spielbarem Windows-Build."},
+      d:{en:"A motorcycle racer in the spirit of the old Road Rash games. You race five AI riders up a 2.1 km mountain road, dodge traffic and can hit the others left and right. There is a Windows version to play.",
+          de:"Ein Motorradrennen im Geist der alten Road-Rash-Spiele. Man fährt gegen fünf KI-Fahrer eine 2,1 km lange Bergstraße hoch, weicht dem Verkehr aus und kann nach links und rechts austeilen. Es gibt eine spielbare Windows-Version."},
       stack:"Unity 6 · C# · Procedural Generation · Windows Build",
       img:{src:"img/redline.webp", alt:{en:"Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry", de:"Redline Renegades Motorradrennen auf dem prozeduralen Bergpass mit HUD-Anzeigen"}},
       repo:"https://github.com/aayushmotwani-dev/RedlineRenegades"
@@ -3742,8 +3793,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Developed at Kellermann", de:"Bei Kellermann entwickelt"},
       t:{en:"Kellermann Content Studio", de:"Kellermann Content Studio"},
-      d:{en:"Real-time production web app built for Kellermann’s in-house shoots so crew and hosts stay in sync across devices. Manages shooting order via Zustand stores and Supabase PostgreSQL (RLS), supports collaborative EN/DE script review workflows and drives a fullscreen live teleprompter.",
-         de:"Echtzeit-Produktionsplattform für interne Drehs bei Kellermann, damit Team und Moderation über alle Geräte hinweg synchron bleiben. Verwalten der Drehreihenfolge über Zustand und Supabase PostgreSQL (RLS), zweisprachige DE/EN-Skriptfreigabe sowie integrierter Live-Teleprompter."},
+      d:{en:"The web app we use for our shoots at Kellermann. It shows everyone what gets filmed next, scripts are checked in German and English, and the speaker reads from the teleprompter. Everything updates live on all devices.",
+          de:"Die Web-App, die wir bei Kellermann für unsere Drehs nutzen. Alle sehen, was als Nächstes gedreht wird, Skripte werden auf Deutsch und Englisch freigegeben, und wer vor der Kamera steht, liest vom Teleprompter. Alles aktualisiert sich live auf allen Geräten."},
       stack:"React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS",
       facts:[
         {big:"EN/DE", k:{en:"Live studio & shoot hub", de:"Live-Studio- & Drehplattform"}},
@@ -3756,8 +3807,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project · Cross-platform", de:"Eigenes Projekt · Cross-Platform"},
       t:{en:"Quire", de:"Quire"},
-      d:{en:"Cross-platform EPUB, Kindle, FB2 and CBZ/CBR reader built around foliate-js for Windows, macOS, iOS and Android. Combines a WebGL page-curl effect, five paper themes, an offline ~150,000-entry dictionary (WordNet & CMU), local PDF-to-EPUB reflow conversion and 12 typefaces.",
-         de:"Plattformübergreifender Reader für EPUB, Kindle, FB2 sowie CBZ/CBR-Comics auf Basis von foliate-js für Windows, macOS, iOS und Android. Mit WebGL-Blätteranimation, fünf Lesethemen, Offline-Wörterbuch (~150.000 Einträge), lokaler PDF-zu-EPUB-Konvertierung und zwölf Schriften."},
+      d:{en:"I wanted an e-book reader that looks and works the way I like, so I made one. It opens EPUB, Kindle, FB2 and comics on Windows, Mac, iPhone and Android. Pages curl like paper, the dictionary works offline and PDFs can be turned into EPUBs.",
+          de:"Ich wollte einen E-Book-Reader, der so aussieht und funktioniert, wie ich es mag. Also habe ich einen gebaut. Er öffnet EPUB, Kindle, FB2 und Comics auf Windows, Mac, iPhone und Android. Die Seiten blättern sich wie Papier, das Wörterbuch geht offline und PDFs lassen sich in EPUBs umwandeln."},
       stack:"JavaScript · Electron · Capacitor 8 · foliate-js · WebGL",
       img:{src:"img/quire.webp", alt:{en:"Quire showing a two-page book spread with the WebGL page curl animation", de:"Quire mit Doppelseite und WebGL-Blätteranimation"}},
       repo:"https://github.com/aayushmotwani-dev/Quire-Epub-Reader"
@@ -3766,8 +3817,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project", de:"Eigenes Projekt"},
       t:{en:"Manuscripta", de:"Manuscripta"},
-      d:{en:"Cloud-synced fiction and screenwriting studio combining focused drafting with visual story architecture. Pairs a distraction-free Tiptap typewriter editor with an interactive React Flow character and lore node graph, beat-board timelines, moodboards (Lookbook), structured bookshelves and an integrated ambient player backed by Supabase Auth.",
-         de:"Cloud-synchronisierte Schreibumgebung, die konzentriertes Schreiben mit visueller Story-Planung verbindet. Kombiniert einen Tiptap-Schreibmaschinen-Editor mit interaktiven React-Flow-Figuren- und Lore-Graphen, Szenen-Zeitleisten, Moodboards (Lookbook), Bücherregalen und einem integrierten Ambient-Player auf Basis von Supabase Auth."},
+      d:{en:"A writing app for stories and screenplays. There is a quiet editor for writing, and next to it a map of all the characters, a timeline of the scenes, mood boards and some background sound. Everything is saved in the cloud.",
+          de:"Eine Schreib-App für Geschichten und Drehbücher. Es gibt einen ruhigen Editor zum Schreiben und daneben eine Karte mit allen Figuren, eine Zeitleiste der Szenen, Moodboards und Hintergrundklänge. Alles wird in der Cloud gespeichert."},
       stack:"Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand",
       img:{src:"img/manuscripta.webp", alt:{en:"Manuscripta Neural Net node graph connecting story characters, events and locations", de:"Manuscripta Neural-Net-Graph mit Verknüpfungen zwischen Figuren, Szenen und Orten"}},
       repo:"https://github.com/aayushmotwani-dev/writing-app",
@@ -3777,8 +3828,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project", de:"Eigenes Projekt"},
       t:{en:"Vinyl Deck", de:"Vinyl Deck"},
-      d:{en:"Tactile Spotify web player transforming playlists, albums and liked tracks into a physical crate-digger shelf where cover spine thickness adapts to track count. Drop any record onto three switchable turntables (Retro Wood, Clear Acrylic, Technics) with 60 fps platter/tonearm animations powered by secure OAuth PKCE via Vercel Serverless Functions.",
-         de:"Haptischer Spotify-Webplayer, der Playlists, Alben und Lieblingssongs als durchblätterbare Vinylkiste mit dynamischer Rückenstärke darstellt. Platten lassen sich auf drei wechselbaren Plattenspielern (Retro Wood, Clear Acrylic, Technics) mit flüssiger 60-fps-Tonarm- und Telleranimation abspielen, gesichert über OAuth PKCE mit Vercel-Serverless-Funktionen."},
+      d:{en:"Spotify as a record shelf. You flip through your albums and playlists, and the more songs one has, the thicker its spine. Pick a record, put it on one of three turntables and it plays.",
+          de:"Spotify als Plattenregal. Man blättert durch Alben und Playlists, und je mehr Songs, desto dicker der Rücken. Platte aussuchen, auf einen von drei Plattenspielern legen, und sie läuft."},
       stack:"React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE & SDK",
       img:{src:"img/vinyl-deck.webp", alt:{en:"Vinyl Deck transparent acrylic direct-drive turntable deck design", de:"Vinyl Deck transparentes Direktantrieb-Plattenspielerdesign"}},
       repo:"https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-",
@@ -3788,8 +3839,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project · Automation", de:"Eigenes Projekt · Automatisierung"},
       t:{en:"Job search pipeline", de:"Jobsuche-Pipeline"},
-      d:{en:"Personal automation workflow that replaces repetitive manual searching across German engineering job boards. Queries the Bundesagentur für Arbeit API daily for relevant automation, electrical and software openings, deduplicates recurring listings, persists structured matches in Supabase and tracks application progress.",
-         de:"Persönlicher Automatisierungs-Workflow gegen zeitraubende tägliche Portalsuchen: Fragt täglich die API der Bundesagentur für Arbeit nach passenden Stellen in Automatisierung, Elektrotechnik und Software ab, entfernt Dubletten, speichert Treffer in Supabase und verwaltet den Bewerbungsstatus."},
+      d:{en:"I got tired of checking job boards every day. This asks the Bundesagentur für Arbeit for new jobs each day, throws out the ones I’ve already seen and keeps track of where I’ve applied.",
+          de:"Ich hatte keine Lust mehr, jeden Tag Jobportale zu durchsuchen. Das hier fragt täglich bei der Bundesagentur für Arbeit nach neuen Stellen, sortiert aus, was ich schon kenne, und merkt sich, wo ich mich beworben habe."},
       stack:"Bundesagentur für Arbeit API · Supabase · SQL",
       facts:[
         {big:"API", k:{en:"Automated daily job ingest", de:"Tägliche BA-Jobabfrage"}},
@@ -3802,8 +3853,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Interview case study", de:"Fallstudie für ein Vorstellungsgespräch"},
       t:{en:"Social media dashboard", de:"Social-Media-Dashboard"},
-      d:{en:"Interactive Python and Streamlit analytics prototype created for an interview case study across 180 simulated posts on Instagram, TikTok and YouTube spanning eight Kellermann indicator lines (Atto DF, Blisk, Jetstream). Offers Performance, Content & AI caption heatmaps, Products and Raw Data CSV views with live filtering.",
-         de:"Interaktives Python- und Streamlit-Analyse-Dashboard aus einer Bewerbungs-Fallstudie auf Basis von 180 simulierten Beiträgen über Instagram, TikTok und YouTube zu acht Kellermann-Produktlinien (u. a. Atto DF, Blisk, Jetstream), mit Performance-Charts, KI-vs.-Mensch-Heatmap, Produktanalyse und CSV-Export."},
+      d:{en:"Made for a job interview: a dashboard over 180 made-up posts on Instagram, TikTok and YouTube for eight Kellermann product lines. It shows which posts and products do well, and if captions written by AI do better or worse.",
+          de:"Für ein Vorstellungsgespräch gebaut: ein Dashboard über 180 erfundene Beiträge auf Instagram, TikTok und YouTube zu acht Kellermann-Produktlinien. Es zeigt, welche Beiträge und Produkte gut laufen und ob Texte von KI besser oder schlechter ankommen."},
       stack:"Python · Streamlit · Pandas · Plotly",
       facts:[
         {big:"180", k:{en:"Simulated posts analysed", de:"Simulierte Beiträge analysiert"}},
@@ -3816,8 +3867,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project", de:"Eigenes Projekt"},
       t:{en:"Jabalpur Generic Meds", de:"Jabalpur Generic Meds"},
-      d:{en:"Bilingual English and Hindi pharmacy e-commerce web app featuring a responsive medicine storefront, light and dark themes, shopping cart checkout and redeemable loyalty points, plus a separate Recharts admin portal for inventory, bulk CSV catalog management and order updates.",
-         de:"Zweisprachige Apotheken-Webanwendung auf Englisch und Hindi mit moderner Produktansicht, hellem/dunklem Design, Warenkorb und einlösbarem Treuepunkte-System, ergänzt durch ein separates Recharts-Adminportal für Bestandsführung, CSV-Massenimport und Bestellverwaltung."},
+      d:{en:"An online pharmacy in English and Hindi, named after my hometown. Customers get a shop with a cart and loyalty points, the owner gets an admin page for stock, orders and uploading the whole catalogue as a CSV.",
+          de:"Eine Online-Apotheke auf Englisch und Hindi, benannt nach meiner Heimatstadt. Kunden haben einen Shop mit Warenkorb und Treuepunkten, der Besitzer eine Admin-Seite für Bestand, Bestellungen und den Upload des ganzen Katalogs als CSV."},
       stack:"React · TypeScript · Vite · Recharts",
       facts:[
         {big:"EN/HI", k:{en:"Bilingual storefront & admin", de:"Zweisprachiger Shop & Admin"}},
@@ -3830,8 +3881,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project", de:"Eigenes Projekt"},
       t:{en:"ChronoVerse", de:"ChronoVerse"},
-      d:{en:"Customisable multi-theme browser clock featuring 14 handcrafted watch faces ranging from Swiss Analog, Retro Flip, Nixie Tube and Binary Matrix to Washi & Lacquer, Kyoto, Jaipur and Beijing. Includes Web Audio API alarms stored locally, 12/24h toggles, scale controls and optional Gemini-powered cultural quotes.",
-         de:"Anpassbare Desktop- und Browser-Uhr mit 14 gestalteten Zifferblättern von Swiss Analog, Retro Flip, Nixie Tube und Binary Matrix bis zu Washi & Lacquer, Kyoto, Jaipur und Beijing, inklusive lokal gespeicherten Web-Audio-Weckern, 12/24-Stunden-Ansicht, Skalierung und optionalen Gemini-Zitaten."},
+      d:{en:"A clock for the browser with 14 faces, from a Swiss analog dial to Nixie tubes, Kyoto and Jaipur. It has alarms, 12 or 24 hours and, if you like, a quote to go with it.",
+          de:"Eine Uhr für den Browser mit 14 Zifferblättern, von Schweizer Analoguhr bis Nixie-Röhren, Kyoto und Jaipur. Mit Wecker, 12 oder 24 Stunden und auf Wunsch einem passenden Zitat."},
       stack:"React · TypeScript · Vite · Web Audio API · Gemini API",
       facts:[
         {big:"14", k:{en:"Themed clock faces", de:"Gestaltete Zifferblätter"}},
@@ -3844,8 +3895,8 @@ const DATA = {
       group:"sw",
       ctx:{en:"Personal project", de:"Eigenes Projekt"},
       t:{en:"This website", de:"Diese Website"},
-      d:{en:"Bilingual engineering portfolio crafted in zero-dependency HTML, CSS and vanilla JavaScript with instant EN/DE switching, Paper, Ink and retro 8-BIT themes, a Web Audio canvas music visualiser, foldable-to-desktop responsiveness down to 320 px and strict Vercel security headers.",
-         de:"Zweisprachiges Ingenieur-Portfolio in reinem HTML, CSS und JavaScript ohne externe Laufzeit-Frameworks, mit direktem EN/DE-Wechsel, drei Themes (Paper, Ink, 8-BIT), Musik-Visualizer auf Canvas-Basis, responsivem Layout bis 320 px und strengen Vercel-Sicherheits-Headern."},
+      d:{en:"Plain HTML, CSS and JavaScript, no framework. German and English, three looks (try 8-bit), and if you press play, the background moves with the music.",
+          de:"Einfach HTML, CSS und JavaScript, kein Framework. Deutsch und Englisch, drei Designs (8-Bit ausprobieren!), und wenn man auf Play drückt, bewegt sich der Hintergrund zur Musik."},
       stack:"HTML · CSS · Vanilla JS · Canvas 2D · Vercel Headers",
       img:{src:"img/cv-site.webp", alt:{en:"Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates", de:"Paper-Monograph-Portfolio im hellen Paper-Theme mit schwebenden Projektkarten"}},
       repo:"https://github.com/aayushmotwani-dev/cv-website"
@@ -3915,8 +3966,8 @@ const DATA = {
   ],
 
   contact: {
-    line:{en:"I am looking for a full-time position across PLC automation, software engineering or XR. Available four weeks after an offer and ready to relocate anywhere in Germany. Email is the fastest way to reach me.",
-          de:"Ich suche eine Vollzeitstelle in der SPS-Automatisierung, Softwareentwicklung oder im Bereich XR. Ich stehe ab vier Wochen nach Zusage zur Verfügung und bin bundesweit umzugsbereit. Am schnellsten erreichen Sie mich per E-Mail."},
+    line:{en:"I’m looking for a full-time job in PLC automation, software or XR. I can start four weeks after an offer, and I’m happy to move anywhere in Germany. Email is the quickest way to reach me.",
+          de:"Ich suche eine Vollzeitstelle in der SPS-Automatisierung, Software oder XR. Vier Wochen nach der Zusage kann ich anfangen, und ich ziehe gern um, egal wohin in Deutschland. Am schnellsten erreichen Sie mich per E-Mail."},
     items:[
       {k:"Email", v:"aayushmotwani@gmail.com", url:"mailto:aayushmotwani@gmail.com"},
       {k:"LinkedIn", v:"aayush-motwani", url:"https://www.linkedin.com/in/aayush-motwani-668996103/"},
@@ -4572,19 +4623,20 @@ function stackLabels(key) {
   if (key === "edu") return DATA.education.map(e => [shortOrg(e.org), t(e.role)]);
   return DATA.featured.map(p => [t(p.t), ""]);
 }
-const stackFlat = window.matchMedia("(max-width: 640px), (max-height: 560px)");
+const stackFlat = window.matchMedia("(max-height: 520px)");
 function layoutStacks() {
   const nav = document.querySelector(".nav");
   const navH = nav ? nav.offsetHeight : 60;
-  const vh = window.innerHeight;
+  const vh = document.documentElement.clientHeight;   /* stays the same when a phone's address bar slides away */
+  const step = window.innerWidth <= 640 ? 7 : 10;     /* visible edge of each card behind */
   const pad = navH + 12;                       /* room for the sticky top bar on every jump */
   document.documentElement.style.scrollPaddingTop = pad + "px";
   stackContainers().forEach(c => {
-    /* phones and very low windows: normal scrolling, cards simply follow each other */
+    /* very low windows (phone held sideways): cards simply follow each other */
     c.el.classList.toggle("is-flat", stackFlat.matches);
     const hs = c.cards.map(card => card.offsetHeight);
     c.cards.forEach((card, i) => {
-      const free = navH + 16 + i * 8;
+      const free = navH + (window.innerWidth <= 640 ? 10 : 16) + i * step;
       card.style.top = stackFlat.matches ? "" : Math.round(Math.min(free, vh - hs[i] - 20)) + "px";
       const anchor = card.previousElementSibling;
       if (anchor && anchor.classList.contains("stack-anchor")) anchor.style.scrollMarginTop = (stackFlat.matches ? 0 : free - pad) + "px";
@@ -4699,7 +4751,7 @@ function initHelpers() {
       const open = !list.classList.contains("open");
       list.classList.toggle("open", open);
       more.setAttribute("aria-expanded", String(open));
-      more.textContent = open ? t(DATA.ui.showLess) : t(DATA.ui.showMore).replace("{n}", more.dataset.n);
+      more.textContent = open ? t(DATA.ui.showLess) : t(DATA.ui.showMore);
       layoutStacks();
       if (!open) {
         const anchor = more.closest(".stack-card").previousElementSibling;
@@ -4776,7 +4828,13 @@ function initStacks() {
     const onScroll = () => { if (!stackRaf) stackRaf = requestAnimationFrame(updateStacks); };
     window.addEventListener("scroll", onScroll, { passive: true });
     let rt = 0;
-    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layoutStacks, 120); }, { passive: true });
+    let lastW = window.innerWidth, lastH = document.documentElement.clientHeight;
+    window.addEventListener("resize", () => {
+      const w = window.innerWidth, h = document.documentElement.clientHeight;
+      if (w === lastW && h === lastH) return;           /* only the address bar moved */
+      lastW = w; lastH = h;
+      clearTimeout(rt); rt = setTimeout(layoutStacks, 120);
+    }, { passive: true });
     window.addEventListener("load", layoutStacks);
     document.addEventListener("load", (e) => { if (e.target.tagName === "IMG" && e.target.closest(".stack-card")) layoutStacks(); }, true);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutStacks);
@@ -4866,8 +4924,8 @@ function render() {
         <div class="tl__head">${(it.logo || it.mono) ? `<span class="tl__logo${it.logo ? " tl__logo--img" : ""}" aria-hidden="true">${it.logo ? `<img src="${it.logo}" alt="" width="96" height="96" loading="lazy" decoding="async">` : `<span>${it.mono}</span>`}</span>` : ""}<h3 class="tl__org">${it.org}</h3></div>
         <div class="tl__role">${t(it.role)}</div>
         <div class="tl__loc">${t(it.loc)}</div>
-        <ul class="tl__list" id="${key}-list-${i}">${it.bullets.map((b, k) => `<li${it.bullets.length > 4 && k > 2 ? ' class="is-extra"' : ""}>${t(b)}</li>`).join("")}</ul>
-        ${it.bullets.length > 4 ? `<button type="button" class="tl__more" aria-expanded="false" aria-controls="${key}-list-${i}" data-n="${it.bullets.length - 3}">${t(DATA.ui.showMore).replace("{n}", it.bullets.length - 3)}</button>` : ""}
+        <ul class="tl__list" id="${key}-list-${i}">${it.bullets.map((b, k) => `<li${it.bullets.length > 4 && k > 1 ? ` class="${k > 2 ? "is-extra" : "is-extra-m"}"` : ""}>${t(b)}</li>`).join("")}</ul>
+        ${it.bullets.length > 4 ? `<button type="button" class="tl__more" aria-expanded="false" aria-controls="${key}-list-${i}">${t(DATA.ui.showMore)}</button>` : ""}
         ${it.img ? `<img src="${it.img}" class="tl__img" alt="Work Example" loading="lazy" decoding="async">` : ""}
         ${(it.tags && it.tags.length) ? `<div class="tags">${it.tags.map(x => `<span class="tag">${typeof x === "string" ? x : t(x)}</span>`).join("")}</div>` : ""}
       </div>
