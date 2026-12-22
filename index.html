@@ -2217,13 +2217,6 @@ html.music-on #viz { opacity: 1; }
 .focus-item__b { font-size: 1.05rem; max-width: 66ch; }
 
 /* -- experience: three points, the rest on request -- */
-.tl__list:not(.open) .is-extra { display: none; }
-.tl__more {
-  appearance: none; -webkit-appearance: none; margin-top: 12px; padding: 7px 14px; min-height: 36px;
-  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 999px; background: transparent; color: var(--ink);
-  font-family: var(--sans); font-size: 0.92rem; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s;
-}
-.tl__more:hover { border-color: var(--ink); }
 
 /* -- field picker -- */
 h3.proj-label { font-weight: 400; }
@@ -2271,8 +2264,8 @@ h3.proj-label { font-weight: 400; }
 }
 
 /* -- 8-bit keeps its own chunky look -- */
-.theme-8bit .quick, .theme-8bit .tl__more, .theme-8bit .nav__links a.nav-item[href="#contact"] { border-radius: 0; }
-.theme-8bit .field-btn, .theme-8bit .tl__more { font-size: 0.72rem; }
+.theme-8bit .quick, .theme-8bit .nav__links a.nav-item[href="#contact"] { border-radius: 0; }
+.theme-8bit .field-btn { font-size: 0.72rem; }
 .theme-8bit .nav__links .nav-item { font-size: 0.6rem; letter-spacing: 0; }
 .theme-8bit .nav__links { gap: 12px; }
 
@@ -2325,7 +2318,6 @@ h3.proj-label { font-weight: 400; }
   .field-pick { margin-bottom: 24px; }
   .field-pick__row { gap: 6px; }
   .field-btn { padding: 8px 12px; min-height: 44px; }
-  .tl__more { min-height: 44px; width: 100%; }
   .hero__pick { gap: 0 18px; }
   .hero__pick span { width: 100%; }
   .hero__pick a { padding: 10px 0; }
@@ -2336,8 +2328,7 @@ h3.proj-label { font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) { .fade-up { transform: none; transition: none; } }
 @media print {
-  .tl__list .is-extra { display: list-item !important; }
-  .tl__more, .field-pick, .hero__pick, .contact-cta, .skip { display: none !important; }
+  .field-pick, .hero__pick, .contact-cta, .skip { display: none !important; }
   .feat__left { display: block; border: 0; }
   .feat__stats { flex-direction: row; padding: 0; }
 }
@@ -2349,17 +2340,11 @@ section { padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(44px, 6vw, 
 .feat__ctx { padding-right: 84px; }
 .feat__stats { justify-content: center; padding: 10px 24px; }
 .feat__stats li { flex: 1 1 0; max-height: 92px; align-items: center; align-content: center; }
-.feat__more { display: none; }
 @media (max-width: 860px) {
   .feat__stats { justify-content: stretch; padding: 0; }
   .feat__stats li { max-height: none; align-content: start; }
 }
 @media (max-width: 640px) {
-  .feat__more {
-    display: block; width: 100%; min-height: 44px; margin: 0 0 14px; padding: 8px 14px;
-    border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink);
-    font-family: var(--sans); font-size: 0.95rem; font-weight: 500; cursor: pointer;
-  }
   .feat__pb:not(.open) { display: none; }
   .feat-grid.is-stack .stack-count { top: 14px; right: 14px; }
   .field-pick__row { flex-wrap: nowrap; }
@@ -2367,7 +2352,6 @@ section { padding-top: clamp(44px, 6vw, 84px); padding-bottom: clamp(44px, 6vw, 
   .field-btn .more-filter__count { display: none; }
   .hero__mark { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 0.88rem; }
 }
-.theme-8bit .feat__more { border-radius: 0; font-size: 0.72rem; }
 @media print { .feat__more { display: none !important; } .feat__pb { display: grid !important; } }
 
 /* -- wider text column on computers: 50+ characters per line, shorter cards -- */
@@ -2429,7 +2413,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   .feat__pb:not(.open) ~ .feat__stack { display: none; }
   .feat-grid.is-stack .feat__body { padding: 16px 18px 12px; }
   .feat__sub { margin-bottom: 12px; }
-  .feat__more { margin-bottom: 6px; }
   .feat__stats li, .feat__stats li:first-child { padding: 10px 8px 12px 14px; }
 }
 @media print { .feat__stack { display: block !important; } }
@@ -2451,7 +2434,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 .tl.is-stack > .tl__item > div { display: flex; flex-direction: column; min-width: 0; }
 .tl.is-stack .tl__more { align-self: flex-start; }
 .tl.is-stack .tags { margin-top: auto; padding-top: 16px; }
-.tl__list:not(.open) ~ .tags .tag:nth-child(n+9) { display: none; }
 .tl__list--one { margin-top: 14px; }
 .tl__list--one li { font-family: var(--serif); font-size: 1.45rem; line-height: 1.4; padding-left: 0; letter-spacing: -0.01em; max-width: 34ch; }
 .tl__list--one li::before { display: none; }
@@ -2468,7 +2450,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 }
 @media (max-width: 640px) {
   .tl.is-stack .tl__more { align-self: stretch; }
-  .tl__list:not(.open) ~ .tags .tag:nth-child(n+6) { display: none; }
   .tl__list--one li { font-size: 1.3rem; }
 }
 .theme-8bit .tl__list--one li { font-family: inherit; font-size: 1rem; }
@@ -2480,7 +2461,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 
 @media (min-width: 641px) { .tl__more--m { display: none; } }
 @media (max-width: 640px) {
-  .tl__list:not(.open) .is-extra-m { display: none; }
   .tl__list li { margin-bottom: 8px; }
   .feat__ctx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .feat__t { font-size: 1.6rem; }
@@ -2493,9 +2473,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   .feat__actions { order: 1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
   .feat__pb { order: 2; margin: 10px 0 0; }
   .feat__stack { order: 3; margin: 12px 0 0; }
-  .feat__more { width: auto; margin: 0; min-height: 42px; padding: 6px 16px; }
   .feat__actions .links { gap: 0 16px; }
-  .tl__list:not(.open) ~ .tags .tag:nth-child(n+5) { display: none; }
   .tl.is-stack .tl__more { margin-top: 6px; min-height: 42px; }
   .tl.is-stack > .tl__item, .tl.is-stack > .tl__item:first-of-type { padding: 16px 16px 16px; }
 }
@@ -2530,6 +2508,31 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 }
 @media (max-width: 640px) { .tl__list--one li { font-size: 1.5rem; } }
 @media print { .stack-anchor { margin: 0 !important; } }
+
+/* ============================================================
+   CARDS AS BIG AS THEIR CONTENT
+   ============================================================ */
+.is-stack > .stack-card { min-height: 0; }
+.feat-grid.is-stack > .stack-card { min-height: var(--card-h, 0px); }
+.is-stack > .stack-card::after {
+  inset: var(--ct, 0px) 0 0 0; opacity: var(--v, 0);
+  border-top: 1px solid color-mix(in srgb, var(--ink) calc(var(--e, 0) * 22%), transparent);
+  /* covers the last pixel of text between the clipped edge and the veil */
+  box-shadow: 0 calc(var(--e, 0) * -4px) 0 0 var(--paper);
+}
+.tl.is-stack .tags { margin-top: 0; padding-top: 18px; }
+.tl__list ~ .tags .tag:nth-child(n) { display: inline-block; }
+.tl.is-stack .tl__list--one { margin-top: 10px; padding-top: 0; }
+.tl.is-stack .tl__list--one ~ .tags { padding-top: 16px; }
+.tl__list--one li { font-family: var(--sans); font-size: 1.08rem; line-height: 1.55; letter-spacing: -0.01em; max-width: 62ch; }
+@media (max-width: 640px) {
+  .feat__pb:not(.open), .feat__pb { display: grid; order: 0; margin: 0 0 14px; }
+  .feat__pb:not(.open) ~ .feat__stack { display: block; }
+  .feat__stack { order: 0; margin: 0 0 8px; }
+  .feat__actions { order: 0; }
+  .feat__ctx { white-space: normal; }
+}
+@media print { .is-stack > .stack-card { clip-path: none !important; } }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2719,8 +2722,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/2sync.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">2Sync GmbH</h3></div>
         <div class="tl__role">XR Development Intern</div>
         <div class="tl__loc">Potsdam, Germany · VR start-up (first month on site, remote since)</div>
-        <ul class="tl__list" id="exp-list-0"><li>Film shots usually get planned on flat storyboards. I designed and built <b>Take One</b>, a mixed-reality film studio for the Quest 3 where you plan them with your hands. The <b>signed release (v46)</b> went to Meta VR Start.</li><li>The app has to run at <b>72 fps</b>, or people feel sick. I got the camera preview from 10–11 ms down to 6.4–7.9 ms per frame, backed by <b>215 automated tests</b>.</li><li class="is-extra-m">Rebuilt <b>syncarena.io</b>, the sales website, in Astro: Stripe checkout, a calculator that shows venues what they could earn, cost guides and dark mode. It has <b>123 automated tests</b> and scores 100 in Lighthouse for accessibility and SEO. New leads go straight into HubSpot.</li><li class="is-extra">Repeated frames in Take One went from up to 127 to 6 a minute and the APK from 125 to 70 MB. I also found out why it crashed for an external tester (foveated rendering).</li><li class="is-extra">In Take One the film set stands on your real table at 1:8. Scanned rooms turn into coloured block sets, YOLO recognises the objects right on the headset, and in “Real scale” you walk through the set at full size.</li><li class="is-extra">Built Take One Puppets: directors act out a scene themselves, and the headset records their whole body at 72 fps and moves the characters with it.</li><li class="is-extra">You can also turn a scene into an AI video without taking the headset off. The clip is encoded on the device, the prompt comes from the scene, and a job that gets cut off picks up where it stopped (MediaCodec, Seedance).</li><li class="is-extra">For SpatialRift I tried out “Room Restyle”: it swaps your scanned furniture for sci-fi models of the same size, made with Gemini, Hyper3D Rodin, WorldGen and Blender scripts. It checks that nothing overlaps or ends up inside a wall.</li><li class="is-extra">Showed Spatial Strike at Games Ground, filmed there and cut trailers that match camera and headset footage frame by frame. I also tested three of the studio’s games and made the video loop on the SyncArena website.</li></ul>
-        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-0">Show more</button>
+        <ul class="tl__list" id="exp-list-0"><li>Film shots usually get planned on flat storyboards. I designed and built <b>Take One</b>, a mixed-reality film studio for the Quest 3 where you plan them with your hands. The <b>signed release (v46)</b> went to Meta VR Start.</li><li>The app has to run at <b>72 fps</b>, or people feel sick. I got the camera preview from 10–11 ms down to 6.4–7.9 ms per frame, backed by <b>215 automated tests</b>.</li><li>Rebuilt <b>syncarena.io</b>, the sales website, in Astro: Stripe checkout, a calculator that shows venues what they could earn, cost guides and dark mode. It has <b>123 automated tests</b> and scores 100 in Lighthouse for accessibility and SEO. New leads go straight into HubSpot.</li><li>Repeated frames in Take One went from up to 127 to 6 a minute and the APK from 125 to 70 MB. I also found out why it crashed for an external tester (foveated rendering).</li><li>In Take One the film set stands on your real table at 1:8. Scanned rooms turn into coloured block sets, YOLO recognises the objects right on the headset, and in “Real scale” you walk through the set at full size.</li><li>Built Take One Puppets: directors act out a scene themselves, and the headset records their whole body at 72 fps and moves the characters with it.</li><li>You can also turn a scene into an AI video without taking the headset off. The clip is encoded on the device, the prompt comes from the scene, and a job that gets cut off picks up where it stopped (MediaCodec, Seedance).</li><li>For SpatialRift I tried out “Room Restyle”: it swaps your scanned furniture for sci-fi models of the same size, made with Gemini, Hyper3D Rodin, WorldGen and Blender scripts. It checks that nothing overlaps or ends up inside a wall.</li><li>Showed Spatial Strike at Games Ground, filmed there and cut trailers that match camera and headset footage frame by frame. I also tested three of the studio’s games and made the video loop on the SyncArena website.</li></ul>
         
         <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Meta Quest 3</span><span class="tag">Meta XR SDK</span><span class="tag">MRUK</span><span class="tag">OpenXR</span><span class="tag">Hand &amp; Body Tracking</span><span class="tag">Passthrough MR</span><span class="tag">Hyper3D Rodin</span><span class="tag">Blender</span><span class="tag">Astro</span><span class="tag">Premiere Pro</span><span class="tag">ffmpeg</span><span class="tag">Git</span></div>
       </div>
@@ -2733,8 +2735,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/kellermann.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">Kellermann Lighting GmbH &amp; Co. KG</h3></div>
         <div class="tl__role">Online Marketing &amp; Web Development · working student, now mini-job</div>
         <div class="tl__loc">Würselen, Germany · Motorcycle lighting manufacturer</div>
-        <ul class="tl__list" id="exp-list-1"><li>I shoot photos and videos for our social media, set up our own <b>green-screen studio</b> and write the scripts for “Der Kellermann Podcast”.</li><li>Putting product photos into every video by hand took too long. So I wrote a <b>Node.js pipeline that runs offline</b> and does it with whisper.cpp, a local model and Remotion.</li><li class="is-extra-m">Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase). We plan our shoots in it, approve scripts in both languages and use it as a teleprompter.</li><li class="is-extra">Set up a way to turn our <b>SolidWorks files into Blender renders</b> for product pictures, and help out with the Shopware 6 shop.</li><li class="is-extra">Made a prototype that swaps the background of a product photo and doesn’t touch a single pixel of the product. I kept Article 50 of the EU AI Act in mind while building it (Python, Gradio, BiRefNet).</li></ul>
-        <button type="button" class="tl__more" aria-expanded="false" aria-controls="exp-list-1">Show more</button>
+        <ul class="tl__list" id="exp-list-1"><li>I shoot photos and videos for our social media, set up our own <b>green-screen studio</b> and write the scripts for “Der Kellermann Podcast”.</li><li>Putting product photos into every video by hand took too long. So I wrote a <b>Node.js pipeline that runs offline</b> and does it with whisper.cpp, a local model and Remotion.</li><li>Built the <b>Kellermann Content Studio</b> (React, TypeScript, Supabase). We plan our shoots in it, approve scripts in both languages and use it as a teleprompter.</li><li>Set up a way to turn our <b>SolidWorks files into Blender renders</b> for product pictures, and help out with the Shopware 6 shop.</li><li>Made a prototype that swaps the background of a product photo and doesn’t touch a single pixel of the product. I kept Article 50 of the EU AI Act in mind while building it (Python, Gradio, BiRefNet).</li></ul>
         
         <div class="tags"><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">whisper.cpp</span><span class="tag">Remotion</span><span class="tag">Blender</span><span class="tag">DaVinci Resolve</span><span class="tag">Photoshop</span><span class="tag">Shopware 6</span></div>
       </div>
@@ -2747,8 +2748,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/flyrank.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FlyRank Corp.</h3></div>
         <div class="tl__role">Backend AI Engineering Intern (remote)</div>
         <div class="tl__loc">USA · Remote</div>
-        <ul class="tl__list" id="exp-list-2"><li><b>35 assignments and two final projects</b>, both accepted. Mostly Node.js and Express services with PostgreSQL, SQLite and Docker, and with documentation somebody else can follow.</li><li>APIs get sent wrong data, and language models make things up. So everything is <b>checked before it is saved</b>, and background jobs (Inngest) can run again without creating duplicates.</li><li class="is-extra-m">Also finished the <b>AI Fluency track</b>: prompting, workflow automation, MCP, automatic PDF reports and decision flows in React Flow.</li></ul>
-        <button type="button" class="tl__more tl__more--m" aria-expanded="false" aria-controls="exp-list-2">Show more</button>
+        <ul class="tl__list" id="exp-list-2"><li><b>35 assignments and two final projects</b>, both accepted. Mostly Node.js and Express services with PostgreSQL, SQLite and Docker, and with documentation somebody else can follow.</li><li>APIs get sent wrong data, and language models make things up. So everything is <b>checked before it is saved</b>, and background jobs (Inngest) can run again without creating duplicates.</li><li>Also finished the <b>AI Fluency track</b>: prompting, workflow automation, MCP, automatic PDF reports and decision flows in React Flow.</li></ul>
         
         <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Inngest</span><span class="tag">REST APIs</span></div>
       </div>
@@ -2763,7 +2763,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__loc">Germany</div>
         <ul class="tl__list tl__list--one" id="exp-list-3"><li>Worked in outgoing goods in a fully automated warehouse, every day with the material-flow and warehouse management systems.</li></ul>
         
-        
         <div class="tags"><span class="tag">Industry 4.0</span><span class="tag">Material Flow</span><span class="tag">WMS</span></div>
       </div>
     </div>
@@ -2776,7 +2775,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__role">Intern, Power Transmission and Distribution</div>
         <div class="tl__loc">Jabalpur, India · State power distribution utility</div>
         <ul class="tl__list tl__list--one" id="exp-list-4"><li>Two weeks at the utility’s training institute. I learned how they monitor the grid, how protection works and how switching is done through SCADA.</li></ul>
-        
         
         <div class="tags"><span class="tag">SCADA</span><span class="tag">Power Distribution</span></div>
       </div>
@@ -2791,7 +2789,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__loc">Remote</div>
         <ul class="tl__list tl__list--one" id="exp-list-5"><li>Looked at how campaigns were doing and put the numbers into Excel reports for clients.</li></ul>
         
-        
         <div class="tags"><span class="tag">Excel</span><span class="tag">Data Analysis</span></div>
       </div>
     </div>
@@ -2804,7 +2801,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__role">Customer Advisor</div>
         <div class="tl__loc">Germany</div>
         <ul class="tl__list tl__list--one" id="exp-list-6"><li>Advised customers in person and helped win new members.</li></ul>
-        
         
         
       </div>
@@ -2843,7 +2839,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Python · IEC 60870-5-104 · CODESYS (FBD) · React · CI tests</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-0">Read more</button>
           <div class="links"><a href="https://aayushmotwani-dev.github.io/Fernblick-IEC104/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Fernblick-IEC104" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -2865,7 +2860,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Siemens S7-1200 G2 · SCL · Modbus TCP · CODESYS ST · Python · Unity</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-1">Read more</button>
           <div class="links"><a href="https://aayushmotwani-dev.github.io/Lastwaechter-S7/web/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Lastwaechter-S7" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -2887,7 +2881,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Siemens S7-1200 G2 · SCL · CODESYS ST · Python · Unity · Blender</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-2">Read more</button>
           <div class="links"><a href="https://aayushmotwani-dev.github.io/Lichttest-S7/web/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Lichttest-S7" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -2909,7 +2902,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">React · TypeScript · Vite · Unity · Vitest · Playwright</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-3">Read more</button>
           <div class="links"><a href="https://aayushmotwani-dev.github.io/EnergieKlar/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/EnergieKlar" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -2931,7 +2923,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Unity · C# · Meta XR SDK · MRUK · Hand &amp; Body Tracking · Passthrough MR</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-4">Read more</button>
           <div class="links"><span class="links__note">Company project · Source code not public</span></div>
         </div>
       </div>
@@ -2953,7 +2944,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-5">Read more</button>
           <div class="links"><a href="https://github.com/aayushmotwani-dev/VR-IMAX-Theatre" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -2975,7 +2965,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">Node.js · Express · PostgreSQL · SQLite · Docker · Inngest</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-6">Read more</button>
           <div class="links"><a href="https://github.com/aayushmotwani-dev/flyrank-internship" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </div>
       </div>
@@ -3325,8 +3314,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/rwth.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">RWTH Aachen University</h3></div>
         <div class="tl__role">M.Sc. Computer Engineering</div>
         <div class="tl__loc">Aachen</div>
-        <ul class="tl__list" id="edu-list-0"><li>My focus is XR, AI and audio. Courses so far include Virtual Reality I &amp; II (<b>1.3</b> in the VR II oral exam), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.</li><li>Seminar on VLA-JEPA, a robotics model that connects vision, language and movement. While redoing the maths I found <b>two mistakes in the original paper</b>.</li><li class="is-extra-m"><b>Acoustic Virtual Reality lab</b>: 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP), and room acoustics in MATLAB and RAVEN.</li></ul>
-        <button type="button" class="tl__more tl__more--m" aria-expanded="false" aria-controls="edu-list-0">Show more</button>
+        <ul class="tl__list" id="edu-list-0"><li>My focus is XR, AI and audio. Courses so far include Virtual Reality I &amp; II (<b>1.3</b> in the VR II oral exam), Acoustic Virtual Reality, Digital Image Processing and Introduction to AI.</li><li>Seminar on VLA-JEPA, a robotics model that connects vision, language and movement. While redoing the maths I found <b>two mistakes in the original paper</b>.</li><li><b>Acoustic Virtual Reality lab</b>: 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP), and room acoustics in MATLAB and RAVEN.</li></ul>
         
         <div class="tags"><span class="tag">XR</span><span class="tag">AI / ML</span><span class="tag">Audio Signal Processing</span><span class="tag">Python</span><span class="tag">MATLAB</span></div>
       </div>
@@ -3339,8 +3327,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="tl__head"><span class="tl__logo tl__logo--img" aria-hidden="true"><img src="img/logos/fh-aachen.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><h3 class="tl__org">FH Aachen University of Applied Sciences</h3></div>
         <div class="tl__role">B.Eng. Electrical Engineering</div>
         <div class="tl__loc">Campus Jülich</div>
-        <ul class="tl__list" id="edu-list-1"><li><b>The whole degree was in German</b>, with power engineering as my focus. Main subjects: control, automation, electrical drives, measurement, power distribution and high voltage.</li><li><b>Five PLC projects</b> in PC Worx (IEC 61131-3), each from the schematic to a running program. I also designed PID and state-space controllers in MATLAB/Simulink.</li><li class="is-extra-m">Bachelor’s thesis on India’s energy mix and what nuclear power can do for cutting CO₂ (grade: good).</li></ul>
-        <button type="button" class="tl__more tl__more--m" aria-expanded="false" aria-controls="edu-list-1">Show more</button>
+        <ul class="tl__list" id="edu-list-1"><li><b>The whole degree was in German</b>, with power engineering as my focus. Main subjects: control, automation, electrical drives, measurement, power distribution and high voltage.</li><li><b>Five PLC projects</b> in PC Worx (IEC 61131-3), each from the schematic to a running program. I also designed PID and state-space controllers in MATLAB/Simulink.</li><li>Bachelor’s thesis on India’s energy mix and what nuclear power can do for cutting CO₂ (grade: good).</li></ul>
         
         <div class="tags"><span class="tag">Power Engineering</span><span class="tag">Control Systems</span><span class="tag">PLC</span><span class="tag">MATLAB / Simulink</span><span class="tag">High-Voltage Engineering</span></div>
       </div>
@@ -3461,6 +3448,10 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   
   
   
+  
+  
+  
+  
   </div>
 
   <footer class="foot">
@@ -3504,8 +3495,6 @@ const DATA = {
     jumpTo:       {en:"Jump to project", de:"Zum Projekt springen"},
     menu:         {en:"show contents", de:"Inhalte anzeigen"},
     skip:         {en:"Skip to content", de:"Zum Inhalt springen"},
-    showMore:     {en:"Show more", de:"Mehr anzeigen"},
-    showLess:     {en:"Show less", de:"Weniger anzeigen"},
     fieldLabel:   {en:"Which field are you hiring for?", de:"Für welchen Bereich suchen Sie?"},
     heroPick:     {en:"Straight to projects in", de:"Direkt zu Projekten in"},
     fields: {
@@ -3515,7 +3504,6 @@ const DATA = {
       xr:  {en:"XR", de:"XR"}
     },
     writeMail:    {en:"Write me an email", de:"E-Mail schreiben"},
-    details: {en:"Read more", de:"Mehr dazu"},
     copyMail:     {en:"Copy address", de:"Adresse kopieren"},
     copied:       {en:"Copied", de:"Kopiert"},
     design:       {en:"Design", de:"Design"},
@@ -4740,21 +4728,16 @@ function stackLabels(key) {
   return DATA.featured.map(p => [t(p.t), ""]);
 }
 const stackFlat = window.matchMedia("(max-height: 520px)");
-/* Every card on the page gets the height of the tallest one (opened cards may grow beyond it).
-   Cards hidden by the field picker count too, so using the picker never moves the page. */
+/* Cards are as tall as their content. Project cards on a computer are nearly equal, so they are evened out */
 function equalCards() {
-  const all = [...document.querySelectorAll(".is-stack > .stack-card")];
-  if (!all.length) return;
-  const y = window.scrollY;
+  const cards = [...document.querySelectorAll(".feat-grid.is-stack > .stack-card")];
   const root = document.documentElement;
-  const hidden = all.filter(c => c.hidden);
-  const open = [...document.querySelectorAll(".stack-card .open")];
+  if (!cards.length || window.innerWidth <= 860) { root.style.setProperty("--card-h", "0px"); return; }
+  const y = window.scrollY;
+  const hidden = cards.filter(c => c.hidden);
   hidden.forEach(c => { c.hidden = false; });
-  open.forEach(o => o.classList.remove("open"));
   root.style.setProperty("--card-h", "0px");
-  const h = Math.ceil(Math.max(...all.map(c => c.offsetHeight)));
-  root.style.setProperty("--card-h", h + "px");
-  open.forEach(o => o.classList.add("open"));
+  root.style.setProperty("--card-h", Math.ceil(Math.max(...cards.map(c => c.offsetHeight))) + "px");
   hidden.forEach(c => { c.hidden = true; });
   if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" });
 }
@@ -4772,7 +4755,11 @@ function layoutStacks() {
     const hs = c.cards.map(card => card.offsetHeight);
     c.cards.forEach((card, i) => {
       const free = navH + (window.innerWidth <= 640 ? 10 : 16) + i * step;
-      card.style.top = stackFlat.matches ? "" : Math.round(Math.min(free, vh - hs[i] - 20)) + "px";
+      const stop = Math.round(Math.min(free, vh - hs[i] - 20));   /* taller than the screen: read to the end first */
+      card.style.top = stackFlat.matches ? "" : stop + "px";
+      card._edge = free;                                          /* where its edge shows once it lies in the stack */
+      card._oy = Math.max(0, free - stop);
+      card.style.transformOrigin = `50% ${card._oy}px`;
       const anchor = card.previousElementSibling;
       if (anchor && anchor.classList.contains("stack-anchor")) anchor.style.scrollMarginTop = (stackFlat.matches ? 0 : free - pad) + "px";
     });
@@ -4802,24 +4789,45 @@ function updateStacks() {
     });
   });
   /* then writes, only where a value changed */
+  const step = window.innerWidth <= 640 ? 7 : 10;
   work.forEach(({ c, rects, tops, hs }) => {
     const flat = c.el.classList.contains("is-flat");
-    /* how much of the card below is really covered: 0 = untouched, 1 = fully covered */
-    const prog = rects.map((r, i) => flat || i === 0 ? 0 : Math.max(0, Math.min(1, (rects[i - 1].top + hs[i - 1] - r.top) / Math.max(1, hs[i - 1] * 0.85))));
+    const n = c.cards.length;
+    const edge = c.cards.map((card, i) => card._edge || tops[i]);
+    const sc = rects.map((r, i) => hs[i] ? r.height / hs[i] : 1);
+    /* real position of each card, without the slight shrinking */
+    const T = rects.map((r, i) => r.top - (c.cards[i]._oy || 0) * (1 - sc[i]));
+    const B = T.map((y, i) => y + hs[i]);
+    /* how far card i covers the one before it: 0 = not at all, 1 = it has reached its place */
+    const prog = T.map((y, i) => {
+      if (flat || i === 0) return 0;
+      const end = tops[i - 1] + hs[i - 1];
+      return Math.max(0, Math.min(1, (end - y) / Math.max(1, end - edge[i])));
+    });
+    /* visible top and bottom of each card, seen from the front card backwards */
+    const vt = T.slice(), vb = B.slice();
+    for (let i = n - 2; i >= 0; i--) {
+      if (flat) break;
+      if (T[i + 1] < B[i]) vb[i] = Math.min(B[i], vb[i + 1]);
+      if (prog[i + 1] > 0.97) vt[i] = Math.max(T[i], Math.min(edge[i], vt[i + 1] - step));
+    }
     let active = 0;
     c.cards.forEach((card, i) => {
       let d = 0;
-      for (let j = i + 1; j < c.cards.length; j++) d += prog[j];
+      for (let j = i + 1; j < n; j++) d += prog[j];
       d = Math.min(d, 3);
-      if (rects[i].top <= Math.max(tops[i], navB) + vh * 0.25) active = i;
-      const h = hs[i];
-      const next = rects[i + 1];
-      /* only an opened, taller card needs its rest hidden, and only below the card that covers it */
-      let clip = "";
-      if (next && !flat && next.bottom < rects[i].bottom - 1) {
-        clip = `inset(-40px -40px ${((rects[i].bottom - next.bottom) / Math.max(0.5, rects[i].height / h) + 2).toFixed(1)}px -40px)`;
-      }
+      if (T[i] <= Math.max(tops[i], navB) + vh * 0.25) active = i;
+      const m = Math.min(1, d);
+      const veil = Math.min(m, 0.8) / 0.8 * 0.55 + Math.max(0, (m - 0.8) / 0.2) * 0.45;
+      const ct = Math.max(0, (vt[i] - rects[i].top) / sc[i]);
+      const cb = Math.max(0, (rects[i].bottom - vb[i]) / sc[i]);
+      const top = ct > 1 && vt[i] > T[i] + 1, bottom = cb > 1 && vb[i] < B[i] - 1;
+      const clip = top ? `inset(${ct.toFixed(1)}px 0 ${bottom ? (cb + 2).toFixed(1) : "0"}px 0 round 16px)`
+        : bottom ? `inset(-40px -40px ${(cb + 2).toFixed(1)}px -40px)` : "";
       stackSet(card, "d", d.toFixed(3), v => card.style.setProperty("--d", v));
+      stackSet(card, "v", veil.toFixed(3), v => card.style.setProperty("--v", v));
+      stackSet(card, "ct", top ? ct.toFixed(1) + "px" : "0px", v => card.style.setProperty("--ct", v));
+      stackSet(card, "e", top ? "1" : "0", v => card.style.setProperty("--e", v));
       stackSet(card, "clip", clip, v => { card.style.clipPath = v; });
     });
     const idx = document.querySelector(`.stack-index[data-key="${c.key}"]`);
@@ -4875,28 +4883,6 @@ function initHelpers() {
     if (toFeat) {
       const card = document.querySelector(`.feat-grid > .stack-card[data-i="${toFeat.getAttribute("href").slice(6)}"]`);
       if (card && card.hidden) applyField("all");
-      return;
-    }
-    const more = e.target.closest(".tl__more");
-    if (more) {
-      const list = document.getElementById(more.getAttribute("aria-controls"));
-      const open = !list.classList.contains("open");
-      list.classList.toggle("open", open);
-      more.setAttribute("aria-expanded", String(open));
-      more.textContent = open ? t(DATA.ui.showLess) : t(DATA.ui.showMore);
-      layoutStacks();
-      if (!open) {
-        const anchor = more.closest(".stack-card").previousElementSibling;
-        if (anchor && anchor.getBoundingClientRect().top < 0) anchor.scrollIntoView({ behavior: "instant", block: "start" });
-      }
-      return;
-    }
-    const det = e.target.closest(".feat__more");
-    if (det) {
-      const open = document.getElementById(det.getAttribute("aria-controls")).classList.toggle("open");
-      det.setAttribute("aria-expanded", String(open));
-      det.textContent = open ? t(DATA.ui.showLess) : t(DATA.ui.details);
-      layoutStacks();
       return;
     }
     const copy = e.target.closest("#copyMail");
@@ -5056,8 +5042,7 @@ function render() {
         <div class="tl__head">${(it.logo || it.mono) ? `<span class="tl__logo${it.logo ? " tl__logo--img" : ""}" aria-hidden="true">${it.logo ? `<img src="${it.logo}" alt="" width="96" height="96" loading="lazy" decoding="async">` : `<span>${it.mono}</span>`}</span>` : ""}<h3 class="tl__org">${it.org}</h3></div>
         <div class="tl__role">${t(it.role)}</div>
         <div class="tl__loc">${t(it.loc)}</div>
-        <ul class="tl__list${it.bullets.length === 1 ? " tl__list--one" : ""}" id="${key}-list-${i}">${it.bullets.map((b, k) => `<li${k > 1 ? (k > 2 ? ' class="is-extra"' : ' class="is-extra-m"') : ""}>${t(b)}</li>`).join("")}</ul>
-        ${it.bullets.length > 2 ? `<button type="button" class="tl__more${it.bullets.length === 3 ? " tl__more--m" : ""}" aria-expanded="false" aria-controls="${key}-list-${i}">${t(DATA.ui.showMore)}</button>` : ""}
+        <ul class="tl__list${it.bullets.length === 1 ? " tl__list--one" : ""}" id="${key}-list-${i}">${it.bullets.map((b, k) => `<li>${t(b)}</li>`).join("")}</ul>
         ${it.img ? `<img src="${it.img}" class="tl__img" alt="Work Example" loading="lazy" decoding="async">` : ""}
         ${(it.tags && it.tags.length) ? `<div class="tags">${it.tags.map(x => `<span class="tag">${typeof x === "string" ? x : t(x)}</span>`).join("")}</div>` : ""}
       </div>
@@ -5101,7 +5086,6 @@ function render() {
         </dl>
         <div class="feat__stack">${p.stack}</div>
         <div class="feat__actions">
-          <button type="button" class="feat__more" aria-expanded="false" aria-controls="feat-pb-${i}">${t(DATA.ui.details)}</button>
           ${links(p)}
         </div>
       </div>
