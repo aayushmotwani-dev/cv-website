@@ -2512,6 +2512,16 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   .feat__ctx { white-space: normal; }
 }
 @media print { .is-stack > .stack-card { clip-path: none !important; } }
+
+/* ---- PROJECT VIDEOS ---- */
+.feat-grid.is-stack .feat__media.media-video { position: relative; }
+.feat__media.media-video video { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.vid-btn { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(20,18,16,0.72); cursor: pointer; }
+.vid-btn::before { content: ""; position: absolute; left: 17px; top: 14px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+.vid-btn.is-playing::before { left: 16px; top: 15px; box-sizing: border-box; width: 12px; height: 14px; border-width: 0 4px; border-color: #fff; }
+.vid-btn:hover { background: rgba(20,18,16,0.9); }
+.vid-btn:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.theme-8bit .vid-btn { border-radius: 0; }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2569,10 +2579,10 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       <button type="button" class="nav-dd__btn" aria-expanded="false" aria-label="Projects: show contents"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button>
       <div class="nav-dd__panel nav-dd__panel--wide">
         <div class="nav-dd__group"><div class="nav-dd__title">Featured projects</div>
-          <a class="nav-sub nav-sub--thumb" href="#feat-0"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/fernblick.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Fernblick</span><span class="nav-sub__m">A substation and its control centre, simulated over IEC 60870-5-104</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-1"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lastwaechter.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lastwächter S7</span><span class="nav-sub__m">Keeps a small factory below its power limit</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-2"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lichttest.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lichttest S7</span><span class="nav-sub__m">A test station for LED modules</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-3"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/energieklar.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">EnergieKlar</span><span class="nav-sub__m">Shows early if your electricity bill will be too high</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-4"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/take-one.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Take One</span><span class="nav-sub__m">Plan a film scene with your hands, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-5"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/vr-imax.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">VR IMAX Theatre</span><span class="nav-sub__m">A full-size cinema for your own films, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-6"><span class="nav-sub__ic nav-sub__ic--thumb nav-sub__ic--mono" aria-hidden="true">FB</span><span class="nav-sub__txt"><span class="nav-sub__t">FlyRank backend portfolio</span><span class="nav-sub__m">Nine backend services in Node.js and Express</span></span></a>
+          <a class="nav-sub nav-sub--thumb" href="#feat-0"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/fernblick.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Fernblick</span><span class="nav-sub__m">A substation and its control centre, simulated over IEC 60870-5-104</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-1"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lastwaechter.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lastwächter S7</span><span class="nav-sub__m">Keeps a small factory below its power limit</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-2"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/lichttest.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Lichttest S7</span><span class="nav-sub__m">A test station for LED modules</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-3"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/sps-bachelor.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Five PLC programs from my Bachelor’s</span><span class="nav-sub__m">Sequence controls in PC Worx, to IEC 61131-3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-4"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/energieklar.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">EnergieKlar</span><span class="nav-sub__m">Shows early if your electricity bill will be too high</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-5"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/take-one.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">Take One</span><span class="nav-sub__m">Plan a film scene with your hands, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-6"><span class="nav-sub__ic nav-sub__ic--thumb" aria-hidden="true"><img src="img/vr-imax.webp" alt="" loading="lazy" decoding="async"></span><span class="nav-sub__txt"><span class="nav-sub__t">VR IMAX Theatre</span><span class="nav-sub__m">A full-size cinema for your own films, on a Meta Quest 3</span></span></a><a class="nav-sub nav-sub--thumb" href="#feat-7"><span class="nav-sub__ic nav-sub__ic--thumb nav-sub__ic--mono" aria-hidden="true">FB</span><span class="nav-sub__txt"><span class="nav-sub__t">FlyRank backend portfolio</span><span class="nav-sub__m">Nine backend services in Node.js and Express</span></span></a>
         </div>
         <div class="nav-dd__group"><div class="nav-dd__title">Further projects</div>
-          <a class="nav-sub" href="#more-showcase" data-more="0"><span class="nav-sub__dot nav-sub__dot--eng" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Five PLC automation projects</span><span class="nav-sub__m">PLC Automation</span></span></a><a class="nav-sub" href="#more-showcase" data-more="1"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Offline video pipeline</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="2"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Acoustic Virtual Reality lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="3"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Spatial Rift Lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="4"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Redline Renegades</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="5"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Kellermann Content Studio</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="6"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Quire</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="7"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Manuscripta</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="8"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Vinyl Deck</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="9"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Job search pipeline</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="10"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Social media dashboard</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="11"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Jabalpur Generic Meds</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="12"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">ChronoVerse</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="13"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">This website</span><span class="nav-sub__m">Software</span></span></a>
+          <a class="nav-sub" href="#more-showcase" data-more="0"><span class="nav-sub__dot nav-sub__dot--eng" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Gantry crane</span><span class="nav-sub__m">PLC Automation</span></span></a><a class="nav-sub" href="#more-showcase" data-more="1"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Offline video pipeline</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="2"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Acoustic Virtual Reality lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="3"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Spatial Rift Lab</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="4"><span class="nav-sub__dot nav-sub__dot--xr" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Redline Renegades</span><span class="nav-sub__m">XR &amp; Media</span></span></a><a class="nav-sub" href="#more-showcase" data-more="5"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Kellermann Content Studio</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="6"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Quire</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="7"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Manuscripta</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="8"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Vinyl Deck</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="9"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Job search pipeline</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="10"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Social media dashboard</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="11"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">Jabalpur Generic Meds</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="12"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">ChronoVerse</span><span class="nav-sub__m">Software</span></span></a><a class="nav-sub" href="#more-showcase" data-more="13"><span class="nav-sub__dot nav-sub__dot--sw" aria-hidden="true"></span><span class="nav-sub__txt"><span class="nav-sub__t">This website</span><span class="nav-sub__m">Software</span></span></a>
         </div>
       </div>
     </div><div class="nav-dd">
@@ -2792,7 +2802,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">03</span><span class="sec-sep"> / </span><span id="t-proj">Projects</span>
-        </h2><nav class="stack-index" data-key="feat" aria-label="Featured projects"><a href="#feat-0"><span class="stack-index__n">01</span><span class="stack-index__l">Fernblick</span></a><a href="#feat-1"><span class="stack-index__n">02</span><span class="stack-index__l">Lastwächter S7</span></a><a href="#feat-2"><span class="stack-index__n">03</span><span class="stack-index__l">Lichttest S7</span></a><a href="#feat-3"><span class="stack-index__n">04</span><span class="stack-index__l">EnergieKlar</span></a><a href="#feat-4"><span class="stack-index__n">05</span><span class="stack-index__l">Take One</span></a><a href="#feat-5"><span class="stack-index__n">06</span><span class="stack-index__l">VR IMAX Theatre</span></a><a href="#feat-6"><span class="stack-index__n">07</span><span class="stack-index__l">FlyRank backend portfolio</span></a><a href="#more-showcase" class="stack-index__more"><span class="stack-index__n">+</span><span class="stack-index__l">Further projects</span></a></nav></div>
+        </h2><nav class="stack-index" data-key="feat" aria-label="Featured projects"><a href="#feat-0"><span class="stack-index__n">01</span><span class="stack-index__l">Fernblick</span></a><a href="#feat-1"><span class="stack-index__n">02</span><span class="stack-index__l">Lastwächter S7</span></a><a href="#feat-2"><span class="stack-index__n">03</span><span class="stack-index__l">Lichttest S7</span></a><a href="#feat-3"><span class="stack-index__n">04</span><span class="stack-index__l">Five PLC programs from my Bachelor’s</span></a><a href="#feat-4"><span class="stack-index__n">05</span><span class="stack-index__l">EnergieKlar</span></a><a href="#feat-5"><span class="stack-index__n">06</span><span class="stack-index__l">Take One</span></a><a href="#feat-6"><span class="stack-index__n">07</span><span class="stack-index__l">VR IMAX Theatre</span></a><a href="#feat-7"><span class="stack-index__n">08</span><span class="stack-index__l">FlyRank backend portfolio</span></a><a href="#more-showcase" class="stack-index__more"><span class="stack-index__n">+</span><span class="stack-index__l">Further projects</span></a></nav></div>
         <div class="sec-body">
           <div id="projects-list">
     <h3 class="proj-label">Featured projects</h3>
@@ -2804,13 +2814,14 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <ul class="feat__stats"><li><b>18</b><span>CODESYS checks passed</span></li><li><b>IEC 104</b><span>real telegrams</span></li><li><b>19</b><span>automated tests on every push</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">01 / 07</span>
+        <span class="stack-count" aria-hidden="true">01 / 08</span>
         <div class="feat__ctx">Personal project · Automation &amp; energy</div>
         <h3 class="feat__t">Fernblick</h3>
         <p class="feat__sub">A substation and its control centre, simulated over IEC 60870-5-104</p>
         <dl class="feat__pb" id="feat-pb-0">
           <dt>Why</dt><dd>I wanted to learn telecontrol in practice, without access to a real substation.</dd>
           <dt>What I built</dt><dd>I simulated the substation and its control centre in Python. Both sides exchange real IEC 104 telegrams, switching is interlocked, and the system is operated from the browser. The circuit breaker logic is a separate CODESYS program.</dd>
+          
         </dl>
         <div class="feat__stack">Python · IEC 60870-5-104 · CODESYS (FBD) · React · CI tests</div>
         <div class="feat__actions">
@@ -2821,17 +2832,18 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
     <span class="stack-anchor" id="feat-1" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="1" data-group="eng">
       <div class="feat__left">
-        <figure class="feat__media media-fit" style="--img:url('img/lastwaechter.webp')"><img src="img/lastwaechter.webp" alt="Lastwächter 3D twin of the plant: meter and PLC cabinets, air compressor, heat pump and two wallboxes charging cars" width="1200" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="feat__media media-fit media-video" style="--img:url('img/lastwaechter.webp')"><video data-src="video/lastwaechter.mp4" poster="img/lastwaechter.webp" width="800" height="500" muted="" loop="" playsinline="" preload="none" aria-label="Recording: the PLC program in CODESYS controls the 3D twin of the plant"></video><button type="button" class="vid-btn" aria-label="Play video"></button></figure>
         <ul class="feat__stats"><li><b>−19.5 kW</b><span>peak load on a simulated day</span></li><li><b>82</b><span>CODESYS checks passed</span></li><li><b>87</b><span>Python tests</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">02 / 07</span>
+        <span class="stack-count" aria-hidden="true">02 / 08</span>
         <div class="feat__ctx">Personal project · Automation &amp; energy</div>
         <h3 class="feat__t">Lastwächter S7</h3>
         <p class="feat__sub">Keeps a small factory below its power limit</p>
         <dl class="feat__pb" id="feat-pb-1">
           <dt>Why</dt><dd>A single 15-minute load peak can raise a factory’s electricity costs for the whole year.</dd>
-          <dt>What I built</dt><dd>The PLC program forecasts the load for the current 15 minutes. If the limit is at risk, it pauses the wallboxes, the heat pump and the compressor. It also follows §14a signals from the grid operator. It runs in the CODESYS simulation with an operator panel and controls a 3D twin in Unity live. A Siemens SCL version with Modbus TCP is written, the test in TIA Portal is the next step.</dd>
+          <dt>What I built</dt><dd>The PLC program forecasts the load for the current 15 minutes. If the limit is at risk, it pauses the wallboxes, the heat pump and the compressor. It also follows §14a signals from the grid operator. It runs in the CODESYS simulation with an operator panel and controls the 3D twin in the video. Next step: testing my Siemens SCL version in TIA Portal.</dd>
+          <dt>Found and fixed</dt><dd>After a clock jump, the forecast said 115 kW instead of 172 kW. Now the program only counts the seconds it really measured, and a test checks it.</dd>
         </dl>
         <div class="feat__stack">CODESYS (ST) · IEC 61131-3 · Siemens SCL · Modbus TCP · Python · Unity</div>
         <div class="feat__actions">
@@ -2842,17 +2854,18 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
     <span class="stack-anchor" id="feat-2" aria-hidden="true"></span>
     <article class="feat stack-card" data-key="feat" data-i="2" data-group="eng">
       <div class="feat__left">
-        <figure class="feat__media media-fit" style="--img:url('img/lichttest.webp')"><img src="img/lichttest.webp" alt="Lichttest 3D twin: test station measuring an LED module, with reject box and operator panel" width="1200" height="750" loading="lazy" decoding="async"></figure>
+        <figure class="feat__media media-fit media-video" style="--img:url('img/lichttest.webp')"><video data-src="video/lichttest.mp4" poster="img/lichttest.webp" width="800" height="500" muted="" loop="" playsinline="" preload="none" aria-label="Recording: the PLC program in CODESYS controls the 3D twin of the test station, with one good and one faulty module"></video><button type="button" class="vid-btn" aria-label="Play video"></button></figure>
         <ul class="feat__stats"><li><b>120</b><span>CODESYS checks passed</span></li><li><b>74</b><span>Python tests</span></li><li><b>3</b><span>values measured per module</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">03 / 07</span>
+        <span class="stack-count" aria-hidden="true">03 / 08</span>
         <div class="feat__ctx">Personal project · Automation &amp; quality testing</div>
         <h3 class="feat__t">Lichttest S7</h3>
         <p class="feat__sub">A test station for LED modules</p>
         <dl class="feat__pb" id="feat-pb-2">
           <dt>Why</dt><dd>Every LED module has to be tested before it ships, and a faulty one must never get back among the good ones.</dd>
-          <dt>What I built</dt><dd>The station clamps the module, powers it, measures voltage, current and brightness and saves the result with the serial number. A failed part has to go into a locked reject box before the next test can start. E-stop and guard door included. The program runs in the CODESYS simulation with an operator panel and controls a 3D twin in Unity live. A Siemens SCL version is written, the test in TIA Portal is the next step.</dd>
+          <dt>What I built</dt><dd>The station clamps the module, measures voltage, current and brightness and saves the result with the serial number. A failed part has to go into a locked reject box before the next test. The program runs in the CODESYS simulation with an operator panel, E-stop and guard door, and controls the 3D twin in the video. Next step: testing my Siemens SCL version in TIA Portal.</dd>
+          <dt>Found and fixed</dt><dd>In manual mode, a short circuit stayed powered until the operator let go. Now the PLC switches the test power off at once, and a test checks it.</dd>
         </dl>
         <div class="feat__stack">CODESYS (ST) · IEC 61131-3 · Siemens SCL · Python · Unity · Blender</div>
         <div class="feat__actions">
@@ -2861,19 +2874,42 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       </div>
     </article>
     <span class="stack-anchor" id="feat-3" aria-hidden="true"></span>
-    <article class="feat stack-card" data-key="feat" data-i="3" data-group="sw">
+    <article class="feat stack-card" data-key="feat" data-i="3" data-group="eng">
+      <div class="feat__left">
+        <figure class="feat__media media-fit" style="--img:url('img/sps-bachelor.webp')"><img src="img/sps-bachelor.webp" alt="PC Worx program of the star-delta starter as a step sequence: direction contactors, star step, timer and delta step" width="1200" height="750" loading="lazy" decoding="async"></figure>
+        <ul class="feat__stats"><li><b>5</b><span>PLC programs</span></li><li><b>4</b><span>languages: SFC, FBD, LD, IL</span></li><li><b>PID</b><span>control loops in MATLAB / Simulink</span></li></ul>
+      </div>
+      <div class="feat__body">
+        <span class="stack-count" aria-hidden="true">04 / 08</span>
+        <div class="feat__ctx">FH Aachen · B.Eng.</div>
+        <h3 class="feat__t">Five PLC programs from my Bachelor’s</h3>
+        <p class="feat__sub">Sequence controls in PC Worx, to IEC 61131-3</p>
+        <dl class="feat__pb" id="feat-pb-3">
+          <dt>Why</dt><dd>At first, almost nothing worked right away. The question was always the same: is it the signal, the timing or the logic?</dd>
+          <dt>What I built</dt><dd>I programmed, commissioned and tested a star-delta starter, a water reactor, street lights, a crane and a washing cycle. The picture shows the star-delta starter: it picks the direction of rotation, starts the motor in star and switches to delta with a timer.</dd>
+          
+        </dl>
+        <div class="feat__stack">PC Worx · IEC 61131-3 · MATLAB / Simulink</div>
+        <div class="feat__actions">
+          <div class="links"><a href="img/sps-stern-dreieck.webp" target="_blank" rel="noopener noreferrer">Star-delta program ↗</a><a href="img/sps-wasserreaktor.webp" target="_blank" rel="noopener noreferrer">Reactor program ↗</a></div>
+        </div>
+      </div>
+    </article>
+    <span class="stack-anchor" id="feat-4" aria-hidden="true"></span>
+    <article class="feat stack-card" data-key="feat" data-i="4" data-group="sw">
       <div class="feat__left">
         <figure class="feat__media media-fit" style="--img:url('img/energieklar.webp')"><img src="img/energieklar.webp" alt="EnergieKlar overview with the forecast balance, annual cost and monthly usage chart" width="1200" height="750" loading="lazy" decoding="async"></figure>
         <ul class="feat__stats"><li><b>31</b><span>unit tests</span></li><li><b>64</b><span>browser tests on every push</span></li><li><b>3D</b><span>clickable apartment</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">04 / 07</span>
+        <span class="stack-count" aria-hidden="true">05 / 08</span>
         <div class="feat__ctx">Personal project · Energy &amp; software</div>
         <h3 class="feat__t">EnergieKlar</h3>
         <p class="feat__sub">Shows early if your electricity bill will be too high</p>
-        <dl class="feat__pb" id="feat-pb-3">
+        <dl class="feat__pb" id="feat-pb-4">
           <dt>Why</dt><dd>Most people only find out when the yearly bill arrives that they paid too little every month.</dd>
           <dt>What I built</dt><dd>A web app in German and English, built around a sample household. It estimates the yearly bill, compares it with the payments already made and shows in a 3D apartment where the power goes. The apartment runs in the browser or as a Unity version.</dd>
+          
         </dl>
         <div class="feat__stack">React · TypeScript · Vite · Unity · Vitest · Playwright</div>
         <div class="feat__actions">
@@ -2881,20 +2917,21 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </div>
       </div>
     </article>
-    <span class="stack-anchor" id="feat-4" aria-hidden="true"></span>
-    <article class="feat stack-card" data-key="feat" data-i="4" data-group="xr">
+    <span class="stack-anchor" id="feat-5" aria-hidden="true"></span>
+    <article class="feat stack-card" data-key="feat" data-i="5" data-group="xr">
       <div class="feat__left">
         <figure class="feat__media media-fit" style="--img:url('img/take-one.webp')"><img src="img/take-one.webp" alt="Take One logo: a film clapperboard with a camera lens, VR film pre-visualization" width="1200" height="750" loading="lazy" decoding="async"></figure>
         <ul class="feat__stats"><li><b>72 fps</b><span>full-body motion recording</span></li><li><b>215</b><span>automated tests</span></li><li><b>1:8</b><span>tabletop film set</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">05 / 07</span>
+        <span class="stack-count" aria-hidden="true">06 / 08</span>
         <div class="feat__ctx">Developed at 2Sync · XR</div>
         <h3 class="feat__t">Take One</h3>
         <p class="feat__sub">Plan a film scene with your hands, on a Meta Quest 3</p>
-        <dl class="feat__pb" id="feat-pb-4">
+        <dl class="feat__pb" id="feat-pb-5">
           <dt>Why</dt><dd>Storyboards are flat, and you only see on set if a shot really works.</dd>
           <dt>What I built</dt><dd>You put a small film set on your own table, move the cameras and act out the characters yourself. You can scan a room and use it as the set, or walk through the scene at full size. It also makes AI videos right on the headset. Version 46 went to Meta VR Start.</dd>
+          
         </dl>
         <div class="feat__stack">Unity · C# · Meta XR SDK · MRUK · Hand &amp; Body Tracking · Passthrough MR</div>
         <div class="feat__actions">
@@ -2902,20 +2939,21 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </div>
       </div>
     </article>
-    <span class="stack-anchor" id="feat-5" aria-hidden="true"></span>
-    <article class="feat stack-card" data-key="feat" data-i="5" data-group="xr">
+    <span class="stack-anchor" id="feat-6" aria-hidden="true"></span>
+    <article class="feat stack-card" data-key="feat" data-i="6" data-group="xr">
       <div class="feat__left">
         <figure class="feat__media media-fit" style="--img:url('img/vr-imax.webp')"><img src="img/vr-imax.webp" alt="VR IMAX Theatre: a film on the curved screen lights the dark hall and the seats" width="1200" height="750" loading="lazy" decoding="async"></figure>
         <ul class="feat__stats"><li><b>852 m²</b><span>curved screen</span></li><li><b>1,320</b><span>seats in the hall</span></li><li><b>9</b><span>spatial speakers</span></li></ul>
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">06 / 07</span>
+        <span class="stack-count" aria-hidden="true">07 / 08</span>
         <div class="feat__ctx">Side project · XR</div>
         <h3 class="feat__t">VR IMAX Theatre</h3>
         <p class="feat__sub">A full-size cinema for your own films, on a Meta Quest 3</p>
-        <dl class="feat__pb" id="feat-pb-5">
+        <dl class="feat__pb" id="feat-pb-6">
           <dt>Why</dt><dd>Films in VR mostly look like a rectangle floating in the dark. This project recreates the real cinema experience.</dd>
           <dt>What I built</dt><dd>So I built the whole hall: curved screen, seats made in Blender, a projector beam you can see and light that changes with the film. It plays your own videos and has a web browser.</dd>
+          
         </dl>
         <div class="feat__stack">Unity 6 · URP · OpenXR · Meta XR Audio · Blender Cycles · Android WebView</div>
         <div class="feat__actions">
@@ -2923,20 +2961,21 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </div>
       </div>
     </article>
-    <span class="stack-anchor" id="feat-6" aria-hidden="true"></span>
-    <article class="feat stack-card" data-key="feat" data-i="6" data-group="sw">
+    <span class="stack-anchor" id="feat-7" aria-hidden="true"></span>
+    <article class="feat stack-card" data-key="feat" data-i="7" data-group="sw">
       <div class="feat__left">
         <div class="feat__media feat__media--facts"><div class="facts__big"><span>9</span><p>Backend services with tests</p></div><ul class="facts__list"><li>PostgreSQL in Docker</li><li>Retries with idempotency keys</li></ul></div>
         
       </div>
       <div class="feat__body">
-        <span class="stack-count" aria-hidden="true">07 / 07</span>
+        <span class="stack-count" aria-hidden="true">08 / 08</span>
         <div class="feat__ctx">Internship · Backend</div>
         <h3 class="feat__t">FlyRank backend portfolio</h3>
         <p class="feat__sub">Nine backend services in Node.js and Express</p>
-        <dl class="feat__pb" id="feat-pb-6">
+        <dl class="feat__pb" id="feat-pb-7">
           <dt>Why</dt><dd>A demo that works once is easy. It gets hard when someone sends bad data or a job fails halfway.</dd>
           <dt>What I built</dt><dd>Nine small services from my internship, each with its own tests: APIs, logins, PostgreSQL in Docker, background jobs that never do the same work twice, PDF reports and a scraper that doesn’t hammer other people’s websites.</dd>
+          
         </dl>
         <div class="feat__stack">Node.js · Express · PostgreSQL · SQLite · Docker · Inngest</div>
         <div class="feat__actions">
@@ -2961,7 +3000,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="md-list" id="md-list" role="tablist" aria-label="Further projects">
         <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="deck-card-0" aria-selected="true" tabindex="0" data-index="0" data-group="eng">
           <span class="md-tab__no">01</span>
-          <span class="md-tab__title">Five PLC automation projects</span>
+          <span class="md-tab__title">Gantry crane</span>
           <span class="md-tab__cat md-tab__cat--eng">PLC Automation</span>
         </button>
         <button class="md-tab" type="button" role="tab" id="md-tab-1" aria-controls="deck-card-1" aria-selected="false" tabindex="-1" data-index="1" data-group="xr">
@@ -3032,19 +3071,19 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         <div class="deck" id="more-deck">
           <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
         <article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="eng" data-layer="0" aria-hidden="false">
-          <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>5</span><p>IEC 61131-3 PLC systems</p></div><ul class="facts__list"><li>PC Worx (LD, FBD, IL)</li><li>Circuit schematic to commissioning</li></ul></div>
+          <figure class="deck-card__media media-fit" style="--img:url('img/portalkran.webp')"><img src="img/portalkran.webp" alt="CAD model of the gantry crane: the whole frame and a section with trolley and hook" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
               <div class="more-card__meta">
                 <span class="more-card__cat more-card__cat--eng">PLC Automation</span>
-                <span class="more-card__ctx">FH Aachen · B.Eng.</span>
+                <span class="more-card__ctx">FH Aachen · Team project</span>
               </div>
               <span class="more-card__no">01 / 14</span>
             </div>
-            <h4 class="mini__t">Five PLC automation projects</h4>
-            <p class="mini__d">Five controllers from my Bachelor’s, written in PC Worx: a gantry crane, a star-delta starter, a washing cycle, street lights and a water reactor. Each one went from the schematic to a running program, faults included. I also modelled them in MATLAB/Simulink.</p>
-            <div class="mini__stack">IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink</div>
-            <div class="more-card__foot"><div class="links"><span class="links__note">University lab project · No public repository</span></div></div>
+            <h4 class="mini__t">Gantry crane</h4>
+            <p class="mini__d">We built a gantry crane as a team. I made the CAD models and programmed the PLC with a colleague in B&amp;R Automation Studio, after a three-day seminar given by the company. Other team members did the closed-loop control.</p>
+            <div class="mini__stack">B&amp;R Automation Studio · CAD</div>
+            <div class="more-card__foot"><div class="links"><span class="links__note">University team project · No public repository</span></div></div>
           </div>
         </article>
         <article class="mini more-card deck-card" id="deck-card-1" data-index="1" data-group="xr" data-layer="1" aria-hidden="true">
@@ -3261,7 +3300,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
               <div class="deck__status" id="deck-status"><b>01</b><span>/ 14</span></div>
               <button class="deck__btn" type="button" id="deck-next"><span>Next</span> →</button>
             </div>
-            <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Five PLC automation projects" title="01 · Five PLC automation projects" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Quire" title="07 · Quire" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Manuscripta" title="08 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Vinyl Deck" title="09 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Job search pipeline" title="10 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Social media dashboard" title="11 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · Jabalpur Generic Meds" title="12 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · ChronoVerse" title="13 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="13" data-group="sw" aria-selected="false" aria-label="14 · This website" title="14 · This website" tabindex="-1"></button></div>
+            <div class="deck__ticks" id="deck-ticks" role="tablist" aria-label="Jump to project"><button class="deck__tick active" type="button" role="tab" data-index="0" data-group="eng" aria-selected="true" aria-label="01 · Gantry crane" title="01 · Gantry crane" tabindex="0"></button><button class="deck__tick" type="button" role="tab" data-index="1" data-group="xr" aria-selected="false" aria-label="02 · Offline video pipeline" title="02 · Offline video pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="2" data-group="xr" aria-selected="false" aria-label="03 · Acoustic Virtual Reality lab" title="03 · Acoustic Virtual Reality lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="3" data-group="xr" aria-selected="false" aria-label="04 · Spatial Rift Lab" title="04 · Spatial Rift Lab" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="4" data-group="xr" aria-selected="false" aria-label="05 · Redline Renegades" title="05 · Redline Renegades" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="5" data-group="sw" aria-selected="false" aria-label="06 · Kellermann Content Studio" title="06 · Kellermann Content Studio" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="6" data-group="sw" aria-selected="false" aria-label="07 · Quire" title="07 · Quire" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="7" data-group="sw" aria-selected="false" aria-label="08 · Manuscripta" title="08 · Manuscripta" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="8" data-group="sw" aria-selected="false" aria-label="09 · Vinyl Deck" title="09 · Vinyl Deck" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="9" data-group="sw" aria-selected="false" aria-label="10 · Job search pipeline" title="10 · Job search pipeline" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="10" data-group="sw" aria-selected="false" aria-label="11 · Social media dashboard" title="11 · Social media dashboard" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="11" data-group="sw" aria-selected="false" aria-label="12 · Jabalpur Generic Meds" title="12 · Jabalpur Generic Meds" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="12" data-group="sw" aria-selected="false" aria-label="13 · ChronoVerse" title="13 · ChronoVerse" tabindex="-1"></button><button class="deck__tick" type="button" role="tab" data-index="13" data-group="sw" aria-selected="false" aria-label="14 · This website" title="14 · This website" tabindex="-1"></button></div>
           </div>
         </div>
       </div>
@@ -3321,7 +3360,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
     <div class="skill-row" id="skill-0">
       <div class="skill-row__l">Automation &amp; electrical engineering</div>
       <div class="skill-row__r">
-        <div class="skill-tags"><span class="tag">IEC 61131-3</span><span class="tag">CODESYS (ST, FBD)</span><span class="tag">Siemens SCL (S7-1200)</span><span class="tag">PC Worx</span><span class="tag">Modbus TCP</span><span class="tag">IEC 60870-5-104</span><span class="tag">Siemens TIA Portal (basics)</span><span class="tag">B&amp;R Automation Studio (basics)</span><span class="tag">SCADA (basics)</span><span class="tag">MATLAB / Simulink</span><span class="tag">Commissioning &amp; fault finding</span><span class="tag">Electronics lab: soldering, PCB layout, oscilloscope</span></div>
+        <div class="skill-tags"><span class="tag">IEC 61131-3 (ST, FBD, LD, SFC, IL)</span><span class="tag">CODESYS (ST, FBD)</span><span class="tag">Siemens SCL (S7-1200)</span><span class="tag">PC Worx</span><span class="tag">Modbus TCP</span><span class="tag">IEC 60870-5-104</span><span class="tag">Siemens TIA Portal (basics)</span><span class="tag">B&amp;R Automation Studio (basics)</span><span class="tag">SCADA (basics)</span><span class="tag">MATLAB / Simulink</span><span class="tag">Commissioning &amp; fault finding</span><span class="tag">Electronics lab: soldering, PCB layout, oscilloscope</span></div>
         
       </div>
     </div>
@@ -3435,6 +3474,9 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   
   
   
+  
+  
+  
   </div>
 
   <footer class="foot">
@@ -3484,6 +3526,9 @@ const DATA = {
     design:       {en:"Design", de:"Design"},
     problem: {en:"Why", de:"Warum"},
     built: {en:"What I built", de:"Was ich gebaut habe"},
+    bug:          {en:"Found and fixed", de:"Gefunden und behoben"},
+    playVideo:    {en:"Play video", de:"Video abspielen"},
+    pauseVideo:   {en:"Pause video", de:"Video anhalten"},
     code:         {en:"Source code", de:"Quellcode"},
     demo:         {en:"Live demo", de:"Live-Demo"},
     internal:     {en:"Internal tool · Not public", de:"Internes Tool · Nicht öffentlich"},
@@ -3706,10 +3751,13 @@ const DATA = {
           de:"Hält einen kleinen Betrieb unter seinem Leistungslimit"},
       problem:{en:"A single 15-minute load peak can raise a factory’s electricity costs for the whole year.",
           de:"Eine einzige Lastspitze von 15 Minuten kann die Stromkosten eines Betriebs für das ganze Jahr erhöhen."},
-      built:{en:"The PLC program forecasts the load for the current 15 minutes. If the limit is at risk, it pauses the wallboxes, the heat pump and the compressor. It also follows §14a signals from the grid operator. It runs in the CODESYS simulation with an operator panel and controls a 3D twin in Unity live. A Siemens SCL version with Modbus TCP is written, the test in TIA Portal is the next step.",
-          de:"Das SPS-Programm berechnet die Last für die laufende Viertelstunde voraus. Droht eine Überschreitung, pausiert es Wallboxen, Wärmepumpe und Kompressor. Auch §14a-Signale vom Netzbetreiber setzt es um. Es läuft in der CODESYS-Simulation mit Bedienpanel und steuert live einen 3D-Zwilling in Unity. Eine Siemens-Version in SCL mit Modbus TCP ist geschrieben, der Test im TIA Portal ist der nächste Schritt."},
+      built:{en:"The PLC program forecasts the load for the current 15 minutes. If the limit is at risk, it pauses the wallboxes, the heat pump and the compressor. It also follows §14a signals from the grid operator. It runs in the CODESYS simulation with an operator panel and controls the 3D twin in the video. Next step: testing my Siemens SCL version in TIA Portal.",
+          de:"Das SPS-Programm berechnet die Last für die laufende Viertelstunde voraus. Droht eine Überschreitung, pausiert es Wallboxen, Wärmepumpe und Kompressor. Auch §14a-Signale vom Netzbetreiber setzt es um. Es läuft in der CODESYS-Simulation mit Bedienpanel und steuert den 3D-Zwilling im Video. Nächster Schritt: meine Siemens-Version in SCL im TIA Portal testen."},
+      bug:{en:"After a clock jump, the forecast said 115 kW instead of 172 kW. Now the program only counts the seconds it really measured, and a test checks it.",
+          de:"Nach einem Uhrsprung zeigte die Prognose 115 kW statt 172 kW. Jetzt zählt das Programm nur die wirklich gemessenen Sekunden, und ein Test prüft das."},
       stats:[{n:{en:"−19.5 kW", de:"−19,5 kW"}, k:{en:"peak load on a simulated day", de:"Lastspitze am simulierten Tag"}}, {n:{en:"82", de:"82"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"87", de:"87"}, k:{en:"Python tests", de:"Python-Tests"}}],
       stack:"CODESYS (ST) · IEC 61131-3 · Siemens SCL · Modbus TCP · Python · Unity",
+      video:{src:"video/lastwaechter.mp4", alt:{en:"Recording: the PLC program in CODESYS controls the 3D twin of the plant", de:"Aufnahme: Das SPS-Programm in CODESYS steuert den 3D-Zwilling der Anlage"}},
       img:{src:"img/lastwaechter.webp", w:1200, h:750, alt:{en:"Lastwächter 3D twin of the plant: meter and PLC cabinets, air compressor, heat pump and two wallboxes charging cars", de:"Lastwächter-3D-Zwilling der Anlage: Zähler- und SPS-Schrank, Kompressor, Wärmepumpe und zwei Wallboxen mit ladenden Autos"}},
       repo:"https://github.com/aayushmotwani-dev/Lastwaechter-S7",
       demo:"https://aayushmotwani-dev.github.io/Lastwaechter-S7/web/"
@@ -3722,13 +3770,31 @@ const DATA = {
           de:"Ein Prüfstand für LED-Module"},
       problem:{en:"Every LED module has to be tested before it ships, and a faulty one must never get back among the good ones.",
           de:"Jedes LED-Modul muss vor dem Versand geprüft werden, und ein fehlerhaftes darf nie wieder zu den guten gelangen."},
-      built:{en:"The station clamps the module, powers it, measures voltage, current and brightness and saves the result with the serial number. A failed part has to go into a locked reject box before the next test can start. E-stop and guard door included. The program runs in the CODESYS simulation with an operator panel and controls a 3D twin in Unity live. A Siemens SCL version is written, the test in TIA Portal is the next step.",
-          de:"Die Station spannt das Modul ein, schaltet es ein, misst Spannung, Strom und Helligkeit und speichert das Ergebnis mit der Seriennummer. Ein fehlerhaftes Teil muss erst in eine verriegelte Ausschussbox, bevor der nächste Test startet. Not-Halt und Schutztür inklusive. Das Programm läuft in der CODESYS-Simulation mit Bedienpanel und steuert live einen 3D-Zwilling in Unity. Eine Siemens-Version in SCL ist geschrieben, der Test im TIA Portal ist der nächste Schritt."},
+      built:{en:"The station clamps the module, measures voltage, current and brightness and saves the result with the serial number. A failed part has to go into a locked reject box before the next test. The program runs in the CODESYS simulation with an operator panel, E-stop and guard door, and controls the 3D twin in the video. Next step: testing my Siemens SCL version in TIA Portal.",
+          de:"Die Station spannt das Modul ein, misst Spannung, Strom und Helligkeit und speichert das Ergebnis mit der Seriennummer. Ein fehlerhaftes Teil muss vor dem nächsten Test in eine verriegelte Ausschussbox. Das Programm läuft in der CODESYS-Simulation mit Bedienpanel, Not-Halt und Schutztür und steuert den 3D-Zwilling im Video. Nächster Schritt: meine Siemens-Version in SCL im TIA Portal testen."},
+      bug:{en:"In manual mode, a short circuit stayed powered until the operator let go. Now the PLC switches the test power off at once, and a test checks it.",
+          de:"Im Handbetrieb blieb ein Kurzschluss unter Spannung, bis der Bediener losgelassen hat. Jetzt schaltet die SPS die Prüfspannung sofort ab, und ein Test prüft das."},
       stats:[{n:{en:"120", de:"120"}, k:{en:"CODESYS checks passed", de:"CODESYS-Tests bestanden"}}, {n:{en:"74", de:"74"}, k:{en:"Python tests", de:"Python-Tests"}}, {n:{en:"3", de:"3"}, k:{en:"values measured per module", de:"Messwerte pro Modul"}}],
       stack:"CODESYS (ST) · IEC 61131-3 · Siemens SCL · Python · Unity · Blender",
+      video:{src:"video/lichttest.mp4", alt:{en:"Recording: the PLC program in CODESYS controls the 3D twin of the test station, with one good and one faulty module", de:"Aufnahme: Das SPS-Programm in CODESYS steuert den 3D-Zwilling des Prüfstands, mit einem guten und einem fehlerhaften Modul"}},
       img:{src:"img/lichttest.webp", w:1200, h:750, alt:{en:"Lichttest 3D twin: test station measuring an LED module, with reject box and operator panel", de:"Lichttest-3D-Zwilling: Prüfstand misst ein LED-Modul, mit Ausschussbox und Bedienpanel"}},
       repo:"https://github.com/aayushmotwani-dev/Lichttest-S7",
       demo:"https://aayushmotwani-dev.github.io/Lichttest-S7/web/"
+    },
+    {
+      group:"eng",
+      ctx:{en:"FH Aachen · B.Eng.", de:"FH Aachen · B.Eng."},
+      t:{en:"Five PLC programs from my Bachelor’s", de:"Fünf SPS-Programme aus dem Bachelor"},
+      sub:{en:"Sequence controls in PC Worx, to IEC 61131-3",
+          de:"Ablaufsteuerungen in PC Worx nach IEC 61131-3"},
+      problem:{en:"At first, almost nothing worked right away. The question was always the same: is it the signal, the timing or the logic?",
+          de:"Am Anfang hat fast nie etwas sofort funktioniert. Die Frage war immer dieselbe: Liegt es am Signal, an der Zeit oder an der Logik?"},
+      built:{en:"I programmed, commissioned and tested a star-delta starter, a water reactor, street lights, a crane and a washing cycle. The picture shows the star-delta starter: it picks the direction of rotation, starts the motor in star and switches to delta with a timer.",
+          de:"Ich habe einen Stern-Dreieck-Anlauf, einen Wasserreaktor, eine Straßenbeleuchtung, einen Kran und einen Waschzyklus programmiert, in Betrieb genommen und getestet. Das Bild zeigt den Stern-Dreieck-Anlauf: Er wählt die Drehrichtung, startet den Motor im Stern und schaltet mit einem Timer auf Dreieck um."},
+      stats:[{n:{en:"5", de:"5"}, k:{en:"PLC programs", de:"SPS-Programme"}}, {n:{en:"4", de:"4"}, k:{en:"languages: SFC, FBD, LD, IL", de:"Sprachen: AS, FUP, KOP, AWL"}}, {n:{en:"PID", de:"PID"}, k:{en:"control loops in MATLAB / Simulink", de:"Regler in MATLAB / Simulink"}}],
+      stack:"PC Worx · IEC 61131-3 · MATLAB / Simulink",
+      img:{src:"img/sps-bachelor.webp", w:1200, h:750, alt:{en:"PC Worx program of the star-delta starter as a step sequence: direction contactors, star step, timer and delta step", de:"PC-Worx-Programm des Stern-Dreieck-Anlaufs als Schrittkette: Richtungsschütze, Stern-Schritt, Timer und Dreieck-Schritt"}},
+      links:[{u:"img/sps-stern-dreieck.webp", l:{en:"Star-delta program", de:"Programm Stern-Dreieck"}}, {u:"img/sps-wasserreaktor.webp", l:{en:"Reactor program", de:"Programm Reaktor"}}]
     },
     {
       group:"sw",
@@ -3800,17 +3866,13 @@ const DATA = {
   more: [
     {
       group:"eng",
-      ctx:{en:"FH Aachen · B.Eng.", de:"FH Aachen · B.Eng."},
-      t:{en:"Five PLC automation projects", de:"Fünf SPS-Automatisierungsprojekte"},
-      d:{en:"Five controllers from my Bachelor’s, written in PC Worx: a gantry crane, a star-delta starter, a washing cycle, street lights and a water reactor. Each one went from the schematic to a running program, faults included. I also modelled them in MATLAB/Simulink.",
-          de:"Fünf Steuerungen aus dem Bachelor, geschrieben in PC Worx: Portalkran, Stern-Dreieck-Anlauf, Waschanlage, Straßenbeleuchtung und Wasserreaktor. Jede ging vom Schaltplan bis zum laufenden Programm, Fehlersuche inklusive. Dazu gab es Modelle in MATLAB/Simulink."},
-      stack:"IEC 61131-3 · PC Worx (LD / FBD / IL) · MATLAB / Simulink",
-      facts:[
-        {big:"5", k:{en:"IEC 61131-3 PLC systems", de:"IEC-61131-3-SPS-Anlagen"}},
-        {k:{en:"PC Worx (LD, FBD, IL)", de:"PC Worx (KOP, FUP, AWL)"}},
-        {k:{en:"Circuit schematic to commissioning", de:"Vom Schaltplan zur Inbetriebnahme"}}
-      ],
-      note:{en:"University lab project · No public repository", de:"Hochschullabor · Kein öffentliches Repository"}
+      ctx:{en:"FH Aachen · Team project", de:"FH Aachen · Teamprojekt"},
+      t:{en:"Gantry crane", de:"Portalkran"},
+      d:{en:"We built a gantry crane as a team. I made the CAD models and programmed the PLC with a colleague in B&amp;R Automation Studio, after a three-day seminar given by the company. Other team members did the closed-loop control.",
+          de:"Einen Portalkran haben wir im Team gebaut. Ich habe die CAD-Modelle erstellt und die SPS mit einem Kollegen in B&amp;R Automation Studio programmiert, nach einem dreitägigen Seminar der Firma. Die Regelung haben andere im Team gemacht."},
+      stack:"B&amp;R Automation Studio · CAD",
+      img:{src:"img/portalkran.webp", alt:{en:"CAD model of the gantry crane: the whole frame and a section with trolley and hook", de:"CAD-Modell des Portalkrans: ganzer Rahmen und Schnitt mit Laufkatze und Haken"}},
+      note:{en:"University team project · No public repository", de:"Teamprojekt im Studium · Kein öffentliches Repository"}
     },
     {
       group:"xr",
@@ -3978,7 +4040,7 @@ const DATA = {
     {
       l: {en: "Automation &amp; electrical engineering", de: "Automatisierung &amp; Elektrotechnik"},
       tags: [
-        "IEC 61131-3", "CODESYS (ST, FBD)", {en: "Siemens SCL (S7-1200)", de: "Siemens SCL (S7-1200)"}, "PC Worx", "Modbus TCP", "IEC 60870-5-104",
+        {en: "IEC 61131-3 (ST, FBD, LD, SFC, IL)", de: "IEC 61131-3 (ST, FUP, KOP, AS, AWL)"}, "CODESYS (ST, FBD)", {en: "Siemens SCL (S7-1200)", de: "Siemens SCL (S7-1200)"}, "PC Worx", "Modbus TCP", "IEC 60870-5-104",
         {en: "Siemens TIA Portal (basics)", de: "Siemens TIA Portal (Grundlagen)"},
         {en: "B&amp;R Automation Studio (basics)", de: "B&amp;R Automation Studio (Grundlagen)"},
         {en: "SCADA (basics)", de: "SCADA (Grundlagen)"},
@@ -4695,19 +4757,6 @@ function stackLabels(key) {
   return DATA.featured.map(p => [t(p.t), ""]);
 }
 const stackFlat = window.matchMedia("(max-height: 520px)");
-/* Cards are as tall as their content. Project cards on a computer are nearly equal, so they are evened out */
-function equalCards() {
-  const cards = [...document.querySelectorAll(".feat-grid.is-stack > .stack-card")];
-  const root = document.documentElement;
-  if (!cards.length || window.innerWidth <= 860) { root.style.setProperty("--card-h", "0px"); return; }
-  const y = window.scrollY;
-  const hidden = cards.filter(c => c.hidden);
-  hidden.forEach(c => { c.hidden = false; });
-  root.style.setProperty("--card-h", "0px");
-  root.style.setProperty("--card-h", Math.ceil(Math.max(...cards.map(c => c.offsetHeight))) + "px");
-  hidden.forEach(c => { c.hidden = true; });
-  if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" });
-}
 function layoutStacks() {
   const nav = document.querySelector(".nav");
   const navH = nav ? nav.offsetHeight : 60;
@@ -4715,7 +4764,6 @@ function layoutStacks() {
   const step = window.innerWidth <= 640 ? 7 : 10;     /* visible edge of each card behind */
   const pad = navH + 12;                       /* room for the sticky top bar on every jump */
   document.documentElement.style.scrollPaddingTop = pad + "px";
-  equalCards();
   stackContainers().forEach(c => {
     /* very low windows (phone held sideways): cards simply follow each other */
     c.el.classList.toggle("is-flat", stackFlat.matches);
@@ -4738,6 +4786,33 @@ function stackSet(el, key, val, apply) {
   el["_s_" + key] = val;
   apply(val);
 }
+/* Project videos: silent, only the front card plays, and never without asking
+   when the visitor prefers less motion or saves data */
+function videoState(v) {
+  const b = v.nextElementSibling;
+  if (!b) return;
+  b.classList.toggle("is-playing", !v.paused);
+  b.setAttribute("aria-label", t(v.paused ? DATA.ui.playVideo : DATA.ui.pauseVideo));
+}
+function playVideo(v) {
+  if (!v.src) {
+    v.src = v.dataset.src;
+    v.muted = true;
+    v.addEventListener("play", () => videoState(v));
+    v.addEventListener("pause", () => videoState(v));
+  }
+  const p = v.play();
+  if (p) p.catch(() => videoState(v));
+}
+function syncVideo(v, front) {
+  if (v._front === front) return;
+  v._front = front;
+  if (!front) { if (!v.paused) v.pause(); return; }
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (v._stopped || (calm && !v._wanted)) return;
+  playVideo(v);
+}
+
 function updateStacks() {
   stackRaf = 0;
   const vh = window.innerHeight;
@@ -4792,6 +4867,8 @@ function updateStacks() {
       const clip = top ? `inset(${ct.toFixed(1)}px 0 ${bottom ? (cb + 2).toFixed(1) : "0"}px 0 round 16px)`
         : bottom ? `inset(-40px -40px ${(cb + 2).toFixed(1)}px -40px)` : "";
       stackSet(card, "d", d.toFixed(3), v => card.style.setProperty("--d", v));
+      if (card._video === undefined) card._video = card.querySelector("video") || null;
+      if (card._video) syncVideo(card._video, d < 0.5 && T[i] < vh * 0.6 && B[i] > navB + 80);
       stackSet(card, "v", veil.toFixed(3), v => card.style.setProperty("--v", v));
       stackSet(card, "ct", top ? ct.toFixed(1) + "px" : "0px", v => card.style.setProperty("--ct", v));
       stackSet(card, "e", top ? "1" : "0", v => card.style.setProperty("--e", v));
@@ -4828,6 +4905,13 @@ function initHelpers() {
   if (helpersBound) return;
   helpersBound = true;
   document.addEventListener("click", (e) => {
+    const vb = e.target.closest(".vid-btn");
+    if (vb) {
+      const v = vb.previousElementSibling;
+      v._stopped = !v.paused; v._wanted = v.paused;
+      if (v.paused) playVideo(v); else v.pause();
+      return;
+    }
     const copy = e.target.closest("#copyMail");
     if (copy) {
       const done = () => { copy.textContent = t(DATA.ui.copied) + " \u2713"; setTimeout(() => { copy.textContent = t(DATA.ui.copyMail); }, 2000); };
@@ -4991,10 +5075,14 @@ function render() {
     const a = [];
     if (p.demo) a.push(`<a href="${p.demo}" ${ext}>${t(DATA.ui.demo)} ↗</a>`);
     if (p.repo) a.push(`<a href="${p.repo}" ${ext}>${t(DATA.ui.code)} ↗</a>`);
+    (p.links || []).forEach(x => a.push(`<a href="${x.u}" ${ext}>${t(x.l)} ↗</a>`));
     if (!a.length && p.note) a.push(`<span class="links__note">${t(p.note)}</span>`);
     return a.length ? `<div class="links">${a.join("")}</div>` : "";
   };
   const renderMedia = (p, cls) => {
+    if (p.video) {
+      return `<figure class="${cls} media-fit media-video" style="--img:url('${p.img.src}')"><video data-src="${p.video.src}" poster="${p.img.src}" width="800" height="500" muted loop playsinline preload="none" aria-label="${t(p.video.alt)}"></video><button type="button" class="vid-btn" aria-label="${t(DATA.ui.playVideo)}"></button></figure>`;
+    }
     if (p.img) {
       return `<figure class="${cls} media-fit" style="--img:url('${p.img.src}')"><img src="${p.img.src}" alt="${t(p.img.alt)}" width="${p.img.w || 1200}" height="${p.img.h || 750}" loading="lazy" decoding="async"></figure>`;
     }
@@ -5018,6 +5106,7 @@ function render() {
         <dl class="feat__pb" id="feat-pb-${i}">
           <dt>${t(DATA.ui.problem)}</dt><dd>${t(p.problem)}</dd>
           <dt>${t(DATA.ui.built)}</dt><dd>${t(p.built)}</dd>
+          ${p.bug ? `<dt>${t(DATA.ui.bug)}</dt><dd>${t(p.bug)}</dd>` : ""}
         </dl>
         <div class="feat__stack">${p.stack}</div>
         <div class="feat__actions">
