@@ -2523,10 +2523,105 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 .vid-btn:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 .theme-8bit .vid-btn { border-radius: 0; }
 
-/* ---- FURTHER PROJECTS IN GROUPS ---- */
-.md-head { padding: 16px 14px 8px; font-weight: 600; font-size: 0.86rem; color: var(--ink); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 5%, transparent); }
-.md-head[hidden] { display: none; }
-.theme-8bit .md-head { border-radius: 0; }
+/* ---- FURTHER PROJECTS IN GROUPS (open and close like drawers) ---- */
+#more-showcase.is-list .more-split { display: block; }
+#more-showcase.is-list .more-filters, #more-showcase.is-list #more-deck { display: none !important; }
+#more-showcase.is-list .more-head, #more-showcase.is-list .more-head__right { width: 100%; justify-content: space-between; }
+.mg-list { display: grid; gap: 12px; }
+.mg-list[hidden] { display: none; }
+.mg {
+  padding: 0; margin: 0; min-width: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: clip;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  transition: background-color 0.25s ease, border-color 0.2s ease;
+}
+.mg.is-open { background: var(--card); }
+.mg__h { margin: 0; font: inherit; }
+.mg__head, .theme-8bit .mg__head {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px;
+  width: 100%; min-height: 76px; padding: 14px 20px 14px 24px; text-align: left;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important;
+  background: transparent; color: var(--ink); font: inherit; letter-spacing: normal; text-transform: none;
+}
+.mg__head:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px !important; }
+.mg__txt { display: grid; gap: 3px; min-width: 0; }
+.mg__title { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
+.mg__note { font-family: var(--sans); font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+.mg__count { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2); white-space: nowrap; }
+.mg__chev {
+  position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.mg__chev::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; box-sizing: border-box;
+  border-right: 1.8px solid var(--ink); border-bottom: 1.8px solid var(--ink);
+  transform: translate(-50%, -70%) rotate(45deg); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mg.is-open .mg__chev::before { transform: translate(-50%, -30%) rotate(225deg); }
+@media (hover: hover) {
+  .mg:not(.is-open):hover { background: var(--card); border-color: color-mix(in srgb, var(--ink) 32%, var(--rule)); }
+  .mg__head:hover .mg__chev { border-color: var(--ink); }
+}
+.mg__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.32s; }
+.mg.is-open .mg__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.mg__clip { min-height: 0; overflow: hidden; }
+.mg__inner {
+  display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 24px; align-items: start;
+  margin: 0 24px; padding: 20px 0 26px; border-top: 1px solid var(--rule);
+}
+.mg__list { display: grid; gap: 2px; min-width: 0; margin-left: -12px; }
+.mg__list .md-tab, .theme-8bit .mg__list .md-tab {
+  grid-template-columns: minmax(0, 1fr) auto; gap: 12px; min-height: 44px; padding: 9px 12px;
+  border: 0 !important; border-radius: 8px !important; box-shadow: none !important; transform: none !important;
+  font-family: var(--sans); letter-spacing: normal; text-transform: none; background: transparent;
+}
+.mg__list .md-tab .md-tab__title { font-size: 0.95rem; }
+#more-showcase .mg__list .md-tab .md-tab__cat {
+  padding: 0; border: 0; background: none; color: var(--ink-2);
+  font-family: var(--sans); font-size: 0.8rem; font-weight: 400; letter-spacing: normal; text-transform: none;
+}
+.mg__list .md-tab[aria-selected="true"], .theme-8bit .mg__list .md-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, var(--card)) !important; box-shadow: inset 3px 0 0 var(--accent) !important;
+}
+#more-showcase .mg__list .md-tab[aria-selected="true"] .md-tab__cat { color: var(--ink); }
+.mg__pane { min-width: 0; }
+#more-showcase .mg__pane .deck-card[data-layer="0"], .theme-8bit #more-showcase .mg__pane .deck-card[data-layer="0"] { box-shadow: none !important; background: var(--paper); }
+.mg__pane .deck-card[data-layer="0"] { animation: mgCard 0.24s ease both; }
+@keyframes mgCard { from { opacity: 0; } to { opacity: 1; } }
+#more-showcase.no-anim .mg__panel, #more-showcase.no-anim .mg__pane .deck-card { transition: none !important; animation: none !important; }
+.theme-8bit .mg { border: 2px solid var(--border); border-radius: 0; }
+.theme-8bit .mg__chev { border-radius: 0; border: 2px solid var(--border); }
+.theme-8bit .mg__title { font-size: 1.15rem; }
+@media (max-width: 820px) {
+  .mg__inner { display: block; margin: 0 18px; padding: 12px 0 16px; }
+  .mg__head, .theme-8bit .mg__head { padding: 14px 14px 14px 18px; gap: 12px; }
+  .mg__pane { padding: 8px 0 14px 12px; }
+}
+@media (max-width: 520px) {
+  .mg__head, .theme-8bit .mg__head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .mg__count { grid-column: 1; grid-row: 2; font-size: 0.84rem; margin-top: -10px; }
+  .mg__chev { grid-column: 2; grid-row: 1 / span 2; }
+  .mg__title { font-size: 1.32rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg, .mg__panel, .mg__chev, .mg__chev::before { transition: none; }
+  .mg__pane .deck-card[data-layer="0"] { animation: none; }
+}
+/* without JavaScript and on paper everything is open */
+@media (scripting: none) {
+  .mg__panel { display: block; visibility: visible; }
+  .mg__chev, .mg__list, .more-head__right { display: none !important; }
+  .mg__inner { grid-template-columns: 1fr; }
+  #more-showcase.is-list .deck-card:not([data-layer="0"]) { display: grid !important; position: relative; visibility: visible; opacity: 1; transform: none; margin-top: 14px; }
+  .deck-card:not([data-layer="0"]) > * { opacity: 1; }
+}
+@media print {
+  .mg__panel { display: block !important; visibility: visible !important; }
+  .mg__clip { overflow: visible !important; }
+  .mg__inner { display: block !important; }
+  .mg__chev { display: none !important; }
+  .mg { border: 0 !important; overflow: visible; }
+}
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2994,7 +3089,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       <div class="more-head">
         <div class="more-filters" role="group" aria-label="Further projects"><button class="more-filter active" type="button" data-filter="all" aria-pressed="true">All <span class="more-filter__count">16</span></button><button class="more-filter" type="button" data-filter="uni" aria-pressed="false">University <span class="more-filter__count">4</span></button><button class="more-filter" type="button" data-filter="work" aria-pressed="false">Work <span class="more-filter__count">2</span></button><button class="more-filter" type="button" data-filter="own" aria-pressed="false">Personal <span class="more-filter__count">10</span></button></div>
         <div class="more-head__right">
-          <span class="more-count" id="more-count">16 projects · pick one</span>
+          <span class="more-count" id="more-count">16 projects in three groups</span>
           <div class="more-view" role="group" aria-label="View mode">
             <button class="more-view__btn active" type="button" data-view="list" aria-pressed="true">List</button>
             <button class="more-view__btn" type="button" data-view="deck" aria-pressed="false">Cards</button>
@@ -3002,93 +3097,34 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </div>
       </div>
       <div class="more-split" id="more-split">
-        <div class="md-list" id="md-list" role="tablist" aria-label="Further projects">
-        <div class="md-head" aria-hidden="true" data-group="uni">University</div>
-        <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="deck-card-0" aria-selected="true" tabindex="0" data-index="0" data-group="uni">
-          <span class="md-tab__no">01</span>
-          <span class="md-tab__title">Gantry crane</span>
-          <span class="md-tab__cat md-tab__cat--eng">Electrical &amp; PLC</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-1" aria-controls="deck-card-1" aria-selected="false" tabindex="-1" data-index="1" data-group="uni">
-          <span class="md-tab__no">02</span>
-          <span class="md-tab__title">Control and measurement lab</span>
-          <span class="md-tab__cat md-tab__cat--eng">Electrical &amp; PLC</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-2" aria-controls="deck-card-2" aria-selected="false" tabindex="-1" data-index="2" data-group="uni">
-          <span class="md-tab__no">03</span>
-          <span class="md-tab__title">Acoustic Virtual Reality lab</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR &amp; Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-3" aria-controls="deck-card-3" aria-selected="false" tabindex="-1" data-index="3" data-group="uni">
-          <span class="md-tab__no">04</span>
-          <span class="md-tab__title">VLA-JEPA seminar</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <div class="md-head" aria-hidden="true" data-group="work">Work</div>
-        <button class="md-tab" type="button" role="tab" id="md-tab-4" aria-controls="deck-card-4" aria-selected="false" tabindex="-1" data-index="4" data-group="work">
-          <span class="md-tab__no">05</span>
-          <span class="md-tab__title">Kellermann Content Studio</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-5" aria-controls="deck-card-5" aria-selected="false" tabindex="-1" data-index="5" data-group="work">
-          <span class="md-tab__no">06</span>
-          <span class="md-tab__title">Offline video pipeline</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR &amp; Media</span>
-        </button>
-        <div class="md-head" aria-hidden="true" data-group="own">Personal</div>
-        <button class="md-tab" type="button" role="tab" id="md-tab-6" aria-controls="deck-card-6" aria-selected="false" tabindex="-1" data-index="6" data-group="own">
-          <span class="md-tab__no">07</span>
-          <span class="md-tab__title">Spatial Rift Lab</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR &amp; Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-7" aria-controls="deck-card-7" aria-selected="false" tabindex="-1" data-index="7" data-group="own">
-          <span class="md-tab__no">08</span>
-          <span class="md-tab__title">Redline Renegades</span>
-          <span class="md-tab__cat md-tab__cat--xr">XR &amp; Media</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-8" aria-controls="deck-card-8" aria-selected="false" tabindex="-1" data-index="8" data-group="own">
-          <span class="md-tab__no">09</span>
-          <span class="md-tab__title">Quire</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-9" aria-controls="deck-card-9" aria-selected="false" tabindex="-1" data-index="9" data-group="own">
-          <span class="md-tab__no">10</span>
-          <span class="md-tab__title">Manuscripta</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-10" aria-controls="deck-card-10" aria-selected="false" tabindex="-1" data-index="10" data-group="own">
-          <span class="md-tab__no">11</span>
-          <span class="md-tab__title">Vinyl Deck</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-11" aria-controls="deck-card-11" aria-selected="false" tabindex="-1" data-index="11" data-group="own">
-          <span class="md-tab__no">12</span>
-          <span class="md-tab__title">Job search pipeline</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-12" aria-controls="deck-card-12" aria-selected="false" tabindex="-1" data-index="12" data-group="own">
-          <span class="md-tab__no">13</span>
-          <span class="md-tab__title">Social media dashboard</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-13" aria-controls="deck-card-13" aria-selected="false" tabindex="-1" data-index="13" data-group="own">
-          <span class="md-tab__no">14</span>
-          <span class="md-tab__title">Jabalpur Generic Meds</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab" type="button" role="tab" id="md-tab-14" aria-controls="deck-card-14" aria-selected="false" tabindex="-1" data-index="14" data-group="own">
-          <span class="md-tab__no">15</span>
-          <span class="md-tab__title">ChronoVerse</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button>
-        <button class="md-tab is-last-vis" type="button" role="tab" id="md-tab-15" aria-controls="deck-card-15" aria-selected="false" tabindex="-1" data-index="15" data-group="own">
-          <span class="md-tab__no">16</span>
-          <span class="md-tab__title">This website</span>
-          <span class="md-tab__cat md-tab__cat--sw">Software</span>
-        </button></div>
-        <div class="deck" id="more-deck">
-          <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
-        <article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="uni" data-layer="0" aria-hidden="false">
+        <div class="mg-list" id="md-list">
+        <section class="mg is-open" data-group="uni">
+          <h4 class="mg__h"><button class="mg__head" type="button" id="mg-head-uni" aria-expanded="true" aria-controls="mg-panel-uni">
+            <span class="mg__txt"><span class="mg__title">University</span><span class="mg__note">A crane built as a team, lab work and a seminar</span></span>
+            <span class="mg__count">4 projects</span>
+            <span class="mg__chev" aria-hidden="true"></span>
+          </button></h4>
+          <div class="mg__panel" id="mg-panel-uni" role="region" aria-labelledby="mg-head-uni">
+            <div class="mg__clip"><div class="mg__inner">
+              <div class="mg__list" role="tablist" aria-orientation="vertical" aria-labelledby="mg-head-uni">
+                <button class="md-tab" type="button" role="tab" id="md-tab-0" aria-controls="deck-card-0" aria-selected="true" tabindex="0" data-index="0" data-group="uni">
+                  <span class="md-tab__title">Gantry crane</span>
+                  <span class="md-tab__cat">Electrical &amp; PLC</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-1" aria-controls="deck-card-1" aria-selected="false" tabindex="-1" data-index="1" data-group="uni">
+                  <span class="md-tab__title">Control and measurement lab</span>
+                  <span class="md-tab__cat">Electrical &amp; PLC</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-2" aria-controls="deck-card-2" aria-selected="false" tabindex="-1" data-index="2" data-group="uni">
+                  <span class="md-tab__title">Acoustic Virtual Reality lab</span>
+                  <span class="md-tab__cat">XR &amp; Media</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-3" aria-controls="deck-card-3" aria-selected="false" tabindex="-1" data-index="3" data-group="uni">
+                  <span class="md-tab__title">VLA-JEPA seminar</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+              </div>
+              <div class="mg__pane"><article class="mini more-card deck-card" id="deck-card-0" data-index="0" data-group="uni" data-layer="0" aria-hidden="false">
           <figure class="deck-card__media media-fit" style="--img:url('img/portalkran.webp')"><img src="img/portalkran.webp" alt="CAD model of the gantry crane: the whole frame and a section with trolley and hook" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3096,15 +3132,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--eng">Electrical &amp; PLC</span>
                 <span class="more-card__ctx">FH Aachen · Team project</span>
               </div>
-              <span class="more-card__no">01 / 16</span>
             </div>
             <h4 class="mini__t">Gantry crane</h4>
             <p class="mini__d">We built a gantry crane as a team. I made the CAD models and programmed the PLC with a colleague in B&amp;R Automation Studio, after a three-day seminar given by the company. Other team members did the closed-loop control.</p>
             <div class="mini__stack">B&amp;R Automation Studio · CAD</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University team project · No public repository</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-1" data-index="1" data-group="uni" data-layer="1" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-1" data-index="1" data-group="uni" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/oszilloskop.webp')"><img src="img/oszilloskop.webp" alt="Oscilloscope screen with the output signal of a summing amplifier" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3112,15 +3146,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--eng">Electrical &amp; PLC</span>
                 <span class="more-card__ctx">FH Aachen · Lab work</span>
               </div>
-              <span class="more-card__no">02 / 16</span>
             </div>
             <h4 class="mini__t">Control and measurement lab</h4>
-            <p class="mini__d">Hands-on work during my Bachelor’s: a sausage machine controlled with PID controllers, control engineering in MATLAB/Simulink and measurements with the oscilloscope. The picture shows the output of a summing amplifier that I measured for a lab report.</p>
+            <p class="mini__d">Hands-on work during my Bachelor’s: a sausage machine controlled with PID controllers, control engineering in MATLAB/Simulink, measurements with the oscilloscope and experiments in the high-voltage lab. The picture shows the output of a summing amplifier that I measured for a lab report.</p>
             <div class="mini__stack">PID · MATLAB / Simulink · Keysight</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University lab · No public repository</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-2" data-index="2" data-group="uni" data-layer="2" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-2" data-index="2" data-group="uni" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>3D</span><p>Spatial audio &amp; acoustics lab</p></div><ul class="facts__list"><li>HRTF binaural &amp; crosstalk filters</li><li>VBAP &amp; image-source RAVEN</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3128,15 +3160,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--xr">XR &amp; Media</span>
                 <span class="more-card__ctx">RWTH Aachen · Audio</span>
               </div>
-              <span class="more-card__no">03 / 16</span>
             </div>
             <h4 class="mini__t">Acoustic Virtual Reality lab</h4>
             <p class="mini__d">How do you make a sound seem to come from behind you? In this lab I built 3D sound for headphones and loudspeakers in Python (HRTF, crosstalk cancellation, VBAP) and simulated room acoustics in MATLAB and RAVEN.</p>
             <div class="mini__stack">Python · pyfar · NumPy / SciPy · MATLAB · RAVEN</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University lab work · Not public</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-3" data-index="3" data-group="uni" data-layer="3" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-3" data-index="3" data-group="uni" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>2</span><p>mistakes found in the paper</p></div><ul class="facts__list"><li>Written report</li><li>Talk with slides</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3144,15 +3174,35 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">RWTH Aachen · Seminar</span>
               </div>
-              <span class="more-card__no">04 / 16</span>
             </div>
             <h4 class="mini__t">VLA-JEPA seminar</h4>
             <p class="mini__d">VLA-JEPA is a robotics model that connects vision, language and movement. I wrote a report and gave a talk about it. While checking the equations and tables, I found two mistakes in the original paper.</p>
             <div class="mini__stack">Robotics · Machine Learning</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">University seminar · Not public</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-4" data-index="4" data-group="work" data-layer="back" aria-hidden="true">
+        </article></div>
+            </div></div>
+          </div>
+        </section>
+        <section class="mg" data-group="work">
+          <h4 class="mg__h"><button class="mg__head" type="button" id="mg-head-work" aria-expanded="false" aria-controls="mg-panel-work">
+            <span class="mg__txt"><span class="mg__title">Work</span><span class="mg__note">Tools I built for the content team at Kellermann</span></span>
+            <span class="mg__count">2 projects</span>
+            <span class="mg__chev" aria-hidden="true"></span>
+          </button></h4>
+          <div class="mg__panel" id="mg-panel-work" role="region" aria-labelledby="mg-head-work">
+            <div class="mg__clip"><div class="mg__inner">
+              <div class="mg__list" role="tablist" aria-orientation="vertical" aria-labelledby="mg-head-work">
+                <button class="md-tab" type="button" role="tab" id="md-tab-4" aria-controls="deck-card-4" aria-selected="true" tabindex="0" data-index="4" data-group="work">
+                  <span class="md-tab__title">Kellermann Content Studio</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-5" aria-controls="deck-card-5" aria-selected="false" tabindex="-1" data-index="5" data-group="work">
+                  <span class="md-tab__title">Offline video pipeline</span>
+                  <span class="md-tab__cat">XR &amp; Media</span>
+                </button>
+              </div>
+              <div class="mg__pane"><article class="mini more-card deck-card" id="deck-card-4" data-index="4" data-group="work" data-layer="0" aria-hidden="false">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>EN/DE</span><p>Live studio &amp; shoot hub</p></div><ul class="facts__list"><li>Supabase PostgreSQL with RLS</li><li>Synced fullscreen teleprompter</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3160,15 +3210,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Developed at Kellermann</span>
               </div>
-              <span class="more-card__no">05 / 16</span>
             </div>
             <h4 class="mini__t">Kellermann Content Studio</h4>
             <p class="mini__d">The web app we use for our shoots at Kellermann. It shows everyone what gets filmed next, scripts are checked in German and English, and the speaker reads from the teleprompter. Everything updates live on all devices.</p>
             <div class="mini__stack">React · Vite · TypeScript · Zustand · Supabase · Tailwind CSS</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-5" data-index="5" data-group="work" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-5" data-index="5" data-group="work" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>100%</span><p>Offline local AI pipeline</p></div><ul class="facts__list"><li>whisper.cpp German speech-to-text</li><li>Ollama + Remotion cutaways</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3176,15 +3224,67 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--xr">XR &amp; Media</span>
                 <span class="more-card__ctx">Kellermann · Local AI</span>
               </div>
-              <span class="more-card__no">06 / 16</span>
             </div>
             <h4 class="mini__t">Offline video pipeline</h4>
             <p class="mini__d">Puts product photos into Kellermann’s videos at the right moment, without anything leaving the computer. whisper.cpp writes down what is said in German, a local Ollama model spots the products and Remotion adds the photo.</p>
             <div class="mini__stack">Node.js · whisper.cpp · Ollama · Remotion</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Internal company tool · Not public</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-6" data-index="6" data-group="own" data-layer="back" aria-hidden="true">
+        </article></div>
+            </div></div>
+          </div>
+        </section>
+        <section class="mg" data-group="own">
+          <h4 class="mg__h"><button class="mg__head" type="button" id="mg-head-own" aria-expanded="false" aria-controls="mg-panel-own">
+            <span class="mg__txt"><span class="mg__title">Personal</span><span class="mg__note">Apps, websites and games I built in my own time</span></span>
+            <span class="mg__count">10 projects</span>
+            <span class="mg__chev" aria-hidden="true"></span>
+          </button></h4>
+          <div class="mg__panel" id="mg-panel-own" role="region" aria-labelledby="mg-head-own">
+            <div class="mg__clip"><div class="mg__inner">
+              <div class="mg__list" role="tablist" aria-orientation="vertical" aria-labelledby="mg-head-own">
+                <button class="md-tab" type="button" role="tab" id="md-tab-6" aria-controls="deck-card-6" aria-selected="true" tabindex="0" data-index="6" data-group="own">
+                  <span class="md-tab__title">Spatial Rift Lab</span>
+                  <span class="md-tab__cat">XR &amp; Media</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-7" aria-controls="deck-card-7" aria-selected="false" tabindex="-1" data-index="7" data-group="own">
+                  <span class="md-tab__title">Redline Renegades</span>
+                  <span class="md-tab__cat">XR &amp; Media</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-8" aria-controls="deck-card-8" aria-selected="false" tabindex="-1" data-index="8" data-group="own">
+                  <span class="md-tab__title">Quire</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-9" aria-controls="deck-card-9" aria-selected="false" tabindex="-1" data-index="9" data-group="own">
+                  <span class="md-tab__title">Manuscripta</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-10" aria-controls="deck-card-10" aria-selected="false" tabindex="-1" data-index="10" data-group="own">
+                  <span class="md-tab__title">Vinyl Deck</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-11" aria-controls="deck-card-11" aria-selected="false" tabindex="-1" data-index="11" data-group="own">
+                  <span class="md-tab__title">Job search pipeline</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-12" aria-controls="deck-card-12" aria-selected="false" tabindex="-1" data-index="12" data-group="own">
+                  <span class="md-tab__title">Social media dashboard</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-13" aria-controls="deck-card-13" aria-selected="false" tabindex="-1" data-index="13" data-group="own">
+                  <span class="md-tab__title">Jabalpur Generic Meds</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-14" aria-controls="deck-card-14" aria-selected="false" tabindex="-1" data-index="14" data-group="own">
+                  <span class="md-tab__title">ChronoVerse</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+                <button class="md-tab" type="button" role="tab" id="md-tab-15" aria-controls="deck-card-15" aria-selected="false" tabindex="-1" data-index="15" data-group="own">
+                  <span class="md-tab__title">This website</span>
+                  <span class="md-tab__cat">Software</span>
+                </button>
+              </div>
+              <div class="mg__pane"><article class="mini more-card deck-card" id="deck-card-6" data-index="6" data-group="own" data-layer="0" aria-hidden="false">
           <figure class="deck-card__media media-fit" style="--img:url('img/spatial-rift.webp')"><img src="img/spatial-rift.webp" alt="Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3192,15 +3292,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--xr">XR &amp; Media</span>
                 <span class="more-card__ctx">Personal project · Unity 6</span>
               </div>
-              <span class="more-card__no">07 / 16</span>
             </div>
             <h4 class="mini__t">Spatial Rift Lab</h4>
             <p class="mini__d">A mixed-reality shooter that fits itself to the room. The game gets one of three simulated room scans and works out where cover, enemies and safe zones can go. Four waves and a boss, and you can play it on a normal PC.</p>
             <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/redline.webp')"><img src="img/redline.webp" alt="Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3208,15 +3306,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--xr">XR &amp; Media</span>
                 <span class="more-card__ctx">Personal project · Unity 6</span>
               </div>
-              <span class="more-card__no">08 / 16</span>
             </div>
             <h4 class="mini__t">Redline Renegades</h4>
             <p class="mini__d">A motorcycle racer in the spirit of the old Road Rash games. You race five AI riders up a 2.1 km mountain road, dodge traffic and can hit the others left and right. There is a Windows version to play.</p>
             <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/quire.webp')"><img src="img/quire.webp" alt="Quire showing a two-page book spread with the WebGL page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3224,15 +3320,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project · Cross-platform</span>
               </div>
-              <span class="more-card__no">09 / 16</span>
             </div>
             <h4 class="mini__t">Quire</h4>
             <p class="mini__d">I wanted an e-book reader that looks and works the way I like, so I made one. It opens EPUB, Kindle, FB2 and comics on Windows, Mac, iPhone and Android. Pages curl like paper, the dictionary works offline and PDFs can be turned into EPUBs.</p>
             <div class="mini__stack">JavaScript · Electron · Capacitor 8 · foliate-js · WebGL</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Quire-Epub-Reader" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-9" data-index="9" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-9" data-index="9" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/manuscripta.webp')"><img src="img/manuscripta.webp" alt="Manuscripta Neural Net node graph connecting story characters, events and locations" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3240,15 +3334,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project</span>
               </div>
-              <span class="more-card__no">10 / 16</span>
             </div>
             <h4 class="mini__t">Manuscripta</h4>
             <p class="mini__d">A writing app for stories and screenplays. There is a quiet editor for writing, and next to it a map of all the characters, a timeline of the scenes, mood boards and a Spotify player. Everything is saved in the cloud.</p>
             <div class="mini__stack">Next.js 16 · TypeScript · Supabase · Tiptap · React Flow · Zustand</div>
             <div class="more-card__foot"><div class="links"><a href="https://writingapp-aayush.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/writing-app" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-10" data-index="10" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-10" data-index="10" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/vinyl-deck.webp')"><img src="img/vinyl-deck.webp" alt="Vinyl Deck transparent acrylic direct-drive turntable deck design" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3256,15 +3348,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project</span>
               </div>
-              <span class="more-card__no">11 / 16</span>
             </div>
             <h4 class="mini__t">Vinyl Deck</h4>
             <p class="mini__d">Spotify as a record shelf. You flip through your albums and playlists, and the more songs one has, the thicker its spine. Pick a record, put it on one of three turntables and it plays.</p>
             <div class="mini__stack">React 18 · TypeScript · Vite · Vercel Functions · Spotify PKCE &amp; SDK</div>
             <div class="more-card__foot"><div class="links"><a href="https://web-aayush-s-projectss.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/aayushmotwani-dev/Vinyl-Spotify-app-" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-11" data-index="11" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-11" data-index="11" data-group="own" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>API</span><p>Automated daily job ingest</p></div><ul class="facts__list"><li>Deduplicated role filtering</li><li>Application tracker in Supabase</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3272,15 +3362,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project · Automation</span>
               </div>
-              <span class="more-card__no">12 / 16</span>
             </div>
             <h4 class="mini__t">Job search pipeline</h4>
             <p class="mini__d">Checking job boards every day takes a lot of time. This tool asks the Bundesagentur für Arbeit for new jobs each day, throws out the ones I’ve already seen and keeps track of where I’ve applied.</p>
             <div class="mini__stack">Bundesagentur für Arbeit API · Supabase · SQL</div>
             <div class="more-card__foot"><div class="links"><span class="links__note">Personal workflow · Private database</span></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-12" data-index="12" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-12" data-index="12" data-group="own" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>180</span><p>Simulated posts analysed</p></div><ul class="facts__list"><li>8 Kellermann indicator lines</li><li>AI vs human caption heatmap</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3288,15 +3376,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Interview case study</span>
               </div>
-              <span class="more-card__no">13 / 16</span>
             </div>
             <h4 class="mini__t">Social media dashboard</h4>
             <p class="mini__d">Made for a job interview: a dashboard over 180 made-up posts on Instagram, TikTok and YouTube for eight Kellermann product lines. It shows which posts and products do well, and if captions written by AI do better or worse.</p>
             <div class="mini__stack">Python · Streamlit · Pandas · Plotly</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/kellermann-ai-marketing-dashboard-for-interview" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-13" data-index="13" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-13" data-index="13" data-group="own" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>EN/HI</span><p>Bilingual storefront &amp; admin</p></div><ul class="facts__list"><li>Loyalty points &amp; cart flow</li><li>Admin dashboard with charts</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3304,15 +3390,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project</span>
               </div>
-              <span class="more-card__no">14 / 16</span>
             </div>
             <h4 class="mini__t">Jabalpur Generic Meds</h4>
             <p class="mini__d">A demo of an online pharmacy in English and Hindi, named after my hometown. Customers get a shop with a cart and loyalty points, the owner gets an admin page with charts, products and orders.</p>
             <div class="mini__stack">React · TypeScript · Vite · Recharts</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Pharmacy-Website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-14" data-index="14" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-14" data-index="14" data-group="own" data-layer="back" aria-hidden="true">
           <div class="deck-card__media deck-card__media--facts"><div class="facts__big"><span>14</span><p>Themed clock faces</p></div><ul class="facts__list"><li>Synthesised Web Audio alarms</li><li>12/24h toggle &amp; Gemini quotes</li></ul></div>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3320,15 +3404,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project</span>
               </div>
-              <span class="more-card__no">15 / 16</span>
             </div>
             <h4 class="mini__t">ChronoVerse</h4>
             <p class="mini__d">A clock for the browser with 14 faces, from a Swiss analog dial to Nixie tubes, Kyoto and Jaipur. It has alarms, 12 or 24 hours and, if you like, a quote to go with it.</p>
             <div class="mini__stack">React · TypeScript · Vite · Web Audio API · Gemini API</div>
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/Clock-Widget" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
-        </article>
-        <article class="mini more-card deck-card" id="deck-card-15" data-index="15" data-group="own" data-layer="back" aria-hidden="true">
+        </article><article class="mini more-card deck-card" id="deck-card-15" data-index="15" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/cv-site.webp')"><img src="img/cv-site.webp" alt="Paper Monograph CV portfolio hero in crisp Cream Paper mode with floating project plates" width="1200" height="750" loading="lazy" decoding="async"></figure>
           <div class="deck-card__body">
             <div class="more-card__top">
@@ -3336,7 +3418,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
                 <span class="more-card__cat more-card__cat--sw">Software</span>
                 <span class="more-card__ctx">Personal project</span>
               </div>
-              <span class="more-card__no">16 / 16</span>
             </div>
             <h4 class="mini__t">This website</h4>
             <p class="mini__d">Plain HTML, CSS and JavaScript, no framework. German and English, three looks (try 8-bit), and if you press play, the background moves with the music.</p>
@@ -3344,6 +3425,27 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
             <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/cv-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
         </article></div>
+            </div></div>
+          </div>
+        </section></div>
+        <div class="deck" id="more-deck">
+          <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Further projects">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </div>
           <div class="deck__bar">
             <div class="deck__nav">
               <button class="deck__btn" type="button" id="deck-prev" aria-label="Previous project">← <span>Previous</span></button>
@@ -3530,6 +3632,8 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   
   
   
+  
+  
   </div>
 
   <footer class="foot">
@@ -3564,7 +3668,8 @@ const DATA = {
     viewDeck:     {en:"Cards", de:"Stapel"},
     viewList:     {en:"List", de:"Liste"},
     showingMany: {en:"{n} cards · flip ← →", de:"{n} Karten · blättern ← →"},
-    showingList: {en:"{n} projects · pick one", de:"{n} Projekte · eins auswählen"},
+    showingList: {en:"{n} projects in three groups", de:"{n} Projekte in drei Gruppen"},
+    groupCount:   {en:"{n} projects", de:"{n} Projekte"},
     showingOne:   {en:"{n} project", de:"{n} Projekt"},
     prevShort:    {en:"Previous", de:"Zurück"},
     nextShort:    {en:"Next", de:"Weiter"},
@@ -3583,6 +3688,11 @@ const DATA = {
       uni:  {en:"University", de:"Studium"},
       work: {en:"Work", de:"Arbeit"},
       own:  {en:"Personal", de:"Eigene Projekte"}
+    },
+    kindNotes: {
+      uni:  {en:"A crane built as a team, lab work and a seminar", de:"Ein Portalkran im Team, Laborarbeit und ein Seminar"},
+      work: {en:"Tools I built for the content team at Kellermann", de:"Werkzeuge für das Content-Team bei Kellermann"},
+      own:  {en:"Apps, websites and games I built in my own time", de:"Apps, Websites und Spiele aus meiner Freizeit"}
     },
     bug:          {en:"Found and fixed", de:"Gefunden und behoben"},
     playVideo:    {en:"Play video", de:"Video abspielen"},
@@ -3938,8 +4048,8 @@ const DATA = {
       group:"eng",
       ctx:{en:"FH Aachen · Lab work", de:"FH Aachen · Labor"},
       t:{en:"Control and measurement lab", de:"Regelungs- und Messtechnik im Labor"},
-      d:{en:"Hands-on work during my Bachelor’s: a sausage machine controlled with PID controllers, control engineering in MATLAB/Simulink and measurements with the oscilloscope. The picture shows the output of a summing amplifier that I measured for a lab report.",
-          de:"Praktische Arbeit im Bachelor: eine Bratwurstmaschine mit PID-Reglern, Regelungstechnik in MATLAB/Simulink und Messungen mit dem Oszilloskop. Das Bild zeigt das Ausgangssignal eines Addierverstärkers, gemessen für einen Laborbericht."},
+      d:{en:"Hands-on work during my Bachelor’s: a sausage machine controlled with PID controllers, control engineering in MATLAB/Simulink, measurements with the oscilloscope and experiments in the high-voltage lab. The picture shows the output of a summing amplifier that I measured for a lab report.",
+          de:"Praktische Arbeit im Bachelor: eine Bratwurstmaschine mit PID-Reglern, Regelungstechnik in MATLAB/Simulink, Messungen mit dem Oszilloskop und Versuche im Hochspannungslabor. Das Bild zeigt das Ausgangssignal eines Addierverstärkers, gemessen für einen Laborbericht."},
       stack:"PID · MATLAB / Simulink · Keysight",
       img:{src:"img/oszilloskop.webp", alt:{en:"Oscilloscope screen with the output signal of a summing amplifier", de:"Oszilloskop mit dem Ausgangssignal eines Addierverstärkers"}},
       note:{en:"University lab · No public repository", de:"Hochschullabor · Kein öffentliches Repository"}
@@ -4257,6 +4367,8 @@ const t = (o) => {
 /* Stacked card deck + optional Master-Detail list controller (persists across EN/DE) */
 let moreFilter = "all";
 let moreIndex = 0;
+let moreOpen = { uni: true, work: false, own: false };   /* list view: which groups are open */
+let moreSel = {};                                         /* list view: chosen project per group */
 let moreView = "list";
 let moreMobileMql = null;
 
@@ -4264,24 +4376,57 @@ function getVisibleDeckCards(root) {
   return [...root.querySelectorAll(".deck-card")].filter(c => !c.hidden);
 }
 
-function getVisibleListTabs(root) {
-  return [...root.querySelectorAll(".md-tab")].filter(b => !b.hidden);
+const moreIsPhone = () => !!(window.matchMedia && window.matchMedia("(max-width: 820px)").matches);
+
+/* Runs a change and keeps the clicked element where it is on the screen */
+function keepInPlace(el, change) {
+  const before = el.getBoundingClientRect().top;
+  change();
+  const diff = el.getBoundingClientRect().top - before;
+  if (Math.abs(diff) > 1) window.scrollBy({ top: diff, behavior: "instant" });
 }
 
-function syncMorePlacement() {
+/* List view: every group shows its rows and the card of the chosen project.
+   On phones the card sits right under the chosen row. */
+function layoutMoreList(focusTab = false) {
   const root = document.getElementById("more-showcase");
   if (!root) return;
-  const split = document.getElementById("more-split");
-  const list = document.getElementById("md-list");
-  const deck = document.getElementById("more-deck");
-  if (!split || !list || !deck) return;
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 820px)").matches;
-  const activeTab = list.querySelector(`.md-tab[data-index="${moreIndex}"]`);
-  if (moreView === "list" && isMobile && activeTab && !activeTab.hidden) {
-    activeTab.after(deck);
-  } else if (deck.parentElement !== split) {
-    split.append(deck);
+  moreSel[DATA.more[moreIndex].kind] = moreIndex;
+  const phone = moreIsPhone();
+  root.querySelectorAll(".mg").forEach(mg => {
+    const key = mg.dataset.group;
+    const tabs = [...mg.querySelectorAll(".md-tab")];
+    if (moreSel[key] === undefined) moreSel[key] = Number(tabs[0].dataset.index);
+    const sel = moreSel[key];
+    const pane = mg.querySelector(".mg__pane");
+    tabs.forEach(tab => {
+      const i = Number(tab.dataset.index), on = i === sel;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      const card = document.getElementById(`deck-card-${i}`);
+      if (card.parentElement !== pane) pane.appendChild(card);
+      card.hidden = false;
+      card.style.transform = "";
+      card.classList.remove("is-enter-next", "is-enter-prev", "is-dragging");
+      card.setAttribute("data-layer", on ? "0" : "back");
+      card.setAttribute("aria-hidden", String(!on));
+      if (on && phone && tab.nextElementSibling !== pane) tab.after(pane);
+    });
+    if (!phone && pane.parentElement !== mg.querySelector(".mg__inner")) mg.querySelector(".mg__inner").appendChild(pane);
+    const open = !!moreOpen[key];
+    mg.classList.toggle("is-open", open);
+    mg.querySelector(".mg__head").setAttribute("aria-expanded", String(open));
+  });
+  if (focusTab) {
+    const tab = document.getElementById(`md-tab-${moreIndex}`);
+    if (tab) tab.focus({ preventScroll: true });
   }
+}
+
+/* Cards view: all cards go back into the pile, in their order */
+function collectMoreCards() {
+  const stage = document.getElementById("deck-stage");
+  if (stage) DATA.more.forEach((p, i) => { const c = document.getElementById(`deck-card-${i}`); if (c) stage.appendChild(c); });
 }
 
 function updateMoreCount(visCount) {
@@ -4309,7 +4454,8 @@ function makeDeckGhost(card) {
   return g;
 }
 
-function layoutMoreDeck(dir = 0, focusTab = false) {
+function layoutMoreDeck(dir = 0) {
+  if (moreView === "list") { layoutMoreList(); return; }
   const root = document.getElementById("more-showcase");
   if (!root) return;
   const deck = document.getElementById("more-deck");
@@ -4359,11 +4505,6 @@ function layoutMoreDeck(dir = 0, focusTab = false) {
       c.setAttribute("aria-hidden", "true");
     }
   });
-  root.querySelectorAll(".md-tab").forEach(tab => {
-    const active = Number(tab.dataset.index) === moreIndex;
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
   const pad2 = (n) => String(n).padStart(2, "0");
   const statusEl = document.getElementById("deck-status");
   if (statusEl) {
@@ -4383,7 +4524,6 @@ function layoutMoreDeck(dir = 0, focusTab = false) {
       tk.tabIndex = active ? 0 : -1;
     });
   }
-  syncMorePlacement();
   if (animate) {
     stage.querySelectorAll(".deck-ghost").forEach(g => g.remove());
     ghost.classList.add(dir > 0 ? "is-out-next" : "is-out-prev");
@@ -4400,13 +4540,10 @@ function layoutMoreDeck(dir = 0, focusTab = false) {
       stage._hT = setTimeout(() => { stage.style.transition = ""; stage.style.height = ""; }, 380);
     }
   }
-  if (focusTab && moreView === "list") {
-    const activeTab = root.querySelector(`.md-tab[data-index="${moreIndex}"]`);
-    if (activeTab) activeTab.focus({ preventScroll: true });
-  }
 }
 
-function stepMoreDeck(delta, focusTab = false) {
+function stepMoreDeck(delta) {
+  if (moreView !== "deck") return;
   const root = document.getElementById("more-showcase");
   if (!root) return;
   const vis = getVisibleDeckCards(root);
@@ -4414,7 +4551,7 @@ function stepMoreDeck(delta, focusTab = false) {
   const pos = vis.findIndex(c => Number(c.dataset.index) === moreIndex);
   const nextPos = (pos + delta + vis.length) % vis.length;
   moreIndex = Number(vis[nextPos].dataset.index);
-  layoutMoreDeck(delta >= 0 ? 1 : -1, focusTab);
+  layoutMoreDeck(delta >= 0 ? 1 : -1);
 }
 
 function applyMoreView(nextView) {
@@ -4424,13 +4561,13 @@ function applyMoreView(nextView) {
   root.classList.toggle("is-list", moreView === "list");
   const list = document.getElementById("md-list");
   if (list) list.hidden = moreView !== "list";
+  if (moreView === "deck") collectMoreCards();
   root.querySelectorAll(".more-view__btn").forEach(btn => {
     const active = btn.dataset.view === moreView;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
-  updateMoreCount(getVisibleDeckCards(root).length);
-  layoutMoreDeck(0, false);
+  applyMoreFilter(moreView === "list" ? "all" : moreFilter);
 }
 
 function applyMoreFilter(filterKey) {
@@ -4451,17 +4588,8 @@ function applyMoreFilter(filterKey) {
   root.querySelectorAll(".deck__tick").forEach(tk => {
     tk.hidden = !(moreFilter === "all" || tk.dataset.group === moreFilter);
   });
-  root.querySelectorAll(".md-head").forEach(h => { h.hidden = !(moreFilter === "all" || h.dataset.group === moreFilter); });
-  const visTabs = [];
-  root.querySelectorAll(".md-tab").forEach(tab => {
-    tab.classList.remove("is-last-vis");
-    const show = moreFilter === "all" || tab.dataset.group === moreFilter;
-    tab.hidden = !show;
-    if (show) visTabs.push(tab);
-  });
-  if (visTabs.length) visTabs[visTabs.length - 1].classList.add("is-last-vis");
   updateMoreCount(visCount);
-  layoutMoreDeck(0, false);
+  layoutMoreDeck(0);
 }
 
 function initMoreDeck() {
@@ -4476,35 +4604,28 @@ function initMoreDeck() {
   root.querySelectorAll(".md-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       moreIndex = Number(tab.dataset.index);
-      layoutMoreDeck(0, false);
+      keepInPlace(tab, () => layoutMoreList());
     });
   });
-  const list = document.getElementById("md-list");
-  if (list) {
-    list.addEventListener("keydown", (e) => {
-      if (moreView !== "list") return;
-      const visTabs = getVisibleListTabs(root);
-      if (!visTabs.length) return;
-      const pos = visTabs.findIndex(b => Number(b.dataset.index) === moreIndex);
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        moreIndex = Number(visTabs[(pos + 1) % visTabs.length].dataset.index);
-        layoutMoreDeck(0, true);
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        moreIndex = Number(visTabs[(pos - 1 + visTabs.length) % visTabs.length].dataset.index);
-        layoutMoreDeck(0, true);
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        moreIndex = Number(visTabs[0].dataset.index);
-        layoutMoreDeck(0, true);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        moreIndex = Number(visTabs[visTabs.length - 1].dataset.index);
-        layoutMoreDeck(0, true);
-      }
+  root.querySelectorAll(".mg__head").forEach(head => {
+    head.addEventListener("click", () => {
+      const key = head.closest(".mg").dataset.group;
+      moreOpen[key] = !moreOpen[key];
+      layoutMoreList();
     });
-  }
+  });
+  root.querySelectorAll(".mg__list").forEach(list => {
+    list.addEventListener("keydown", (e) => {
+      if (!e.target.closest(".md-tab")) return;
+      const tabs = [...list.querySelectorAll(".md-tab")];
+      const pos = tabs.indexOf(e.target.closest(".md-tab"));
+      const next = { ArrowDown: (pos + 1) % tabs.length, ArrowUp: (pos - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      moreIndex = Number(tabs[next].dataset.index);
+      layoutMoreList(true);
+    });
+  });
   const prevBtn = document.getElementById("deck-prev");
   const nextBtn = document.getElementById("deck-next");
   if (prevBtn) prevBtn.addEventListener("click", () => stepMoreDeck(-1));
@@ -4576,16 +4697,16 @@ function initMoreDeck() {
   });
 
   root.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1, false); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); stepMoreDeck(-1, false); }
+    if (moreView !== "deck") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); stepMoreDeck(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepMoreDeck(-1); }
   });
 
   if (!moreMobileMql && window.matchMedia) {
     moreMobileMql = window.matchMedia("(max-width: 820px)");
-    if (moreMobileMql.addEventListener) moreMobileMql.addEventListener("change", syncMorePlacement);
+    if (moreMobileMql.addEventListener) moreMobileMql.addEventListener("change", () => { if (moreView === "list") layoutMoreList(); });
   }
 
-  applyMoreFilter(moreFilter);
   applyMoreView(moreView);
 }
 
@@ -4785,9 +4906,15 @@ function navIcon(x) {
 /* Open one of the further projects from a menu */
 function openMore(i) {
   setupProjects();
-  if (typeof moreIndex !== "undefined") moreIndex = i;
-  if (typeof layoutMoreDeck === "function") layoutMoreDeck(0, false);
-  const el = document.getElementById("more-showcase");
+  moreIndex = i;
+  const key = DATA.more[i].kind;
+  const root = document.getElementById("more-showcase");
+  Object.keys(moreOpen).forEach(x => { moreOpen[x] = x === key; });
+  root.classList.add("no-anim");
+  layoutMoreDeck(0);
+  void root.offsetHeight;
+  requestAnimationFrame(() => root.classList.remove("no-anim"));
+  const el = moreView === "list" ? root.querySelector(`.mg[data-group="${key}"]`) : root;
   if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
@@ -5239,7 +5366,6 @@ function render() {
                 <span class="more-card__cat more-card__cat--${p.group}">${t(grp[p.group])}</span>
                 <span class="more-card__ctx">${t(p.ctx)}</span>
               </div>
-              <span class="more-card__no">${pad2(i + 1)} / ${pad2(N)}</span>
             </div>
             <h4 class="mini__t">${t(p.t)}</h4>
             <p class="mini__d">${t(p.d)}</p>
@@ -5248,13 +5374,31 @@ function render() {
           </div>
         </article>`;
   }).join("");
-  const listTabs = DATA.more.map((p, i) => `${i === 0 || DATA.more[i - 1].kind !== p.kind ? `
-        <div class="md-head" aria-hidden="true" data-group="${p.kind}">${t(kinds[p.kind])}</div>` : ""}
-        <button class="md-tab${i === N - 1 ? " is-last-vis" : ""}" type="button" role="tab" id="md-tab-${i}" aria-controls="deck-card-${i}" aria-selected="${i === moreIndex}" tabindex="${i === moreIndex ? 0 : -1}" data-index="${i}" data-group="${p.kind}">
-          <span class="md-tab__no">${pad2(i + 1)}</span>
-          <span class="md-tab__title">${t(p.t)}</span>
-          <span class="md-tab__cat md-tab__cat--${p.group}">${t(grp[p.group])}</span>
-        </button>`).join("");
+  const listGroups = Object.keys(kinds).map(key => {
+    const open = !!moreOpen[key];
+    const items = DATA.more.map((p, i) => ({ p, i })).filter(x => x.p.kind === key);
+    const sel = moreSel[key] !== undefined ? moreSel[key] : items[0].i;
+    const count = t(items.length === 1 ? DATA.ui.showingOne : DATA.ui.groupCount).replace("{n}", String(items.length));
+    return `
+        <section class="mg${open ? " is-open" : ""}" data-group="${key}">
+          <h4 class="mg__h"><button class="mg__head" type="button" id="mg-head-${key}" aria-expanded="${open}" aria-controls="mg-panel-${key}">
+            <span class="mg__txt"><span class="mg__title">${t(kinds[key])}</span><span class="mg__note">${t(DATA.ui.kindNotes[key])}</span></span>
+            <span class="mg__count">${count}</span>
+            <span class="mg__chev" aria-hidden="true"></span>
+          </button></h4>
+          <div class="mg__panel" id="mg-panel-${key}" role="region" aria-labelledby="mg-head-${key}">
+            <div class="mg__clip"><div class="mg__inner">
+              <div class="mg__list" role="tablist" aria-orientation="vertical" aria-labelledby="mg-head-${key}">${items.map(({ p, i }) => `
+                <button class="md-tab" type="button" role="tab" id="md-tab-${i}" aria-controls="deck-card-${i}" aria-selected="${i === sel}" tabindex="${i === sel ? 0 : -1}" data-index="${i}" data-group="${key}">
+                  <span class="md-tab__title">${t(p.t)}</span>
+                  <span class="md-tab__cat">${t(grp[p.group])}</span>
+                </button>`).join("")}
+              </div>
+              <div class="mg__pane"></div>
+            </div></div>
+          </div>
+        </section>`;
+  }).join("");
   const ticks = DATA.more.map((p, i) => `<button class="deck__tick${i === moreIndex ? " active" : ""}" type="button" role="tab" data-index="${i}" data-group="${p.kind}" aria-selected="${i === moreIndex}" aria-label="${pad2(i + 1)} · ${t(p.t)}" title="${pad2(i + 1)} · ${t(p.t)}" tabindex="${i === moreIndex ? 0 : -1}"></button>`).join("");
   const more = `
     <div id="more-showcase"${moreView === "list" ? ' class="is-list"' : ""}>
@@ -5269,7 +5413,7 @@ function render() {
         </div>
       </div>
       <div class="more-split" id="more-split">
-        <div class="md-list" id="md-list" role="tablist" aria-label="${t(DATA.ui.more)}"${moreView !== "list" ? " hidden" : ""}>${listTabs}</div>
+        <div class="mg-list" id="md-list"${moreView !== "list" ? " hidden" : ""}>${listGroups}</div>
         <div class="deck" id="more-deck">
           <div class="deck__stage" id="deck-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${t(DATA.ui.more)}">${cards}</div>
           <div class="deck__bar">
