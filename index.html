@@ -2673,14 +2673,14 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 /* Pixel landscape and console controls are exclusive to the 8-bit view. */
 .grid-horizon {display:none}
 @media screen {
- html.theme-8bit {
+ html:root.theme-8bit {
   --paper:#fff6db;--card:#fffbea;--ink:#212643;--ink-2:#363b56;--muted:#49485c;
   --accent:#963318!important;--rule:#aba287;--border:#212643;--shadow:#212643;--ok:#157355;
   --sun:#ffae38;--cloud:#f2d69d;--far:#a9daba;--ridge:#64ae99;--town:#4a8285;
   --steel:#394461;--ground:#222743;--lit:#ffefb0;--lamp:#ff9951;--key:#ffce55;
   --pix:'PixelUI',monospace;--serif:var(--sans)
  }
- html.theme-8bit.dark-theme {
+ html:root.theme-8bit.dark-theme {
   --paper:#14182e;--card:#202744;--ink:#fff2cf;--ink-2:#e1e4ff;--muted:#c0c6e4;
   --accent:#ffcb65!important;--rule:#546083;--border:#94dacb;--shadow:#060919;--ok:#74edbf;
   --sun:#ffecab;--cloud:#272849;--far:#52467c;--ridge:#3d3f72;--town:#292e59;
@@ -2697,7 +2697,9 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
  html.theme-8bit .status-dot{height:10px;width:10px;background:var(--ok);box-shadow:none;border-radius:0;clip-path:polygon(20% 0,80% 0,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0 80%,0 20%,20% 20%)}
  html.theme-8bit #hero .hero__name{font:400 clamp(1.7rem,3.8vw,3rem)/1.31 var(--pix);letter-spacing:-.045em;max-width:9ch;text-decoration:none;text-shadow:3px 3px var(--key);margin:0 0 18px}
  html.theme-8bit.dark-theme #hero .hero__name{text-shadow:3px 3px #8d4478}
- html.theme-8bit #heroTag strong{color:var(--accent)}
+ html.theme-8bit #heroTag strong{color:var(--accent);text-wrap:balance}
+ html.theme-8bit #heroTag{max-width:100%}
+ html.theme-8bit .theme-switch [data-toggle="8bit"]{border-left:2px solid var(--border)!important}
  html.theme-8bit #heroBtns .btn{border-radius:0!important;background:var(--card);color:var(--ink);box-shadow:3px 3px var(--shadow)!important;padding:12px 13px}
  html.theme-8bit #heroBtns .btn--primary{background:var(--key);color:#161d38}
  html.theme-8bit #heroBtns .btn--primary:before{content:'';margin-right:8px;width:8px;height:12px;background:currentColor;clip-path:polygon(0 0,25% 0,25% 16%,50% 16%,50% 33%,75% 33%,75% 50%,100% 50%,100% 66%,50% 66%,50% 83%,25% 83%,25% 100%,0 100%)}
