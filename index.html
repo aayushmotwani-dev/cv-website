@@ -2776,6 +2776,31 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
  }
 }
 
+
+/* Coastal wind farm at the end of the contact section */
+.coast {position:relative;width:100%;aspect-ratio:1200/148;min-height:96px;margin-top:30px;overflow:hidden;
+ --sea:#b6cfc9;--mist:#e4e6d9;--cliff:#385752;--harbour:#718c84;--beacon:#efae76;--tower-red:#b04a31}
+.dark-theme .coast {--sea:#354e54;--mist:#293837;--cliff:#91ada4;--harbour:#638885;--beacon:#ffdb91;--tower-red:#d36b51}
+.coast svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.coast-night,.wind-stop {display:none}
+.dark-theme .coast-night{display:inline}
+.theme-8bit .coast{--sea:var(--ridge);--mist:var(--far);--cliff:var(--steel);--harbour:var(--town);--beacon:var(--sun)}
+.theme-8bit .coast svg{shape-rendering:crispEdges}
+.wind-rotor{transform-origin:0 0;transform:rotate(21deg)}
+@keyframes wind-turn{to{transform:rotate(381deg)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .wind-rotor{animation:wind-turn var(--spin) linear var(--phase) infinite}
+ .theme-8bit .wind-rotor{animation-timing-function:steps(60)}
+ .coast .wind-stop{position:absolute;z-index:1;right:4px;top:3px;display:grid;place-items:center;
+  width:32px;height:32px;border:1px solid var(--rule);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;opacity:0}
+ .wind-stop::before{content:"";box-sizing:border-box;width:9px;height:11px;border-inline:3px solid currentColor}
+ .wind-stop[aria-pressed=true]::before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
+ .coast:hover .wind-stop,.coast .wind-stop:is(:focus-visible,[aria-pressed=true]){opacity:1;outline-offset:-3px}
+ .wind-stop[aria-pressed=true] + svg .wind-rotor{animation-play-state:paused}
+ @media(hover:none){.coast .wind-stop{opacity:1}}
+}
+@media screen{#contact{padding-bottom:0}}
+@media print{.coast{display:none}}
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -3738,6 +3763,74 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       <span class="contact-k">LinkedIn</span><span class="contact-v">aayush-motwani</span></a><a href="https://github.com/aayushmotwani-dev" class="contact-item" target="_blank" rel="noopener noreferrer">
       <span class="contact-k">GitHub</span><span class="contact-v">aayushmotwani-dev</span></a><div class="contact-item"><span class="contact-k">Location</span><span class="contact-v">Aachen, Germany (willing to relocate)</span></div></div>
         </div>
+      </div>
+      <div class="coast">
+        <button type="button" class="wind-stop" aria-label="Pause wind turbines" aria-pressed="false"></button>
+        <svg viewBox="0 0 1200 148" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="coast-blade" d="M-1 0L-2.6 -11Q-2.3 -20 1 -47Q2 -49 2 -45L2 -13L1 0Z"/>
+            <g id="coast-grass" fill="none" stroke="var(--cliff)" stroke-width="1.6"><path d="M0 0q1-14 7-20M1 0q-1-11-8-16M3 0q4-11 10-12M-2 0l-2-22"/></g>
+          </defs>
+          <circle cx="628" cy="73" r="22" fill="var(--beacon)"/>
+          <circle class="coast-night" cx="618" cy="65" r="20" fill="var(--paper)"/>
+          <path class="coast-night" d="M150 40h6m-3-3v6M558 18h5m-2.5-2.5v5M719 36h5m-2.5-2.5v5M915 23h6m-3-3v6M363 43h4m-2-2v4" stroke="var(--beacon)"/>
+          <g stroke="var(--harbour)" fill="none" stroke-width="1.6" stroke-linecap="round">
+            <path d="M546 59q6 0 10 5 4-6 10-6m-33 10q5 0 7 4 3-5 8-5M816 46q7 0 11 5 4-6 11-6M833 34q5 0 8 4 3-4 9-5"/>
+          </g>
+          <path fill="var(--mist)" d="M0 77Q118 54 219 85T426 93Q519 78 621 97Q689 87 792 87T993 74Q1100 49 1200 65V121H0Z"/>
+          <path fill="var(--sea)" d="M0 101H1200V148H0Z"/>
+          <g color="var(--harbour)"><g transform="translate(259 68) scale(0.55)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:10s;--phase:-2s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g><g transform="translate(355 60) scale(0.7)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:12s;--phase:-5s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g><g transform="translate(535 76) scale(0.43)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:9s;--phase:-1s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g><g transform="translate(920 70) scale(0.5)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:10s;--phase:-5.5s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g></g>
+          <g color="var(--cliff)"><g transform="translate(129 51) scale(0.98)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:14s;--phase:-2s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g><g transform="translate(449 50) scale(1)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:13s;--phase:-1.4s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g><g transform="translate(1052 54) scale(0.96)" fill="currentColor">
+  <path d="M-1.6 0H1.6L3.2 64H-3.2Z"/><rect x="-4" y="61" height="4" width="8"/>
+  <g class="wind-rotor" style="--spin:15s;--phase:-4s">
+    <use href="#coast-blade"/><use href="#coast-blade" transform="rotate(120)"/><use href="#coast-blade" transform="rotate(240)"/>
+    <circle r="4"/><circle r="1.7" fill="var(--beacon)"/>
+  </g></g></g>
+          <g fill="none" stroke="var(--paper)" stroke-opacity=".72" stroke-linecap="round" stroke-width="1.45">
+            <path d="M120 114h43m30 18h50m19-20h35m24 13h57m32-14h14m-19 27h80m-15-17h39m19-12h43m-25 21h33m126-20h21m18 19h76m62-14h37m20 23h46m-2-15h36m-20-15h19"/>
+          </g>
+          <path d="M600 104h55m-45 5h40m-59 5h38m-19 5h50m-49 6h28m-42 6h22m11 0h19m-32 6h17m-28 6h40" stroke="var(--beacon)" stroke-width="2.4" stroke-linecap="round"/>
+          <path fill="var(--cliff)" d="M0 85l57 4 31 16 72 8 35 14 57 8 17 13H0ZM1200 65l-66 16-28 21-71 6-37 18-88 12-50 10h340ZM666 112l22-12 48-5 23 5 36 4 17 8Z"/>
+          <g transform="translate(716 40)">
+            <path class="coast-night" fill="var(--beacon)" opacity=".15" d="M-4 9L-111 -8V16Z"/>
+            <path d="M-10 57L-6 15H6L10 57Z" fill="#fff5df" stroke="var(--cliff)" stroke-width="1.6"/>
+            <path fill="var(--tower-red)" d="M-7 26H7L8 36H-8ZM-9 47H9L10 57H-10Z"/>
+            <path fill="var(--cliff)" d="M-9 16V13H9V16ZM-8 6L0 0L8 6Z"/><rect x="-5" y="6" width="10" height="7" stroke="var(--cliff)" stroke-width="2" fill="var(--beacon)"/>
+            <path d="M0 0V-4M0 19v4M0 39v5M0 51v6" stroke="var(--cliff)" stroke-width="2"/>
+            <path d="M11 57V46H32V59Z" fill="#fff5df"/><path fill="var(--tower-red)" d="M8 47L20 39H30L35 47Z"/><path d="M16 54V50M25 58V50" stroke="var(--cliff)" stroke-width="4"/>
+          </g>
+          <use href="#coast-grass" x="18" y="88"/><use href="#coast-grass" x="40" y="89"/><use href="#coast-grass" x="91" y="108"/><use href="#coast-grass" x="172" y="121"/><use href="#coast-grass" x="1140" y="81"/><use href="#coast-grass" x="1090" y="106"/><use href="#coast-grass" x="1003" y="126"/><use href="#coast-grass" x="1170" y="76"/>
+        </svg>
       </div>
     </section>
 
@@ -5330,6 +5423,7 @@ function initStacks() {
 
 function render() {
   document.documentElement.lang = LANG;
+  document.querySelector('.wind-stop').setAttribute('aria-label', LANG === 'de' ? 'Windräder pausieren' : 'Pause wind turbines');
   document.querySelector('.rail-stop').setAttribute('aria-label', LANG === 'de' ? 'Zug pausieren' : 'Pause train');
 
   /* nav */
@@ -5893,10 +5987,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 initTheme();
-document.querySelector('.rail-stop').addEventListener('click', event => {
+document.querySelectorAll('.rail-stop, .wind-stop').forEach(control => control.addEventListener('click', event => {
   const button = event.currentTarget;
   button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-});
+}));
 init8BitToggle();
 initLang();
 </script>
