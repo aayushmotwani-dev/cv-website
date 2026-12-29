@@ -37,3 +37,51 @@ jobs:
           Portfolio().feed(Path('index.html').read_text())
           json.loads(Path('vercel.json').read_text())
           PY
+      - name: Check responsive layout and project navigation in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio" playwright-core@1.55.0
+          python -m http.server 8130 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          export NODE_PATH="$RUNNER_TEMP/portfolio/node_modules"
+          export CHROME="$(which google-chrome)"
+          node <<'JS'
+          const {chromium} = require('playwright-core')
+          const assert = require('node:assert/strict')
+          ;(async () => {
+            const browser = await chromium.launch({executablePath:process.env.CHROME})
+            try {
+              for (const [width,locale] of [[1440,'en'],[1024,'de'],[768,'en'],[390,'de'],[320,'en']]) {
+                const page = await browser.newPage({locale, viewport:{width,height:900},reducedMotion:'reduce'})
+                const errors=[]
+                page.on('pageerror', e => errors.push(e.message))
+                await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8130/') ? r.continue() : r.abort())
+                await page.goto('http://127.0.0.1:8130/')
+                await page.waitForSelector('#hero .work-grid article')
+                await page.evaluate(()=>document.fonts.ready)
+                const result=await page.evaluate(()=>({
+                  lang:document.documentElement.lang,
+                  width:document.documentElement.scrollWidth,
+                  projects:document.querySelectorAll('#hero .work-grid article').length,
+                  releases:document.querySelectorAll('#more-showcase a[href$="/releases/latest"]').length,
+                  targets:[...document.querySelectorAll('.work-links a[href^="#"]')].every(a=>document.querySelector(a.hash)),
+                  loaded:[...document.querySelectorAll('#hero img')].every(img=>img.naturalWidth>0)
+                }))
+                console.log(width, result, errors)
+                await page.screenshot({path:'portfolio-'+width+'.png'})
+                assert.deepEqual(errors,[])
+                assert.equal(result.lang,locale)
+                assert.ok(result.width<=width+1)
+                assert.equal(result.projects,3)
+                assert.ok(result.releases>=2)
+                assert.ok(result.targets && result.loaded)
+                await page.close()
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-previews
+          path: portfolio-*.png
+          retention-days: 7
