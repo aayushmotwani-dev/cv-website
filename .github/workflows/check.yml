@@ -133,6 +133,26 @@ jobs:
                 await toggle.evaluate(b=>b.click())
                 await coast.screenshot({path:'portfolio-coast-pixel-'+width+'.png'})
                 assert.deepEqual(errors,[])
+                if(width<=1100){
+                  const music=page.locator('#musicToggle')
+                  for(const pixel of [true,false]){
+                    if(!pixel) await toggle.evaluate(b=>b.click())
+                    const during=await page.evaluate(async bottom=>{
+                      const btn=document.getElementById('musicToggle')
+                      const scrolled=new Promise(resolve=>window.addEventListener('scroll',()=>resolve(btn.classList.contains('is-scrolling')),{once:true}))
+                      window.scrollTo({top:bottom?document.documentElement.scrollHeight:innerHeight*1.5,behavior:'instant'})
+                      return Promise.race([scrolled,new Promise(resolve=>setTimeout(()=>resolve(false),2000))])
+                    }, !pixel)
+                    assert.ok(during)
+                    await page.waitForFunction(()=>{
+                      const b=document.getElementById('musicToggle')
+                      return !b.classList.contains('is-scrolling') && getComputedStyle(b).opacity==='1'
+                    },null,{timeout:3000})
+                    await music.click({trial:true,timeout:3000})
+                    const box=await music.boundingBox()
+                    assert.ok(box.x>=0 && box.x<50 && box.y+box.height<=900 && box.y>770)
+                  }
+                }
                 await page.close()
               }
             } finally {await browser.close()}

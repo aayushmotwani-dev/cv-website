@@ -2245,8 +2245,8 @@ h3.proj-label { font-weight: 400; }
 .mobile-menu__theme { display: none; }
 
 @media (max-width: 1100px) {
-  html.past-hero:not(.music-on) .music-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
-  .music-toggle { transition: opacity 0.2s, visibility 0.2s, transform 0.2s; }
+  .music-toggle { transition: opacity .12s ease, transform .2s; }
+  .music-toggle.is-scrolling:not(:focus-visible):not(:active) { opacity: .72; }
 }
 @media (max-width: 960px) {
   .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5369,11 +5369,6 @@ function initHelpers() {
       if (anchor) anchor.scrollIntoView({ behavior: "instant", block: "start" });
     }
   });
-  /* phones: the music button steps aside once you start reading */
-  let raf = 0;
-  const pastHero = () => { raf = 0; document.documentElement.classList.toggle("past-hero", window.scrollY > window.innerHeight * 0.6); };
-  window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pastHero); }, { passive: true });
-  pastHero();
 }
 
 function initStacks() {
@@ -5896,6 +5891,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const bgm = $("bgm");
   const musicToggle = $("musicToggle");
   if (bgm && musicToggle) {
+    const compactScreen = window.matchMedia("(max-width: 1100px)");
+    let scrollEnd;
+    window.addEventListener("scroll", () => {
+      if (!compactScreen.matches) return;
+      musicToggle.classList.add("is-scrolling");
+      clearTimeout(scrollEnd);
+      scrollEnd = setTimeout(() => musicToggle.classList.remove("is-scrolling"), 180);
+    }, { passive: true });
+
     const iconPlay = musicToggle.querySelector(".icon-play");
     const iconPause = musicToggle.querySelector(".icon-pause");
     const viz = createVisualizer(bgm);
