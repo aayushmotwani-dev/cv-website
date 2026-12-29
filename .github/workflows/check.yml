@@ -1,0 +1,39 @@
+name: Check project
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify portfolio assets and inline scripts
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json, subprocess
+          class Portfolio(HTMLParser):
+              script = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  src = a.get('src', '')
+                  if src.startswith('img/'):
+                      assert Path(src).is_file(), src
+                  if tag == 'script':
+                      self.script = a.get('type', 'text/javascript')
+              def handle_data(self, data):
+                  if self.script == 'application/ld+json':
+                      json.loads(data)
+                  elif self.script == 'text/javascript':
+                      subprocess.run(['node', '--check'], input=data, text=True, check=True)
+              def handle_endtag(self, tag):
+                  if tag == 'script':
+                      self.script = None
+          Portfolio().feed(Path('index.html').read_text())
+          json.loads(Path('vercel.json').read_text())
+          PY
