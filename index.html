@@ -2739,6 +2739,43 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
  }
 }
 
+
+/* The regular themes share a railway vignette. The pixel theme has its own skyline. */
+.valley {display:none}
+@media screen {
+ html:not(.theme-8bit) .valley{
+  --distant:#eee5d9;--hill:#d9dfd0;--trees:#94aa9a;--roof:#6c8378;
+  --bridge:#455c55;--line:#485551;--train:#ae442b;--carriage:#fff7e2;--glass:#303e41;
+  --sunset:#eda278;--window:#f7e5b3;
+  display:block;position:relative;overflow:hidden;isolation:isolate;
+  aspect-ratio:1200/116;min-height:84px;margin:12px 0 0;width:100%;
+  --length:clamp(112px,16%,184px);
+ }
+ html.dark-theme:not(.theme-8bit) .valley{
+  --distant:#343c40;--hill:#435454;--trees:#293d3c;--roof:#748680;
+  --bridge:#84958c;--line:#a9b5b0;--train:#e37653;--carriage:#e5ddcb;--glass:#48443a;
+  --sunset:#ffe5a7;--window:#ffda8b;
+ }
+ .valley .scenery{display:block;position:absolute;inset:0;width:100%;height:100%}
+ .valley .moon-cut,.valley .stars{display:none}
+ .dark-theme .valley :is(.moon-cut,.stars){display:block}
+ .valley .express{position:absolute;display:block;width:var(--length);height:auto;left:0;bottom:19.83%;transform:translateX(-50%);will-change:transform}
+ .valley .route{position:absolute;inset:0;transform:translateX(48%)}
+ html:not(.theme-8bit) .valley + .grid-horizon + .work-head{margin-top:0;border-top:0}
+ .rail-stop{display:none}
+ @keyframes valley-crossing{from{transform:translateX(-20%)}to{transform:translateX(120%)}}
+ @media(prefers-reduced-motion:no-preference){
+  html:not(.theme-8bit) .route{animation:valley-crossing 23s linear -9s infinite}
+  .valley .rail-stop{display:grid;place-items:center;z-index:2;position:absolute;inset:0 0 auto auto;width:32px;height:32px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:50%;opacity:0;cursor:pointer}
+  .valley:hover .rail-stop,.valley .rail-stop:is(:focus-visible,[aria-pressed=true]){opacity:1;outline-offset:-3px}
+  .rail-stop::before{content:"";width:9px;height:10px;border-inline:3px solid currentColor;box-sizing:border-box}
+  .rail-stop[aria-pressed=true]::before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
+  html:not(.theme-8bit) .valley .rail-stop[aria-pressed=true] ~ .route{animation-play-state:paused}
+  @media(hover:none){.valley .rail-stop{opacity:1}}
+  @media(max-width:600px){html:not(.theme-8bit) .route{animation-duration:16s;animation-delay:-6.5s}}
+ }
+}
+
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2872,6 +2909,57 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
           <a class="plate plate--proj plate--p3" href="#projects" tabindex="-1" aria-hidden="true">
             <img src="img/take-one.webp" alt="" width="1200" height="750" decoding="async"><span>Take One · Quest 3</span>
           </a>
+        </div>
+      </div>
+      <div class="valley">
+        <svg class="scenery" viewBox="0 0 1200 116" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="fir-grove" fill="var(--trees)"><path d="M0 0l5-15L10 0H8l4 7H-2L2 0ZM11 5l7-29 7 29h-3l4 6H9l5-6ZM24 8l6-18 6 18Z"/></g>
+            <g id="valley-tower" stroke="var(--line)" stroke-width="1.25" fill="none" stroke-linejoin="round"><path d="M-15 76L0 0L15 76M-14 71L10 52L-6 34L4 20L-2 10M14 71L-10 52L6 34L-4 20L2 10M-18 23H18L0 16ZM-13 12H13L0 6Z"/><path stroke-width="2.2" d="M-17 23v4m34-4v4m-29-15v4m24-4v4"/></g>
+            <pattern id="stone-arches" width="48" height="24" patternUnits="userSpaceOnUse" y="94">
+              <path d="M0 0H48V24H44V22C44 -1 4 -1 4 22V24H0Z" fill="var(--bridge)"/>
+              <path d="M2 23C2 -3 46 -3 46 23" fill="none" stroke="var(--paper)" stroke-opacity=".5" stroke-width=".9"/>
+            </pattern>
+          </defs>
+          <circle cx="756" cy="37" r="22" fill="var(--sunset)"/>
+          <circle class="moon-cut" cx="747" cy="28" r="20" fill="var(--paper)"/>
+          <path class="stars" stroke="var(--window)" d="M102 22h5m-2.5-2.5v5M284 11h3M440 30h5m-2.5-2.5v5M667 9h4m-2-2v4M843 30h3m-1.5-2v4M935 7h3m-1.5-2v4M1097 23h3"/>
+          <g fill="none" stroke="var(--roof)" stroke-linecap="round" stroke-width="1.4">
+            <path d="M336 30q6-1 10 5 3-6 10-6m-43 13q4-1 7 3 2-4 7-4M539 21q5 0 8 4 3-5 8-5"/>
+          </g>
+          <path fill="var(--distant)" d="M0 65Q83 8 165 49T349 59Q423 22 502 52T664 62Q739 31 828 54T976 51Q1098 8 1200 62V116H0Z"/>
+          <path fill="var(--hill)" d="M0 57Q59 33 155 68T342 73Q418 40 511 72T699 79Q787 44 906 68T1084 62Q1157 39 1200 51V116H0Z"/>
+          <g fill="var(--roof)">
+            <path d="M415 94V77l12-9 12 9v-6l12-9 12 9v-9h5l5-33 5 33h6v10l13-8 12 8v22Z"/>
+            <path d="M636 94V62h8l10-25 10 25h8v9l9-7 11 7v23ZM911 94V62l23 13V62l24 13V45h7v30h8V36h7v39h25v19Z"/>
+            <path d="M232 94V68l12-9 12 9v7l14-10 16 10v19ZM790 94V68l16-10 15 10v26Z"/>
+          </g>
+          <path fill="none" stroke="var(--window)" stroke-width="5" stroke-dasharray="3 6" d="M423 80h80M645 76h46M917 80h77M241 81h38M798 75h17"/>
+          <g fill="none" stroke="var(--line)" stroke-opacity=".72" stroke-width="1.15">
+            <path d="M-90 30Q17 64 126 34M152 34Q247 74 352 39M378 39Q475 70 576 23M602 23Q706 66 844 35M870 35Q967 67 1060 29M1086 29Q1172 54 1300 26"/>
+            <path d="M-90 41Q17 75 121 45M157 45Q247 85 347 50M383 50Q475 81 571 34M607 34Q706 77 839 46M875 46Q967 78 1055 40M1091 40Q1172 65 1300 37"/>
+          </g>
+          <use href="#valley-tower" x="139" y="18"/><use href="#valley-tower" x="365" y="23"/><use href="#valley-tower" x="589" y="7"/><use href="#valley-tower" x="857" y="19"/><use href="#valley-tower" x="1073" y="13"/>
+          <path fill="var(--trees)" d="M0 67Q82 59 210 86T472 87Q510 76 569 83T741 81Q830 70 940 89T1122 72L1200 61V97H0Z"/>
+          <use href="#fir-grove" x="0" y="82"/><use href="#fir-grove" x="26" y="75"/><use href="#fir-grove" x="52" y="78"/><use href="#fir-grove" x="95" y="81"/><use href="#fir-grove" x="160" y="74"/><use href="#fir-grove" x="185" y="77"/><use href="#fir-grove" x="284" y="80"/><use href="#fir-grove" x="306" y="73"/><use href="#fir-grove" x="387" y="76"/><use href="#fir-grove" x="509" y="79"/><use href="#fir-grove" x="536" y="82"/><use href="#fir-grove" x="604" y="75"/><use href="#fir-grove" x="701" y="78"/><use href="#fir-grove" x="721" y="81"/><use href="#fir-grove" x="763" y="74"/><use href="#fir-grove" x="819" y="77"/><use href="#fir-grove" x="880" y="80"/><use href="#fir-grove" x="995" y="73"/><use href="#fir-grove" x="1024" y="76"/><use href="#fir-grove" x="1096" y="79"/><use href="#fir-grove" x="1121" y="82"/><use href="#fir-grove" x="1151" y="75"/><use href="#fir-grove" x="1175" y="78"/>
+          <rect y="94" width="1200" height="22" fill="url(#stone-arches)"/>
+          <path d="M0 94H1200" stroke="var(--bridge)" stroke-width="3"/>
+        </svg>
+        <button type="button" class="rail-stop" aria-label="Pause train" aria-pressed="false"></button>
+        <div class="route" aria-hidden="true">
+          <svg class="express" viewBox="0 0 186 26" focusable="false">
+            <g stroke="var(--line)" stroke-width="1.25" fill="none"><path d="M104 9l8-5-7-3h10M69 9l-8-5 7-3h-9"/></g>
+            <path fill="#343738" d="M9 18H177V24H9Z"/>
+            <path fill="var(--carriage)" stroke="var(--bridge)" d="M2 20Q4 14 16 8Q18 7 23 7H164Q170 7 182 17L185 20Q185 23 179 23H7Q0 23 2 20Z"/>
+            <path fill="var(--train)" d="M2 19H184L185 21L180 23H6L2 22ZM14 9L20 7H166L171 9Z"/>
+            <path fill="var(--glass)" d="M5 16L14 10H20L16 16ZM165 10H172L180 16H169Z"/>
+            <path stroke="var(--glass)" stroke-width="6" stroke-dasharray="7 2" d="M24 13H55M68 13H117M130 13H161"/>
+            <path class="stars" stroke="var(--window)" stroke-width="4" stroke-dasharray="6 3" d="M24 13H55M68 13H117M130 13H161"/>
+            <path stroke="var(--train)" stroke-width="6" d="M57 9V22M127 9V22"/>
+            <path stroke="#343738" stroke-width="2.5" d="M62 7V23M122 7V23"/>
+            <path stroke="#fbf8cb" stroke-width="2" d="M181 19h3"/>
+            <g fill="#282d2e"><circle cx="13" cy="23.5" r="2.5"/><circle cx="19" cy="23.5" r="2.5"/><circle cx="49" cy="23.5" r="2.5"/><circle cx="55" cy="23.5" r="2.5"/><circle cx="72" cy="23.5" r="2.5"/><circle cx="78" cy="23.5" r="2.5"/><circle cx="108" cy="23.5" r="2.5"/><circle cx="114" cy="23.5" r="2.5"/><circle cx="131" cy="23.5" r="2.5"/><circle cx="137" cy="23.5" r="2.5"/><circle cx="167" cy="23.5" r="2.5"/><circle cx="173" cy="23.5" r="2.5"/></g>
+          </svg>
         </div>
       </div>
       <div class="grid-horizon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 50" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -5242,6 +5330,7 @@ function initStacks() {
 
 function render() {
   document.documentElement.lang = LANG;
+  document.querySelector('.rail-stop').setAttribute('aria-label', LANG === 'de' ? 'Zug pausieren' : 'Pause train');
 
   /* nav */
   const navItems = Object.entries({
@@ -5804,6 +5893,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 initTheme();
+document.querySelector('.rail-stop').addEventListener('click', event => {
+  const button = event.currentTarget;
+  button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+});
 init8BitToggle();
 initLang();
 </script>
