@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Aayush Motwani</title>
+<title>Aayush Motwani | Electrical Engineer · PLC Automation</title>
 <meta name="description" content="Aayush Motwani, electrical engineer (B.Eng.) for PLC automation and software: CODESYS, Siemens SCL, Python, C#. Open to full-time roles, willing to relocate and travel.">
-<meta name="theme-color" id="meta-theme-color" content="#F0EAD6">
+<meta name="theme-color" id="meta-theme-color" content="#f6f8f9">
 
 <!-- Open Graph & Twitter Cards -->
-<meta property="og:title" content="Aayush Motwani">
+<meta property="og:title" content="Aayush Motwani | Electrical Engineer · PLC Automation">
 <meta property="og:description" content="Electrical engineer (B.Eng.) for PLC automation and software. CODESYS, Siemens SCL, Python, C#.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://aayushmotwani.vercel.app/">
@@ -159,7 +159,7 @@
    DESIGN TOKENS: Paper Monograph
    ============================================================ */
 :root {
-  --paper:  #F0EAD6;
+  --paper:  #f6f8f9;
   --ink:    #2C241D;
   --ink-2:  #6B5E52;
   --muted:  #4C4135;
@@ -183,7 +183,7 @@
 }
 
 :root.dark-theme {
-  --paper:  #1E1C18;
+  --paper:  #101c29;
   --ink:    #E8E0D0;
   --ink-2:  #A89E90;
   --muted:  #AEA597;
@@ -2622,6 +2622,69 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   .mg__chev { display: none !important; }
   .mg { border: 0 !important; overflow: visible; }
 }
+
+/* Engineering portfolio */
+:root:not(.theme-8bit){
+ --paper:#f6f8f9;--ink:#11263d;--ink-2:#40566a;--muted:#46596b;--rule:#d3dfe4;
+ --accent:#006962;--ok:#008373;--card:#fff;--sel:#bde8df;--ghost:#c9d6db;
+ --maxw:1260px;--serif:Georgia,"Times New Roman",serif;
+}
+:root.dark-theme:not(.theme-8bit){
+ --paper:#101c29;--ink:#eef5fb;--ink-2:#b8cbd9;--muted:#b3c5d6;--rule:#35495b;--card:#172839;
+ --accent:#79e2cd;--ok:#65d5bf;--sel:#205151;--ghost:#405163
+}
+@media screen{
+ #hero{padding-block:clamp(38px,5vw,76px) 48px}
+ #hero .hero__grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5vw}
+ #hero .hero__visual{width:93%;max-width:335px;aspect-ratio:4/5;justify-self:center;margin:0}
+ .hero__visual:before{content:"";position:absolute;inset:10% -6% -4% 12%;border:1px solid var(--accent);border-radius:16px;opacity:.6}
+ #hero .plate--photo{inset:0;width:100%;padding:0;border:none;border-radius:16px;overflow:hidden;box-shadow:none}
+ #hero .plate--photo img{border-radius:0;height:100%}
+ html:not(.theme-8bit) #hero .hero__name{font:600 clamp(2.6rem,5.25vw,4.7rem)/1.08 var(--sans);letter-spacing:-.06em;text-decoration:none;margin:0 0 18px}
+ #heroMark{border:0;padding:0 0 0 4px;margin-bottom:20px;text-transform:none;font-weight:550;letter-spacing:0;color:var(--accent)}
+ #heroTag{max-width:47ch;font:400 clamp(1.05rem,1.45vw,1.28rem)/1.55 var(--sans);margin-bottom:16px}
+ #heroTag strong{display:block;color:var(--ink);font-weight:600;line-height:1.32;margin-bottom:10px;font-size:1.18em;letter-spacing:-.02em}
+ #heroNow{padding:0;border:none;max-width:54ch;font-size:.96rem;line-height:1.55;margin-bottom:24px}
+ #heroBtns{gap:10px;align-items:center}
+ #heroBtns .btn{font:600 .93rem/1.35 var(--sans);letter-spacing:0;text-transform:none;padding:12px 16px;border-radius:7px;display:inline-flex;justify-content:center;align-items:center}
+ #heroBtns .btn--primary{background:var(--ink);color:var(--paper)}
+ #heroBtns a:nth-child(n+3){border:0;background:none;color:var(--accent);padding-inline:6px}
+ #heroBtns a:nth-child(n+3):after{content:"↗";margin-left:4px}
+ #heroBtns a:hover,.work-links a:hover{text-decoration:underline;text-underline-offset:4px}
+ .work-head{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--rule);padding:24px 0 18px;margin-top:clamp(44px,5vw,78px)}
+ .work-head h2{font:600 clamp(1.35rem,2.1vw,1.8rem)/1.22 var(--sans);letter-spacing:-.035em}
+ .work-head a,.work-links a{font:600 .91rem/1.3 var(--sans);color:var(--accent);text-decoration:none}
+ .work-head a{flex-shrink:0}
+ .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .work-grid article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;min-width:0}
+ .work-grid img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
+ .work-grid h3{margin:18px 20px 6px;font:600 1.28rem/1.3 var(--sans);letter-spacing:-.03em}
+ .work-grid p{color:var(--ink-2);margin:0 20px 12px;font-size:.98rem;line-height:1.5}
+ .work-links{margin:auto 20px 8px;display:flex;gap:20px;flex-wrap:wrap}
+ .work-links a{display:flex;align-items:center;min-height:44px}
+ .work-links a:first-child{color:var(--ink)}
+ html:not(.theme-8bit) :is(.feat__t,.focus-item__h,.mg__title,.mini__t,.tl__role,.nav__name){font-family:var(--sans);font-weight:600;letter-spacing:-.025em}
+ @media(max-width:940px){
+ #hero .hero__grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4vw}
+ .work-grid{gap:12px}.work-grid :is(h3,p,.work-links){margin-inline:14px}
+ }
+ @media(max-width:760px){
+ #hero .hero__grid{display:block;position:relative}
+ #hero .hero__visual{position:absolute;top:0;right:4px;width:clamp(64px,18vw,90px);aspect-ratio:1}
+ #hero .plate--photo img{object-position:center 25%}
+ #heroMark{max-width:70%;font-size:.82rem;margin-bottom:14px}
+ html:not(.theme-8bit) #hero .hero__name{font-size:clamp(2rem,8vw,3rem);max-width:72%;margin-bottom:22px}
+ #heroTag{clear:both;font-size:1rem}
+ #heroBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+ #heroBtns .btn:nth-child(n){grid-column:auto;width:100%;padding-inline:5px}
+ .work-grid{grid-template-columns:1fr;gap:20px}
+ .work-head{margin-top:24px;flex-wrap:wrap}
+ .work-grid :is(h3,p,.work-links){margin-inline:18px}
+ .theme-8bit #hero .hero__name{max-width:70%}
+ }
+}
+@media print{.work-head,.work-grid{display:none}}
+html:lang(de) #hero span[lang=en],html:lang(en) #hero span[lang=de]{display:none}
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -2631,20 +2694,6 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
     document.documentElement.classList.add("dark-theme");
   }
   
-  /* Random Premium Accent Color */
-  /* [light paper, dark ink]: every pair has at least 4.5:1 contrast for small text */
-  const ACCENT_COLORS = [
-    ["#A24F34", "#D38D75"], /* Terracotta */
-    ["#476D63", "#78A79A"], /* Deep Sage */
-    ["#82612B", "#C4964A"], /* Muted Gold */
-    ["#785E75", "#AD97AA"], /* Dusty Amethyst */
-    ["#4E697D", "#87A1B4"], /* Slate Blue */
-    ["#8B5959", "#BB9494"], /* Brick Rose */
-    ["#5D6C45", "#91A471"]  /* Matcha */
-  ];
-  const randomAccent = ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)];
-  document.documentElement.style.setProperty('--accent-l', randomAccent[0]);
-  document.documentElement.style.setProperty('--accent-d', randomAccent[1]);
 </script>
 </head>
 <body>
@@ -2750,26 +2799,38 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
     <section id="hero">
       <div class="hero__grid">
         <div class="hero__text">
-          <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles in PLC automation</div>
+          <div class="hero__mark" id="heroMark"><span class="status-dot" aria-hidden="true"></span>Available for full-time work on four weeks’ notice</div>
           <h1 class="hero__name">Aayush Motwani</h1>
-          <p class="hero__tag" id="heroTag">Electrical engineer (B.Eng.) for <em>PLC automation and software</em>. I program controllers, test them and build the software around them.</p>
-          <p class="hero__now" id="heroNow"><b>Currently</b> XR Development Intern at 2Sync (Unity, C#, Meta Quest) · Online Marketing &amp; Web Development at Kellermann Lighting</p>
+          <p class="hero__tag" id="heroTag"><strong>Electrical engineer (B.Eng.) · PLC automation</strong>I write and test control software for industrial systems. My projects include a simulated substation, a factory load controller and an LED test station.</p>
+          <p class="hero__now" id="heroNow">Based in Aachen. Currently working on XR development at 2Sync and web development at Kellermann.</p>
           <div class="hero__btns" id="heroBtns"><a class="btn btn--primary" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/aayush-motwani-668996103/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/aayushmotwani-dev" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
         <div class="hero__visual">
           <figure class="plate plate--photo">
             <img src="img/aayush.webp" alt="Portrait of Aayush Motwani" width="800" height="1000" fetchpriority="high" decoding="async">
           </figure>
-          <a class="plate plate--proj plate--p1" href="#projects" tabindex="-1" aria-hidden="true">
-            <img src="img/fernblick.webp" alt="" width="1200" height="750" decoding="async"><span>Fernblick · IEC 104</span>
-          </a>
-          <a class="plate plate--proj plate--p2" href="#projects" tabindex="-1" aria-hidden="true">
-            <img src="img/lichttest.webp" alt="" width="1200" height="750" decoding="async"><span>Lichttest · CODESYS</span>
-          </a>
-          <a class="plate plate--proj plate--p3" href="#projects" tabindex="-1" aria-hidden="true">
-            <img src="img/take-one.webp" alt="" width="1200" height="750" decoding="async"><span>Take One · Quest 3</span>
-          </a>
         </div>
+      </div>
+      <div class="work-head"><h2><span lang="en">Automation projects</span><span lang="de">Automatisierungsprojekte</span></h2><a href="#projects"><span lang="en">All projects ↓</span><span lang="de">Alle Projekte ↓</span></a></div>
+      <div class="work-grid">
+        <article>
+          <img src="img/fernblick.webp" width="1200" height="750" alt="" decoding="async">
+          <h3>Fernblick</h3>
+          <p><span lang="en">Send an IEC 104 command and compare it with the circuit breaker’s reported position.</span><span lang="de">Einen IEC-104-Schaltbefehl senden und mit der zurückgemeldeten Schalterstellung vergleichen.</span></p>
+          <div class="work-links"><a href="#feat-0"><span lang="en">Project details</span><span lang="de">Projektdetails</span> ↓</a><a href="https://aayushmotwani-dev.github.io/Fernblick-IEC104/" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
+        </article>
+        <article>
+          <img src="img/lastwaechter.webp" width="1200" height="750" alt="" decoding="async">
+          <h3>Lastwächter S7</h3>
+          <p><span lang="en">See how pausing flexible loads reduced peak demand by 19.5 kW on a simulated factory day.</span><span lang="de">Im simulierten Tagesverlauf senkt die SPS die Lastspitze um 19,5 kW, indem sie flexible Verbraucher pausiert.</span></p>
+          <div class="work-links"><a href="#feat-1"><span lang="en">Project details</span><span lang="de">Projektdetails</span> ↓</a><a href="https://aayushmotwani-dev.github.io/Lastwaechter-S7/web/" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
+        </article>
+        <article>
+          <img src="img/lichttest.webp" width="1200" height="750" alt="" decoding="async">
+          <h3>Lichttest S7</h3>
+          <p><span lang="en">Follow an LED module through testing and see how the PLC keeps faulty parts out of the next cycle.</span><span lang="de">Den Prüfablauf eines LED-Moduls verfolgen und sehen, wie die SPS den nächsten Prüfzyklus bis zur Ablage eines fehlerhaften Moduls sperrt.</span></p>
+          <div class="work-links"><a href="#feat-2"><span lang="en">Project details</span><span lang="de">Projektdetails</span> ↓</a><a href="https://aayushmotwani-dev.github.io/Lichttest-S7/web/" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
+        </article>
       </div>
     </section>
 
@@ -3296,7 +3357,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
             <h4 class="mini__t">Spatial Rift Lab</h4>
             <p class="mini__d">A mixed-reality shooter that fits itself to the room. The game gets one of three simulated room scans and works out where cover, enemies and safe zones can go. Four waves and a boss, and you can play it on a normal PC.</p>
             <div class="mini__stack">Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge</div>
-            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/NeonRiftArena/releases/latest" target="_blank" rel="noopener noreferrer">Windows release ↗</a><a href="https://github.com/aayushmotwani-dev/NeonRiftArena" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
         </article><article class="mini more-card deck-card" id="deck-card-7" data-index="7" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/redline.webp')"><img src="img/redline.webp" alt="Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry" width="1200" height="750" loading="lazy" decoding="async"></figure>
@@ -3310,7 +3371,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
             <h4 class="mini__t">Redline Renegades</h4>
             <p class="mini__d">A motorcycle racer in the spirit of the old Road Rash games. You race five AI riders up a 2.1 km mountain road, dodge traffic and can hit the others left and right. There is a Windows version to play.</p>
             <div class="mini__stack">Unity 6 · C# · Procedural Generation · Windows Build</div>
-            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
+            <div class="more-card__foot"><div class="links"><a href="https://github.com/aayushmotwani-dev/RedlineRenegades/releases/latest" target="_blank" rel="noopener noreferrer">Windows release ↗</a><a href="https://github.com/aayushmotwani-dev/RedlineRenegades" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div>
           </div>
         </article><article class="mini more-card deck-card" id="deck-card-8" data-index="8" data-group="own" data-layer="back" aria-hidden="true">
           <figure class="deck-card__media media-fit" style="--img:url('img/quire.webp')"><img src="img/quire.webp" alt="Quire showing a two-page book spread with the WebGL page curl animation" width="1200" height="750" loading="lazy" decoding="async"></figure>
@@ -3707,13 +3768,11 @@ const DATA = {
   },
 
   hero: {
-    status: {en:"Open to full-time roles in PLC automation", de:"Vollzeit gesucht: SPS-Automatisierung"},
-    tag: {en:"Electrical engineer (B.Eng.) for <em>PLC automation and software</em>. I program controllers, test them and build the software around them.",
-          de:"Elektroingenieur (B.Eng.) für <em>SPS-Automatisierung und Software</em>. Ich programmiere Steuerungen, teste sie und entwickle die passende Software dazu."},
-    now: {
-      en:"<b>Currently</b> XR Development Intern at 2Sync (Unity, C#, Meta Quest) · Online Marketing &amp; Web Development at Kellermann Lighting",
-      de:"<b>Aktuell</b> Praktikant XR-Entwicklung bei 2Sync (Unity, C#, Meta Quest) · Online-Marketing &amp; Webentwicklung bei Kellermann Lighting"
-    }
+    status: {en:"Available for full-time work on four weeks’ notice", de:"Verfügbar in Vollzeit mit vier Wochen Vorlauf"},
+    tag: {en:"<strong>Electrical engineer (B.Eng.) · PLC automation</strong>I write and test control software for industrial systems. My projects include a simulated substation, a factory load controller and an LED test station.",
+          de:"<strong>Elektroingenieur (B.Eng.) · SPS-Automatisierung</strong>Ich entwickle und teste Steuerungssoftware für Industrieanlagen. Zu meinen Projekten gehören ein simuliertes Umspannwerk, ein Lastmanagementsystem und ein LED-Prüfstand."},
+    now: {en:"Based in Aachen. Currently working on XR development at 2Sync and web development at Kellermann.",
+          de:"Ich lebe in Aachen und arbeite derzeit in der XR-Entwicklung bei 2Sync und in der Webentwicklung bei Kellermann."}
   },
 
   sections: {
@@ -4123,7 +4182,8 @@ const DATA = {
           de:"Ein Mixed-Reality-Shooter, der sich an den Raum anpasst. Das Spiel bekommt einen von drei simulierten Raumscans und rechnet aus, wo Deckung, Gegner und sichere Zonen hinpassen. Vier Wellen und ein Boss, auch am normalen PC spielbar."},
       stack:"Unity 6 · C# · Constraint Solver · Procedural MR · XR Bridge",
       img:{src:"img/spatial-rift.webp", alt:{en:"Spatial Rift Lab top-down tactical arena showing procedural grid and L-Shape Loft active room", de:"Spatial Rift Lab Arena-Übersicht mit prozeduralem Raster und simuliertem L-Shape-Loft"}},
-      repo:"https://github.com/aayushmotwani-dev/NeonRiftArena"
+      repo:"https://github.com/aayushmotwani-dev/NeonRiftArena",
+      links:[{u:"https://github.com/aayushmotwani-dev/NeonRiftArena/releases/latest",l:{en:"Windows release",de:"Windows-Version"}}]
     },
     {
       kind:"own",
@@ -4134,7 +4194,8 @@ const DATA = {
           de:"Ein Motorradrennen im Geist der alten Road-Rash-Spiele. Man fährt gegen fünf KI-Fahrer eine 2,1 km lange Bergstraße hoch, weicht dem Verkehr aus und kann nach links und rechts austeilen. Es gibt eine spielbare Windows-Version."},
       stack:"Unity 6 · C# · Procedural Generation · Windows Build",
       img:{src:"img/redline.webp", alt:{en:"Redline Renegades motorcycle race climbing the procedural mountain pass with HUD telemetry", de:"Redline Renegades Motorradrennen auf dem prozeduralen Bergpass mit HUD-Anzeigen"}},
-      repo:"https://github.com/aayushmotwani-dev/RedlineRenegades"
+      repo:"https://github.com/aayushmotwani-dev/RedlineRenegades",
+      links:[{u:"https://github.com/aayushmotwani-dev/RedlineRenegades/releases/latest",l:{en:"Windows release",de:"Windows-Version"}}]
     },
     {
       kind:"own",
@@ -5572,7 +5633,7 @@ function setTheme(theme, animate = true) {
     storage.set("cv-theme", theme);
     
     if ($("meta-theme-color")) {
-      $("meta-theme-color").setAttribute("content", theme === "dark" ? "#1E1C18" : "#F0EAD6");
+      $("meta-theme-color").setAttribute("content", theme === "dark" ? "#101c29" : "#f6f8f9");
     }
     
     document.querySelectorAll(".theme-switch button").forEach(b => {
