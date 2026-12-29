@@ -74,6 +74,26 @@ jobs:
                 assert.equal(result.projects,3)
                 assert.ok(result.releases>=2)
                 assert.ok(result.targets && result.loaded)
+                const toggle = page.locator('#themeSwitch [data-toggle="8bit"]')
+                await toggle.evaluate(b=>b.click())
+                for (const theme of ['light','dark']) {
+                  await page.locator('#btn-'+theme).evaluate(b=>b.click())
+                  await page.waitForSelector(theme==='dark'?'html.theme-8bit.dark-theme':'html.theme-8bit:not(.dark-theme)')
+                  await page.evaluate(()=>document.fonts.ready)
+                  const metrics=await page.evaluate(()=>({
+                    width:document.documentElement.scrollWidth,
+                    horizon:document.querySelector('.grid-horizon').clientHeight,
+                    motion:getComputedStyle(document.querySelector('.rail-car')).animationName,
+                    name:document.querySelector('.hero__name').getBoundingClientRect().right
+                  }))
+                  console.log(width,theme,metrics)
+                  await page.screenshot({path:'portfolio-pixel-'+theme+'-'+width+'.png'})
+                  assert.ok(metrics.horizon>0 && metrics.width<=width+1 && metrics.name<=width)
+                  assert.equal(metrics.motion,'none')
+                }
+                await toggle.evaluate(b=>b.click())
+                assert.equal(await page.locator('.grid-horizon').isVisible(),false)
+                assert.deepEqual(errors,[])
                 await page.close()
               }
             } finally {await browser.close()}
