@@ -1,34 +1,23 @@
-# Aayush Motwani - Personal Portfolio & CV Website
+# Aayush Motwani — electrical engineering and software portfolio
 
-Welcome to the repository for my personal CV and portfolio website. This is a highly interactive, single-page web application designed to showcase my academic background, professional experience, projects, and skills.
+[Open the portfolio](https://aayushmotwani.vercel.app/) · [GitHub profile](https://github.com/aayushmotwani-dev)
 
-## 🚀 Live Demo
+My German and English portfolio brings together PLC programming, energy systems, XR and web development. Project pages link to source code, demos and screenshots.
 
-**[aayushmotwani.vercel.app](https://aayushmotwani.vercel.app)**
+## and interaction
 
-## ✨ Features
+- Visitors can switch between German and English. The site remembers their choice.
+- Paper, Ink and 8-bit themes share the same content and navigation.
+- The mobile layout includes touch controls, a navigation overlay and optional music.
 
-- **Modern & Minimalist Design**: Built with a focus on clean typography, precise spacing, and smooth micro-interactions.
-- **Tri-Theme System**:
-  - 📄 **Paper**: A clean, light mode with high readability.
-  - 🖋️ **Ink**: A sleek, dark mode with reduced eye strain.
-  - 👾 **8-Bit**: A fun, retro-inspired mode with pixelated fonts and CRT-style scanlines.
-- **Bilingual Support (EN/DE)**: Opens in the visitor's browser language (German or English, English as fallback) and remembers a manual switch.
-- **Featured Projects**: Six project cards with screenshots or key facts, problem and solution, and live demo and code links, plus a compact list of further projects.
-- **Interactive Screensaver**: A screensaver that activates after a period of inactivity, written in vanilla JavaScript and CSS.
-- **Background Music Player**: Integrated lo-fi BGM with a custom toggle for a more immersive browsing experience.
-- **Responsive Layout**: Carefully tuned for all device sizes, featuring a custom mobile navigation overlay and optimized touch-based dimming interactions.
-
-## 🛠️ Tech Stack
-
-This project was built intentionally without heavy frameworks to ensure lightning-fast load times and complete control over the DOM.
+## Tech Stack
 
 - **HTML5**: Semantic structure and accessibility.
 - **CSS3**: Vanilla CSS with custom properties (variables), Flexbox/Grid layouts, and modern pseudo-classes (e.g., `:has()`, `:target`).
 - **JavaScript (Vanilla)**: For theme switching, language toggling, scroll progress tracking, and interactive states.
-- **Hosting**: Deployed seamlessly via [Vercel](https://vercel.com).
+- **Hosting**: Deployed via [Vercel](https://vercel.com).
 
-## 📂 Project Structure
+## Project Structure
 
 - `index.html`: The core file containing all structure, inline styles, and logic.
 - `img/`: Project screenshots (WebP), taken from the project repositories.
@@ -36,7 +25,7 @@ This project was built intentionally without heavy frameworks to ensure lightnin
 - `vercel.json`: Security headers (CSP, HSTS, X-Frame-Options and others).
 - `press-start-2p.woff2`: Custom pixel font for the 8-Bit mode.
 
-## ⚙️ Development
+## Development
 
 To run this project locally, you don't need any complex build tools. Simply clone the repository and serve it using any local HTTP server.
 
@@ -56,6 +45,6 @@ npx http-server
 
 Then, open `http://localhost:8000` in your browser.
 
-## 📝 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE). Feel free to use the layout as inspiration for your own portfolio!
