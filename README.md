@@ -4,7 +4,9 @@
 
 My German and English portfolio brings together PLC programming, energy systems, XR and web development. Project pages link to source code, demos and screenshots.
 
-## and interaction
+[![Aayush Motwani’s engineering portfolio in the light theme, showing project previews and the language and theme controls](img/cv-site.webp)](https://aayushmotwani.vercel.app/)
+
+## Design and interaction
 
 - Visitors can switch between German and English. The site remembers their choice.
 - Paper, Ink and 8-bit themes share the same content and navigation.
