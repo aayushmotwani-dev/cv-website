@@ -2968,11 +2968,27 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
     </section>
 
     <section id="cabinet" aria-labelledby="cab-title">
-      <div class="cab-head">
-        <h2 id="cab-title"><span lang="en">A motor starter you can run</span><span lang="de">Ein Motorstarter zum Ausprobieren</span></h2>
-        <p><span lang="en">In my Bachelor’s I programmed a star-delta starter. This is the same step sequence, now with a cabinet I modelled in Blender. Start the motor, break something, then let the tests check the program.</span><span lang="de">Im Bachelor habe ich einen Stern-Dreieck-Anlauf programmiert. Hier läuft dieselbe Schrittkette, jetzt mit einem Schaltschrank, den ich in Blender modelliert habe. Motor starten, etwas kaputt machen und dann das Programm testen lassen.</span></p>
-      </div>
-      <div class="cab-view">
+      <div class="cab-main">
+        <div class="cab-side">
+          <h2 id="cab-title"><span lang="en">A motor starter you can run</span><span lang="de">Ein Motorstarter zum Ausprobieren</span></h2>
+          <p><span lang="en">My star-delta program from the Bachelor’s, now with a cabinet I modelled in Blender. Start the motor or break something.</span><span lang="de">Mein Stern-Dreieck-Programm aus dem Bachelor, jetzt mit einem Schaltschrank, den ich in Blender modelliert habe. Motor starten oder etwas kaputt machen.</span></p>
+          <div class="cab-run-it">
+          <div class="cab-press">
+            <button type="button" data-cab="press" value="left">◀ <span lang="en">Left</span><span lang="de">Links</span></button>
+            <button type="button" data-cab="press" value="stop"><span lang="en">Stop</span><span lang="de">Stopp</span></button>
+            <button type="button" data-cab="press" value="right"><span lang="en">Right</span><span lang="de">Rechts</span> ▶</button>
+            <button type="button" class="cab-estop" data-cab="press" value="estop" aria-pressed="false"><span lang="en">Emergency stop</span><span lang="de">Not-Halt</span></button>
+            <button type="button" data-cab="press" value="reset" disabled><span lang="en">Reset</span><span lang="de">Quittieren</span></button>
+          </div>
+          <div class="cab-read"><div><b data-cab="amps">0.0</b><span lang="en">ampere</span><span lang="de">Ampere</span></div><div><b data-cab="rpm">0</b><span lang="en">rpm</span><span lang="de">1/min</span></div></div>
+          </div>
+          <div class="cab-apart">
+          <label class="cab-field"><span lang="en">Take it apart</span><span lang="de">Zerlegen</span><input type="range" data-cab="apart" min="0" max="1" step="0.01" value="1"></label>
+          <button type="button" data-cab="coil" aria-pressed="false"><span lang="en">Switch the coil on</span><span lang="de">Spule einschalten</span></button>
+          <p class="cab-note"><span lang="en">Drag to turn it. The parts are listed from back to front.</span><span lang="de">Zum Drehen ziehen. Die Teile sind von hinten nach vorn aufgelistet.</span></p>
+          </div>
+        </div>
+        <div class="cab-view">
         <div class="cab-views" role="group" aria-label="View">
           <button type="button" data-cab="view" value="all" aria-pressed="true"><span lang="en">Overview</span><span lang="de">Übersicht</span></button>
           <button type="button" data-cab="view" value="contactors" aria-pressed="false"><span lang="en">Contactors</span><span lang="de">Schütze</span></button>
@@ -2991,18 +3007,13 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
         <div class="cab-tip" data-cab="tip" hidden></div>
         <div class="cab-status" data-cab="status" role="status"><span lang="en">Ready. Press Left or Right.</span><span lang="de">Bereit. Links oder Rechts drücken.</span></div>
       </div>
+        </div>
       </div>
-
+      <details class="cab-more">
+        <summary><span class="cab-if-run"><span lang="en">Program, faults and tests</span><span lang="de">Programm, Störungen und Tests</span></span><span class="cab-if-open"><span lang="en">What is inside a contactor</span><span lang="de">Was in einem Schütz steckt</span></span></summary>
       <div class="cab-panel">
         <div>
-          <h3><span lang="en">Operate it</span><span lang="de">Bedienen</span></h3>
-          <div class="cab-press">
-            <button type="button" data-cab="press" value="left">◀ <span lang="en">Left</span><span lang="de">Links</span></button>
-            <button type="button" data-cab="press" value="stop"><span lang="en">Stop</span><span lang="de">Stopp</span></button>
-            <button type="button" data-cab="press" value="right"><span lang="en">Right</span><span lang="de">Rechts</span> ▶</button>
-            <button type="button" class="cab-estop" data-cab="press" value="estop" aria-pressed="false"><span lang="en">Emergency stop</span><span lang="de">Not-Halt</span></button>
-            <button type="button" data-cab="press" value="reset" disabled><span lang="en">Reset</span><span lang="de">Quittieren</span></button>
-          </div>
+          <h3><span lang="en">Break something</span><span lang="de">Etwas kaputt machen</span></h3>
           <label class="cab-field"><span lang="en">Time in star</span><span lang="de">Zeit im Stern</span> <output data-cab="timer-value">3.0 s</output><input type="range" data-cab="timer" min="1" max="6" step="0.5" value="3"></label>
           <label class="cab-check"><input type="checkbox" data-cab="stuck"><span lang="en">Star contactor K4 sticks</span><span lang="de">Sternschütz K4 klebt</span></label>
           <label class="cab-check"><input type="checkbox" data-cab="jam"><span lang="en">Motor is blocked</span><span lang="de">Motor ist blockiert</span></label>
@@ -3021,18 +3032,11 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
         </div>
         <div>
           <h3><span lang="en">Motor current</span><span lang="de">Motorstrom</span></h3>
-          <div class="cab-read"><div><b data-cab="amps">0.0</b><span lang="en">ampere</span><span lang="de">Ampere</span></div><div><b data-cab="rpm">0</b><span lang="en">rpm</span><span lang="de">1/min</span></div></div>
           <canvas class="cab-chart" data-cab="chart" role="img" aria-label="Motor current over the last nine seconds"></canvas>
           <p class="cab-note"><span lang="en">Try 1 s in star, then 4 s. Changing too early keeps the current high for longer. The short peak at the changeover comes from the field that is still in the motor. It is higher when turning left.</span><span lang="de">Erst 1 s im Stern probieren, dann 4 s. Wer zu früh umschaltet, hat länger einen hohen Strom. Die kurze Spitze beim Umschalten kommt vom Feld, das noch im Motor ist. Im Linkslauf ist sie höher.</span></p>
         </div>
       </div>
-
       <div class="cab-parts">
-        <div>
-          <label class="cab-field" style="margin-top:0"><span lang="en">Take it apart</span><span lang="de">Zerlegen</span><input type="range" data-cab="apart" min="0" max="1" step="0.01" value="1"></label>
-          <button type="button" data-cab="coil" aria-pressed="false"><span lang="en">Switch the coil on</span><span lang="de">Spule einschalten</span></button>
-          <p class="cab-note"><span lang="en">Drag to turn it. The parts are listed from back to front.</span><span lang="de">Zum Drehen ziehen. Die Teile sind von hinten nach vorn aufgelistet.</span></p>
-        </div>
         <ol>
           <li><b><span lang="en">Housing</span><span lang="de">Gehäuse</span></b> <span lang="en">clips onto the DIN rail.</span><span lang="de">sitzt auf der Hutschiene.</span></li>
           <li><b><span lang="en">Iron core</span><span lang="de">Eisenkern</span></b> <span lang="en">made of thin sheets against eddy currents.</span><span lang="de">aus dünnen Blechen gegen Wirbelströme.</span></li>
@@ -3044,18 +3048,18 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
           <li><b><span lang="en">Front</span><span lang="de">Front</span></b> <span lang="en">with the window that shows whether it is on.</span><span lang="de">mit dem Fenster, das die Schaltstellung zeigt.</span></li>
         </ol>
       </div>
-
       <div class="cab-tests">
         <h3><span lang="en">Test the program</span><span lang="de">Das Programm testen</span></h3>
-        <p><span lang="en">The tests press the buttons, wait and check the contactors. Build a mistake into the program and see which test finds it. The cabinet above then runs with the same mistake. The hard-wired interlock still prevents a short circuit, so switch it off to see one.</span><span lang="de">Die Tests drücken die Tasten, warten und prüfen die Schütze. Baue einen Fehler ins Programm ein und sieh, welcher Test ihn findet. Der Schaltschrank oben läuft dann mit demselben Fehler. Die fest verdrahtete Verriegelung verhindert trotzdem einen Kurzschluss. Ohne sie sieht man ihn.</span></p>
+        <p><span lang="en">The tests press the buttons, wait and check the contactors. Build a mistake into the program and see which test finds it. The cabinet then runs with the same mistake. The hard-wired interlock still prevents a short circuit, so switch it off to see one.</span><span lang="de">Die Tests drücken die Tasten, warten und prüfen die Schütze. Baue einen Fehler ins Programm ein und sieh, welcher Test ihn findet. Der Schaltschrank läuft dann mit demselben Fehler. Die fest verdrahtete Verriegelung verhindert trotzdem einen Kurzschluss. Ohne sie sieht man ihn.</span></p>
         <div class="cab-run">
           <select data-cab="mistake" aria-label="Program"><option value="" data-en="Correct program" data-de="Richtiges Programm">Correct program</option></select>
           <button type="button" data-cab="run-tests"><span lang="en">Run the tests</span><span lang="de">Tests starten</span></button>
           <strong data-cab="result" role="status"></strong>
         </div>
         <ul class="cab-list" data-cab="tests"></ul>
-        <p class="cab-foot"><span lang="en">A simulation, not a real drive. The model has <span data-cab="triangles">160,000</span> triangles and is built by a Python script in Blender.</span><span lang="de">Eine Simulation, kein echter Antrieb. Das Modell hat <span data-cab="triangles-de">160.000</span> Dreiecke und entsteht in Blender aus einem Python-Skript.</span> <a href="https://github.com/aayushmotwani-dev/cv-website/tree/main/cabinet" target="_blank" rel="noopener noreferrer"><span lang="en">Source code</span><span lang="de">Quellcode</span> ↗</a> · <a href="cabinet/unity/"><span lang="en">The same cabinet in Unity</span><span lang="de">Derselbe Schaltschrank in Unity</span></a></p>
       </div>
+        <p class="cab-foot"><span lang="en">A simulation, not a real drive. The model has <span data-cab="triangles">160,000</span> triangles and is built by a Python script in Blender.</span><span lang="de">Eine Simulation, kein echter Antrieb. Das Modell hat <span data-cab="triangles-de">160.000</span> Dreiecke und entsteht in Blender aus einem Python-Skript.</span> <a href="https://github.com/aayushmotwani-dev/cv-website/tree/main/cabinet" target="_blank" rel="noopener noreferrer"><span lang="en">Source code</span><span lang="de">Quellcode</span> ↗</a> · <a href="cabinet/unity/"><span lang="en">The same cabinet in Unity</span><span lang="de">Derselbe Schaltschrank in Unity</span></a></p>
+      </details>
     </section>
 
     <section id="focus">

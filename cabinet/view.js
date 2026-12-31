@@ -258,6 +258,7 @@ function report() {
 }
 const chart = $('chart'), pen = chart.getContext('2d')
 function plot() {
+  if (!chart.clientWidth) return // folded away
   const w = chart.clientWidth, h = chart.clientHeight, k = Math.min(2, devicePixelRatio), css = getComputedStyle(html), tone = n => css.getPropertyValue(n).trim()
   if (chart.width !== Math.round(w * k)) { chart.width = Math.round(w * k); chart.height = Math.round(h * k) }
   pen.setTransform(k, 0, 0, k, 0, 0); pen.clearRect(0, 0, w, h); pen.font = `11px ${tone('--mono') || 'monospace'}`; pen.textBaseline = 'middle'
@@ -373,3 +374,15 @@ plant.step(); report(); show()
 await renderer.compileAsync(scene, camera)
 wake()
 root.classList.add('is-ready')
+
+// the motor starts by itself the first time someone sees it, and stops again; any touch of the controls ends the show
+if (!calm.matches) {
+  let mine = true, waits = []
+  const end = () => { mine = false; waits.forEach(clearTimeout) }
+  for (const kind of ['pointerdown', 'keydown', 'change']) root.addEventListener(kind, end, { once: true })
+  new IntersectionObserver((seen, watch) => {
+    if (seen.at(-1).intersectionRatio < .6) return
+    watch.disconnect()
+    if (mine) waits = [setTimeout(push, 900, 'right'), setTimeout(push, 9500, 'stop')]
+  }, { threshold: .6 }).observe(stage)
+}
