@@ -16,7 +16,7 @@ jobs:
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import json, subprocess
+          import json, re, subprocess
           class Portfolio(HTMLParser):
               script = None
               def handle_starttag(self, tag, attrs):
@@ -35,6 +35,8 @@ jobs:
                   if tag == 'script':
                       self.script = None
           Portfolio().feed(Path('index.html').read_text())
+          pictures = re.findall(r'url\((img/[^)]+)\)', Path('index.html').read_text())
+          assert len(pictures) >= 5 and all(Path(p).is_file() for p in pictures), pictures
           json.loads(Path('vercel.json').read_text())
           PY
       - name: Test the star-delta program

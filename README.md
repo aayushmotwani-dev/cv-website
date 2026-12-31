@@ -18,6 +18,12 @@ My German and English portfolio brings together PLC programming, energy systems,
 
 The railway valley at the top and the wind farm at the bottom are built and rendered in Blender by a [Python script](scenery/scenery.py). The page only moves the train and turns the rotors, so they cost almost no computing time.
 
+## The objects next to the titles
+
+Every object comes from my own work: the controller with my star-delta program, the headset with the Take One clapper, the gantry crane from our team project, the oscilloscope with the curve I measured on a summing amplifier, and the console of the Lichttest station. A second [Blender script](objects/objects.py) builds them. For the devices I looked at photos of real products and left out names and logos.
+
+Each object is a set of 24 ready pictures that change while the page scrolls, so there is no extra 3D scene to compute. The crane drives, the clapper claps, the curve runs, and the signal tower turns green when you reach the contact section.
+
 ## The control cabinet
 
 [![Control cabinet with a PLC, contactors and wiring next to a motor and an operator station](img/cabinet.webp)](https://aayushmotwani.vercel.app/#cabinet)
@@ -35,6 +41,7 @@ The star-delta starter from my Bachelor's runs on the page, with a cabinet model
 
 - `index.html`: The core file containing all structure, inline styles, and logic.
 - `scenery/`: Blender script for the two miniature landscapes, by day and by night.
+- `objects/`: Blender script for the five objects next to the section titles, and the script that packs their pictures.
 - `cabinet/`: The 3D control cabinet: Blender script, model, program, tests and the Unity project.
 - `img/`: Project screenshots (WebP), taken from the project repositories.
 - `bgm.mp3`: Background music track.

@@ -2795,6 +2795,44 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
 }
 @media screen{#contact{padding-bottom:0}}
 @media print{.coast{display:none}}
+/* ---------- objects made in Blender next to the section titles (objects/objects.py), 24 pictures each ---------- */
+.prop { display: none; aspect-ratio: 1; background: 0 0 / 600% 400% no-repeat; touch-action: pan-y; }
+html:not(.theme-8bit) .prop.is-near { display: block; }
+.prop[data-prop=controller].is-near { background-image: url(img/object-controller.webp); }
+.prop[data-prop=headset].is-near { background-image: url(img/object-headset.webp); }
+.prop[data-prop=crane].is-near { background-image: url(img/object-crane.webp); }
+.prop[data-prop=scope].is-near { background-image: url(img/object-scope.webp); }
+.prop[data-prop=tower].is-near { background-image: url(img/object-tower.webp); }
+@media (min-width: 861px) {
+  .sec-side { display: flex; flex-direction: column; }
+  .prop { order: 2; width: min(236px, 100%); margin: 14px 0 0 -18px; }
+}
+@media (min-width: 861px) and (max-height: 740px) { #experience .prop { display: none !important; } }
+@media (max-width: 860px) {
+  .sec-side { position: relative; }
+  .prop { position: absolute; right: -6px; bottom: -14px; width: 116px; }
+}
+@media print { .prop { display: none !important; } }
+
+/* ---------- keys: a thin edge below, they go down when pressed and stay down while switched on ---------- */
+html:not(.theme-8bit) :is(#heroBtns .btn:nth-child(-n+2), .contact-cta .btn, #cabinet button, .music-toggle) {
+  --cap: var(--card); --edge: color-mix(in srgb, var(--cap) 80%, #2b2118); --high: 3px;
+  background-image: linear-gradient(rgb(255 255 255 / .13), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / .035));
+  box-shadow: inset 0 1px rgb(255 255 255 / .5), 0 var(--high) 0 var(--edge), 0 calc(var(--high) + 3px) 7px -2px rgb(44 36 29 / .28);
+  transition: transform .09s ease-out, box-shadow .09s ease-out, background-color .2s, border-color .2s;
+}
+html.dark-theme:not(.theme-8bit) :is(#heroBtns .btn:nth-child(-n+2), .contact-cta .btn, #cabinet button, .music-toggle) {
+  --edge: color-mix(in srgb, var(--cap) 60%, #000);
+  box-shadow: inset 0 1px rgb(255 255 255 / .13), 0 var(--high) 0 var(--edge), 0 calc(var(--high) + 3px) 8px -2px rgb(0 0 0 / .6);
+}
+html:not(.theme-8bit) :is(.btn--primary, #cabinet button[aria-pressed=true]) { --cap: var(--ink) !important; --edge: color-mix(in srgb, var(--ink) 62%, #8a8378) !important; }
+html:not(.theme-8bit) #cabinet .cab-press .cab-estop { --edge: #7a160d !important; }
+html:not(.theme-8bit) #cabinet :is(.cab-views, .cab-tools) button { --high: 2px !important; }
+html:not(.theme-8bit) :is(#heroBtns .btn:nth-child(-n+2), .contact-cta .btn, #cabinet button:not(:disabled), .music-toggle):active { --high: 0px !important; transform: translateY(3px) !important; opacity: 1 !important; }
+html:not(.theme-8bit) #cabinet button[aria-pressed=true]:not(:active) { --high: 1px !important; transform: translateY(2px); }
+html:not(.theme-8bit) :is(.theme-switch, .lang) { box-shadow: inset 0 1px 3px rgb(44 36 29 / .16); }
+html:not(.theme-8bit) :is(.theme-switch, .lang) button.active { box-shadow: inset 0 1px rgb(255 255 255 / .35), 0 1px 2px rgb(44 36 29 / .3); }
+html.dark-theme:not(.theme-8bit) :is(.theme-switch, .lang) button.active { box-shadow: inset 0 1px rgb(255 255 255 / .1), 0 1px 2px rgb(0 0 0 / .6); }
 </style>
 <script>
   /* FOUC prevention for Dark Mode */
@@ -3064,9 +3102,9 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
 
     <section id="focus">
       <div class="sec-grid">
-        <h2 class="sec-marker">
+        <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">01</span><span class="sec-sep"> / </span><span id="t-focus">Profile</span>
-        </h2>
+        </h2><div class="prop" data-prop="controller" aria-hidden="true"></div></div>
         <div class="sec-body">
           <div class="focus-grid" id="pillars"><dl class="quick"><div><dt>Looking for</dt><dd>Full-time, PLC automation and software</dd></div><div><dt>Can start</dt><dd>Four weeks after an offer, willing to relocate and travel</dd></div><div><dt>Degree</dt><dd>B.Eng. Electrical Engineering</dd></div><div><dt>Languages</dt><dd>German B2, English C1, Hindi</dd></div></dl>
     <div class="focus-item">
@@ -3089,7 +3127,7 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">02</span><span class="sec-sep"> / </span><span id="t-exp">Experience</span>
-        </h2><nav class="stack-index" data-key="exp" aria-label="Experience"><a href="#exp-0"><span class="stack-index__n">01</span><span class="stack-index__l">2Sync<small>Oct 2026 – present</small></span></a><a href="#exp-1"><span class="stack-index__n">02</span><span class="stack-index__l">Kellermann Lighting<small>Apr 2026 – present</small></span></a><a href="#exp-2"><span class="stack-index__n">03</span><span class="stack-index__l">FlyRank<small>Jul 2026 – Oct 2026</small></span></a><a href="#exp-3"><span class="stack-index__n">04</span><span class="stack-index__l">API<small>Apr 2025 – Mar 2026</small></span></a><a href="#exp-4"><span class="stack-index__n">05</span><span class="stack-index__l">MP Poorv Kshetra Vidyut Vitaran<small>Nov 2021 · 2 weeks</small></span></a><a href="#exp-5"><span class="stack-index__n">06</span><span class="stack-index__l">TSD<small>2020 – 2022 · Part-time</small></span></a><a href="#exp-6"><span class="stack-index__n">07</span><span class="stack-index__l">Techniker Krankenkasse<small>2018 – 2019</small></span></a></nav></div>
+        </h2><nav class="stack-index" data-key="exp" aria-label="Experience"><a href="#exp-0"><span class="stack-index__n">01</span><span class="stack-index__l">2Sync<small>Oct 2026 – present</small></span></a><a href="#exp-1"><span class="stack-index__n">02</span><span class="stack-index__l">Kellermann Lighting<small>Apr 2026 – present</small></span></a><a href="#exp-2"><span class="stack-index__n">03</span><span class="stack-index__l">FlyRank<small>Jul 2026 – Oct 2026</small></span></a><a href="#exp-3"><span class="stack-index__n">04</span><span class="stack-index__l">API<small>Apr 2025 – Mar 2026</small></span></a><a href="#exp-4"><span class="stack-index__n">05</span><span class="stack-index__l">MP Poorv Kshetra Vidyut Vitaran<small>Nov 2021 · 2 weeks</small></span></a><a href="#exp-5"><span class="stack-index__n">06</span><span class="stack-index__l">TSD<small>2020 – 2022 · Part-time</small></span></a><a href="#exp-6"><span class="stack-index__n">07</span><span class="stack-index__l">Techniker Krankenkasse<small>2018 – 2019</small></span></a></nav><div class="prop" data-prop="headset" aria-hidden="true"></div></div>
         <div class="sec-body">
           <div class="tl" id="experience-list">
     <span class="stack-anchor" id="exp-0" aria-hidden="true"></span>
@@ -3704,7 +3742,7 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
       <div class="sec-grid">
         <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">04</span><span class="sec-sep"> / </span><span id="t-edu">Education</span>
-        </h2><nav class="stack-index" data-key="edu" aria-label="Education"><a href="#edu-0"><span class="stack-index__n">01</span><span class="stack-index__l">RWTH Aachen<small>M.Sc. Computer Engineering</small></span></a><a href="#edu-1"><span class="stack-index__n">02</span><span class="stack-index__l">FH Aachen<small>B.Eng. Electrical Engineering</small></span></a></nav></div>
+        </h2><nav class="stack-index" data-key="edu" aria-label="Education"><a href="#edu-0"><span class="stack-index__n">01</span><span class="stack-index__l">RWTH Aachen<small>M.Sc. Computer Engineering</small></span></a><a href="#edu-1"><span class="stack-index__n">02</span><span class="stack-index__l">FH Aachen<small>B.Eng. Electrical Engineering</small></span></a></nav><div class="prop" data-prop="crane" aria-hidden="true"></div></div>
         <div class="sec-body">
           <div class="tl" id="education-list">
     <span class="stack-anchor" id="edu-0" aria-hidden="true"></span>
@@ -3739,9 +3777,9 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
 
     <section id="skills">
       <div class="sec-grid">
-        <h2 class="sec-marker">
+        <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">05</span><span class="sec-sep"> / </span><span id="t-skills">Skills</span>
-        </h2>
+        </h2><div class="prop" data-prop="scope" aria-hidden="true"></div></div>
         <div class="sec-body">
           <div class="skills-list" id="skills-list">
     <div class="skill-row" id="skill-0">
@@ -3799,9 +3837,9 @@ html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
 
     <section id="contact">
       <div class="sec-grid">
-        <h2 class="sec-marker">
+        <div class="sec-side"><h2 class="sec-marker">
           <span class="sec-num">06</span><span class="sec-sep"> / </span><span id="t-contact">Contact</span>
-        </h2>
+        </h2><div class="prop" data-prop="tower" aria-hidden="true"></div></div>
         <div class="sec-body">
           <p class="contact-line" id="contact-line">I am looking for a full-time position in PLC automation or in electrical engineering with a software focus. I am willing to relocate and to travel for work, and can start four weeks after an offer. The quickest way to reach me is by email.</p><div id="contactCta" class="contact-cta"><a class="btn btn--primary" href="mailto:aayushmotwani@gmail.com">Write me an email</a><button type="button" class="btn" id="copyMail" aria-live="polite">Copy address</button></div>
           <div class="contact-list" id="contact-grid"><a href="mailto:aayushmotwani@gmail.com" class="contact-item">
@@ -6110,5 +6148,31 @@ initLang();
       document.querySelector('[data-cab="status"]').innerHTML = '<span lang="en">This browser cannot show the 3D model. This is a picture of it.</span><span lang="de">Dieser Browser kann das 3D-Modell nicht anzeigen. Das hier ist ein Bild davon.</span>';
     }); }
   }, { rootMargin: "500px" }).observe(document.getElementById("cabinet"));
+  /* The objects next to the titles turn while the page moves, or when you move over them. The tower goes from red to green. */
+  if (typeof IntersectionObserver !== "undefined") (() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)"), props = [...document.querySelectorAll(".prop")].map(el => ({ el, now: 12, hand: null }));
+    let frame = 0;
+    const tick = () => {
+      frame = 0;
+      for (const p of props) {
+        if (!p.seen) continue;
+        const tower = p.el.dataset.prop === "tower", top = p.el.getBoundingClientRect().top / innerHeight;
+        const aim = calm.matches ? (tower ? 23 : 12) : p.hand ?? (tower ? Math.min(1, Math.max(0, (1 - top) / .55)) * 23 : 11.5 + 11.5 * Math.sin(scrollY / 330));
+        p.now += (aim - p.now) * .2;
+        if (Math.abs(aim - p.now) < .05) p.now = aim; else wake();
+        const f = Math.round(p.now);
+        if (f !== p.shown) { p.shown = f; p.el.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 100 / 3}%`; }
+      }
+    };
+    const wake = () => { frame ||= requestAnimationFrame(tick); };
+    const near = new IntersectionObserver(seen => { for (const e of seen) if (e.isIntersecting) { e.target.querySelector(".prop").classList.add("is-near"); near.unobserve(e.target); } }, { rootMargin: "600px" });
+    const inView = new IntersectionObserver(seen => { for (const e of seen) props.find(p => p.el === e.target).seen = e.isIntersecting; wake(); });
+    for (const p of props) {
+      near.observe(p.el.closest("section")); inView.observe(p.el);
+      p.el.addEventListener("pointermove", e => { p.hand = Math.min(1, Math.max(0, e.offsetX / p.el.clientWidth)) * 23; wake(); });
+      for (const end of ["pointerleave", "pointercancel"]) p.el.addEventListener(end, () => { p.hand = null; wake(); });
+    }
+    addEventListener("scroll", wake, { passive: true });
+  })();
 </script>
 </body></html>
