@@ -350,7 +350,7 @@ mistake.addEventListener('change', () => {
   plant = Object.assign(new Plant(+timer.value, Program), { stuck, jam, wired }); history.length = 0; stepShown = ''; stepSince = 0; list.replaceChildren(); $('result').textContent = ''; wake()
 })
 $('run-tests').addEventListener('click', async e => {
-  const button = e.currentTarget; button.disabled = true
+  const button = e.currentTarget; button.disabled = mistake.disabled = true
   list.innerHTML = TESTS.map(t => `<li>${both(t.en, t.de)}</li>`).join('')
   let good = 0, spent = 0
   for (const [i, t] of TESTS.entries()) {
@@ -359,7 +359,7 @@ $('run-tests').addEventListener('click', async e => {
     if (!calm.matches) await new Promise(r => setTimeout(r, 70))
   }
   $('result').innerHTML = good === TESTS.length ? both(`All ${good} passed in ${number(spent)} ms`, `Alle ${good} bestanden in ${number(spent)} ms`) : both(`${TESTS.length - good} of ${TESTS.length} failed: the mistake was found`, `${TESTS.length - good} von ${TESTS.length} fehlgeschlagen: der Fehler wurde gefunden`)
-  button.disabled = false
+  button.disabled = mistake.disabled = false
 })
 
 new MutationObserver(() => { words(); tellTimer(); light(); said = ''; shown = 0 }).observe(html, { attributes: true, attributeFilter: ['class', 'lang'] })
