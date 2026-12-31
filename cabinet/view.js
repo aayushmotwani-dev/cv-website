@@ -13,9 +13,14 @@ const html = document.documentElement, calm = matchMedia('(prefers-reduced-motio
 const number = (n, digits = 0) => n.toLocaleString(html.lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })
 
 // ---------------------------------------------------------------- scene
-const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
+// no graphics card (office computers over remote desktop, for example): the processor has to draw, so it gets less to do
+const probe = document.createElement('canvas').getContext('webgl2')
+const weak = /swiftshader|basic render|llvmpipe|software/i.test(probe?.getParameter(probe.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? probe.RENDERER))
+probe?.getExtension('WEBGL_lose_context')?.loseContext()
+let fine = weak ? .5 : 1, slow = 0, still = false, moving = true // share of the full resolution while something moves; a still picture is always sharp
+const renderer = new WebGLRenderer({ canvas, antialias: !weak, alpha: true })
 renderer.toneMapping = NeutralToneMapping
-renderer.shadowMap.enabled = true
+renderer.shadowMap.enabled = !weak
 renderer.shadowMap.type = PCFShadowMap
 renderer.shadowMap.autoUpdate = false
 const scene = new Scene(), camera = new PerspectiveCamera(28, 1, .05, 20)
@@ -33,7 +38,7 @@ inside.position.set(-.33, .82, .16)
 scene.add(sun, sun.target, inside)
 
 const surface = {}, loader = new TextureLoader(), sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-const phone = Math.min(window.screen.width, window.screen.height) < 700, reliefs = phone ? [] : ['plastic', 'coat', 'cast', 'brushed'] // too fine to see on a phone, and slow there
+const plain = weak || Math.min(window.screen.width, window.screen.height) < 700, reliefs = plain ? [] : ['plastic', 'coat', 'cast', 'brushed'] // too fine to see on a phone, and slow there
 const [gltf] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('cabinet.glb', import.meta.url).href),
   ...[...reliefs, 'wear', 'zinc', 'wood', 'labels'].map(async name => {
     const t = surface[name] = await loader.loadAsync(new URL(`textures/${name}.webp`, import.meta.url).href)
@@ -47,7 +52,7 @@ const again = (t, k) => { t = t.clone(); t.repeat.set(k, k); return t }, worn = 
 for (const m of new Set(meshes(model).map(m => m.material))) {
   const skin = m.userData.skin, relief = RELIEF[skin]
   if (skin && skin !== 'labels') m.roughnessMap = worn
-  if (relief && !phone) { m.normalMap = again(surface[relief[0]], relief[2]); m.normalScale = new Vector2(relief[1], relief[1]) }
+  if (relief && !plain) { m.normalMap = again(surface[relief[0]], relief[2]); m.normalScale = new Vector2(relief[1], relief[1]) }
   if (skin === 'zinc') { m.map = again(surface.zinc, 1); m.map.colorSpace = SRGBColorSpace; m.roughnessMap = m.map }
   if (skin === 'wood') { m.map = again(surface.wood, .2); m.map.repeat.y = .4; m.map.colorSpace = SRGBColorSpace }
   if (skin === 'labels') { surface.labels.colorSpace = SRGBColorSpace; Object.assign(m, { map: surface.labels, side: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }) }
@@ -157,10 +162,10 @@ function light() {
   renderer.toneMappingExposure = dark ? 1.05 : 1.12
   size()
 }
+const resolution = share => { still = share > fine; renderer.setPixelRatio(html.classList.contains('theme-8bit') ? .28 : Math.min(devicePixelRatio, stage.clientWidth < 700 ? 2 : 1.75) * share) }
 function size() {
-  const { clientWidth: w, clientHeight: h } = stage, pixel = html.classList.contains('theme-8bit')
-  renderer.setPixelRatio(pixel ? .28 : Math.min(devicePixelRatio, w < 700 ? 2 : 1.75))
-  renderer.setSize(w, h, false)
+  const { clientWidth: w, clientHeight: h } = stage
+  renderer.setSize(w, h, false); resolution(fine)
   camera.aspect = w / h; camera.updateProjectionMatrix()
   wake()
 }
@@ -308,9 +313,13 @@ function show() { // the small screen inside the cabinet
 }
 
 // ---------------------------------------------------------------- one picture
-let frame = 0, last = 0, visible = true, shown = 0, before = {}
-function wake() { if (!frame && visible) { last = performance.now(); frame = requestAnimationFrame(tick) } }
+let frame = 0, last = 0, visible = true, shown = 0, rested = false, before = {}
+function wake() { moving = true; rested = false; if (!frame && visible) { last = performance.now(); frame = requestAnimationFrame(tick) } }
+controls.addEventListener('change', wake)
 function tick(now) {
+  if (still && moving) resolution(fine)
+  slow = now - last > 60 ? slow + 1 : 0
+  if (slow > 12 && fine > .5) { fine = Math.max(.5, fine * .75); slow = 0; size() }
   const dt = Math.min(.05, (now - last) / 1000); last = now; frame = 0
   power += dt
   while (power >= SCAN) {
@@ -353,13 +362,15 @@ function tick(now) {
   const moved = controls.update()
   if (now - shown > 90) { shown = now; report(); plot(); show() }
 
-  if (mesh) {
+  if (still) { /* the sharp picture is already there */ } else if (mesh) {
     ground.visible = glass.visible = blur.visible = false; scene.overrideMaterial = clay; renderer.render(scene, camera); renderer.autoClear = false
     scene.overrideMaterial = lines; renderer.render(scene, camera)
     ground.visible = view !== 'open'; glass.visible = blur.visible = renderer.autoClear = true; scene.overrideMaterial = null
   } else renderer.render(scene, camera)
-  const busy = flight || moved || opening || pull !== pullTo || (wind.visible && swing !== swingTo) || taps.size || plant.rpm || plant.plc.running || plant.amps || Object.values(plant.contact).some(c => c % 1) || plant.heat > 0 || plant.time - stepSince < .5
-  if (busy) { if (visible) frame = requestAnimationFrame(tick) } else if (shown !== now) { report(); plot(); show(); shown = now; frame = requestAnimationFrame(tick) }
+  moving = flight || moved || opening || pull !== pullTo || (wind.visible && swing !== swingTo) || taps.size || speed > .5 || plant.plc.running || plant.amps || Object.values(plant.contact).some(c => c % 1) || plant.time - stepSince < .5
+  const busy = moving || plant.heat > 0 // the relay cools down unseen
+  if (!moving && !still && fine < 1 && !mesh) { resolution(1); renderer.render(scene, camera) }
+  if (busy) { rested = false; if (visible) frame ||= requestAnimationFrame(tick) } else if (!rested) { rested = moving = true; report(); plot(); show(); frame ||= requestAnimationFrame(tick) } // one last picture, then nothing until something happens
 }
 
 // ---------------------------------------------------------------- the tests
@@ -397,7 +408,7 @@ wake()
 root.classList.add('is-ready')
 
 // the motor starts by itself the first time someone sees it, and stops again; any touch of the controls ends the show
-if (!calm.matches) {
+if (!calm.matches && !weak) {
   let mine = true, waits = []
   const end = () => { mine = false; waits.forEach(clearTimeout) }
   for (const kind of ['pointerdown', 'keydown', 'change']) root.addEventListener(kind, end, { once: true })
