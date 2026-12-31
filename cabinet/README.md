@@ -15,6 +15,7 @@ Interlocks, emergency stop and overload relay also act on the contactor coils di
 | `logic.js` | controller, contactors, motor and the tests, without any graphics |
 | `view.js` | draws the model with three.js and connects the buttons |
 | `model.py` | builds the whole model in Blender, in millimetres |
+| `textures.py` | makes the surfaces (powder coat, cast metal, zinc, birch) and prints all labels on one sheet |
 | `test.mjs` | runs the tests, then breaks the program in five ways and checks that the tests notice |
 | `trace.mjs` | writes the numbers the Unity test compares itself with |
 | `unity-project/` | the same model in Unity 6, controller and motor in C#, with edit mode tests |
@@ -24,11 +25,20 @@ Interlocks, emergency stop and overload relay also act on the contactor coils di
 
 ```bash
 node cabinet/test.mjs
+python cabinet/textures.py
 blender -b --factory-startup -P cabinet/model.py -- some/folder
-npx gltfpack -i some/folder/cabinet.glb -o cabinet/cabinet.glb -cc -kn -km -vpf -vc 8 -vn 10
+npx gltfpack -i some/folder/cabinet.glb -o cabinet/cabinet.glb -cc -kn -km -ke -kv -vpf -vtf -vt 10 -vc 6 -vn 8
 ```
 
 Copy `cabinet.fbx` and `materials.json` from the same folder to `unity-project/Assets/Model/` after a change to the model. In Unity, run the tests in the Test Runner. `Build.Web` in `Assets/Editor/Build.cs` creates the scene and the web build.
+
+`textures.py` also writes PNG copies for Unity. It needs numpy, Pillow and the font Bahnschrift, which comes with Windows.
+
+## The model
+
+The contactors follow the drawing in the [Siemens 3RT2016 data sheet](https://shop.eu.oilon.com/wp-content/uploads/sites/3/2025/10/36323242-3rt20161ap01_datasheet_en.pdf): 45 x 58 x 73 mm, ten screw terminals, coil for 230 V. The motor has the frame size of the one below, 112 M: the shaft is 112 mm above the feet, 28 mm thick and 60 mm long. The other devices have usual sizes but are my own design, and nothing carries a brand name.
+
+Wire colours: brown, black and grey for the three phases, red for 230 V control, dark blue for 24 V, light blue for neutral, green and yellow for earth. The wires show how a cabinet is laid out. They are not a complete circuit diagram.
 
 ## How the motor is calculated
 

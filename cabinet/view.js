@@ -1,8 +1,8 @@
 // The 3D cabinet on the page: draws what logic.js calculates. Loaded by index.html when the section comes near.
 import {
-  Box3, CanvasTexture, CircleGeometry, Color, DirectionalLight, GLTFLoader, Mesh, MeshBasicMaterial, MeshStandardMaterial, MeshoptDecoder,
-  NeutralToneMapping, OrbitControls, PCFShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, RingGeometry,
-  RoomEnvironment, SRGBColorSpace, Scene, Vector2, Vector3, WebGLRenderer,
+  BackSide, Box3, BoxGeometry, CanvasTexture, Color, DirectionalLight, GLTFLoader, Mesh, MeshBasicMaterial, MeshStandardMaterial, MeshoptDecoder,
+  NeutralToneMapping, OrbitControls, PCFShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, Raycaster, RepeatWrapping, RingGeometry,
+  SRGBColorSpace, Scene, TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from './three.js'
 import { Controller, MISTAKES, Plant, RATED, SCAN, TESTS, runTest } from './logic.js'
 
@@ -19,20 +19,40 @@ renderer.shadowMap.enabled = true
 renderer.shadowMap.type = PCFShadowMap
 renderer.shadowMap.autoUpdate = false
 const scene = new Scene(), camera = new PerspectiveCamera(28, 1, .05, 20)
-const room = new RoomEnvironment()
-scene.environment = new PMREMGenerator(renderer).fromScene(room, .03).texture
+// a photo studio around it, only seen in reflections: a big soft light above, two strips at the sides, a bright wall behind the camera
+const studio = new Scene(), panel = (level, w, h, d, x, y, z) => { const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(level, level, level) })); m.position.set(x, y, z); studio.add(m) }
+studio.add(new Mesh(new BoxGeometry(20, 12, 20), new MeshBasicMaterial({ color: 0xb4b3ae, side: BackSide })))
+panel(9, 7, .1, 5, 0, 5.8, 2); panel(7, .1, 6, 1.6, -9.6, 1.5, 3); panel(5, .1, 6, 1.2, 9.6, 1.5, 4); panel(2.4, 12, 3.4, .1, 0, 1, 9.8); panel(.6, 20, .1, 20, 0, -5.8, 0)
+scene.environment = new PMREMGenerator(renderer).fromScene(studio, .02).texture
 const sun = new DirectionalLight(0xfff3e2, 1.9)
-sun.position.set(-1.5, 2.6, 2.4); sun.target.position.set(0, .35, 0); sun.castShadow = true
+sun.position.set(1.1, 2.7, 2.6); sun.target.position.set(0, .35, 0); sun.castShadow = true
 Object.assign(sun.shadow.camera, { left: -1.1, right: 1.1, top: 1, bottom: -1, near: .5, far: 6 })
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 3; sun.shadow.normalBias = .004
 const inside = new PointLight(0xffe2b0, 0, 1.6, 1.6)
 inside.position.set(-.33, .82, .16)
 scene.add(sun, sun.target, inside)
 
-const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('cabinet.glb', import.meta.url).href)
+const surface = {}, loader = new TextureLoader(), sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+const phone = Math.min(window.screen.width, window.screen.height) < 700, reliefs = phone ? [] : ['plastic', 'coat', 'cast', 'brushed'] // too fine to see on a phone, and slow there
+const [gltf] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('cabinet.glb', import.meta.url).href),
+  ...[...reliefs, 'wear', 'zinc', 'wood', 'labels'].map(async name => {
+    const t = surface[name] = await loader.loadAsync(new URL(`textures/${name}.webp`, import.meta.url).href)
+    t.anisotropy = sharp; t.flipY = false; if (name !== 'labels') t.wrapS = t.wrapT = RepeatWrapping
+  })])
 const model = gltf.scene, part = name => model.getObjectByName(name), meshes = o => { const all = []; o.traverse(m => m.isMesh && all.push(m)); return all }
 let triangles = 0
-for (const m of meshes(model)) { m.castShadow = m.receiveShadow = true; triangles += (m.geometry.index ?? m.geometry.attributes.position).count / 3 }
+// what lies on which surface: [relief, how deep, pictures per 100 mm]
+const RELIEF = { plastic: ['plastic', .5, 4], coat: ['coat', .22, 2.6], cast: ['cast', .55, 2.2], brushed: ['brushed', .4, 1.7], zinc: ['brushed', .12, 1.2] }
+const again = (t, k) => { t = t.clone(); t.repeat.set(k, k); return t }, worn = again(surface.wear, .45)
+for (const m of new Set(meshes(model).map(m => m.material))) {
+  const skin = m.userData.skin, relief = RELIEF[skin]
+  if (skin && skin !== 'labels') m.roughnessMap = worn
+  if (relief && !phone) { m.normalMap = again(surface[relief[0]], relief[2]); m.normalScale = new Vector2(relief[1], relief[1]) }
+  if (skin === 'zinc') { m.map = again(surface.zinc, 1); m.map.colorSpace = SRGBColorSpace; m.roughnessMap = m.map }
+  if (skin === 'wood') { m.map = again(surface.wood, .2); m.map.repeat.y = .4; m.map.colorSpace = SRGBColorSpace }
+  if (skin === 'labels') { surface.labels.colorSpace = SRGBColorSpace; Object.assign(m, { map: surface.labels, side: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }) }
+}
+for (const m of meshes(model)) { m.receiveShadow = true; m.castShadow = m.material.name !== 'print'; triangles += (m.geometry.index ?? m.geometry.attributes.position).count / 3 }
 scene.add(model)
 $('triangles').textContent = triangles.toLocaleString('en'); $('triangles-de').textContent = triangles.toLocaleString('de')
 
@@ -49,8 +69,8 @@ for (const k of ['left', 'right']) for (const m of meshes(caps[k])) if (m.materi
 const rotor = part('Rotor')
 
 // a turning wheel would flicker at 60 pictures a second, so it blurs into a disc
-const blur = new Mesh(new RingGeometry(.022, .066, 48), new MeshBasicMaterial({ color: 0x9c4a36, transparent: true, opacity: 0, side: 2, depthWrite: false }))
-blur.rotation.y = Math.PI / 2; blur.position.x = .04
+const blur = new Mesh(new RingGeometry(.03, .094, 64), new MeshBasicMaterial({ color: 0xb9bdbf, transparent: true, opacity: 0, side: 2, depthWrite: false }))
+blur.rotation.y = Math.PI / 2; blur.position.x = .046
 rotor.parent.add(blur); blur.position.add(rotor.position)
 
 // screen of the controller
@@ -100,8 +120,8 @@ const controls = new OrbitControls(camera, canvas)
 Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: .09, minPolarAngle: .5, maxPolarAngle: 1.62, rotateSpeed: .7 })
 canvas.style.touchAction = 'pan-y'
 const VIEWS = { // what has to fit into the picture: middle, direction, width, height
-  all: [[0, .43, .02], [.1, .2, 1], 1.52, 1.26], contactors: [[-.355, .575, -.02], [.12, .1, 1], .58, .56],
-  motor: [[.31, .16, .1], [.5, .42, 1], .7, .6], open: [[0, .09, .078], [1, .3, .55], .36, .235], wind: [[0, .137, .01], [.34, .16, 1], .43, .35],
+  all: [[0, .43, .02], [.1, .2, 1], 1.52, 1.26], contactors: [[-.345, .572, -.02], [.12, .1, 1], .53, .46],
+  motor: [[.31, .16, .1], [.5, .42, 1], .7, .6], open: [[0, .097, .076], [1, .3, .55], .37, .19], wind: [[0, .137, .01], [.34, .16, 1], .43, .35],
 }
 let view = 'all', flight = null
 function goal(name) {
@@ -109,6 +129,7 @@ function goal(name) {
   const tall = camera.aspect < 1 && name === 'all'
   const distance = Math.max(h / 2 / half, (tall ? w * .93 : w) / 2 / half / camera.aspect)
   const target = new Vector3(...middle)
+  if (name === 'all' && camera.aspect > 1.2) target.x -= .13 // room for the open door
   return { target, position: new Vector3(...direction).normalize().multiplyScalar(distance).add(target) }
 }
 function fly(name, now = false) {
@@ -118,7 +139,7 @@ function fly(name, now = false) {
   root.classList.toggle('is-open', name === 'open')
   const to = goal(name)
   if (changed) {
-    bodies.forEach(o => { o.visible = !inner }); open.visible = inner === 'open'; wind.visible = inner === 'wind'; ground.scale.setScalar(inner ? .3 : 1); ground.position.y = inner ? .02 : -.056
+    bodies.forEach(o => { o.visible = !inner }); open.visible = inner === 'open'; wind.visible = inner === 'wind'; ground.visible = inner !== 'open'; ground.scale.setScalar(inner ? .3 : 1); ground.position.y = inner ? .02 : -.056
     renderer.shadowMap.needsUpdate = true; light()
   }
   controls.minAzimuthAngle = name === 'open' ? -Infinity : -1.25; controls.maxAzimuthAngle = name === 'open' ? Infinity : 1.25
@@ -335,7 +356,7 @@ function tick(now) {
   if (mesh) {
     ground.visible = glass.visible = blur.visible = false; scene.overrideMaterial = clay; renderer.render(scene, camera); renderer.autoClear = false
     scene.overrideMaterial = lines; renderer.render(scene, camera)
-    ground.visible = glass.visible = blur.visible = renderer.autoClear = true; scene.overrideMaterial = null
+    ground.visible = view !== 'open'; glass.visible = blur.visible = renderer.autoClear = true; scene.overrideMaterial = null
   } else renderer.render(scene, camera)
   const busy = flight || moved || opening || pull !== pullTo || (wind.visible && swing !== swingTo) || taps.size || plant.rpm || plant.plc.running || plant.amps || Object.values(plant.contact).some(c => c % 1) || plant.heat > 0 || plant.time - stepSince < .5
   if (busy) { if (visible) frame = requestAnimationFrame(tick) } else if (shown !== now) { report(); plot(); show(); shown = now; frame = requestAnimationFrame(tick) }

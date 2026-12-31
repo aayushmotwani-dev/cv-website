@@ -15,7 +15,7 @@ public class Cabinet : MonoBehaviour
     readonly Dictionary<string, Vector3> home = new Dictionary<string, Vector3>();
     readonly Dictionary<string, float> held = new Dictionary<string, float>();
     float clock, yaw = 6, pitch = 11, distance = 2.6f, report;
-    Vector3 middle = new Vector3(0, .43f, 0), wantMiddle = new Vector3(0, .43f, 0);
+    Vector3 middle = new Vector3(.13f, .43f, 0), wantMiddle = new Vector3(.13f, .43f, 0);
     float wantDistance = 2.6f, wantYaw = 6, wantPitch = 11;
     Vector3 mouse;
     bool dragging;
@@ -54,7 +54,7 @@ public class Cabinet : MonoBehaviour
         {
             "contactors" => (new Vector3(.355f, .565f, 0), 1.15f, 7f, 5f),
             "motor" => (new Vector3(-.31f, .16f, .1f), 1.35f, 27f, 20f),
-            _ => (new Vector3(0, .43f, 0), 2.6f, 6f, 11f),
+            _ => (new Vector3(.13f, .43f, 0), 2.6f, 6f, 11f),
         };
         if (view.aspect < 1.3f) wantDistance *= where == "all" || where == "" ? 1.3f / view.aspect : 1.1f;
     }

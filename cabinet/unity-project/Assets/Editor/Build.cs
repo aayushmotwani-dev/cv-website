@@ -9,7 +9,7 @@ public static class Build
 {
     const string Scene = "Assets/Cabinet.unity", Fbx = "Assets/Model/cabinet.fbx", Folder = "Assets/Model/Materials";
 
-    [System.Serializable] class Paint { public string name, colour; public float rough, metal; }
+    [System.Serializable] class Paint { public string name, colour, skin; public float rough, metal; }
     [System.Serializable] class Paints { public Paint[] all; }
 
     static Material Make(string name, Color colour, float smooth, float metal, Color glow = default)
@@ -22,6 +22,34 @@ public static class Build
         return m;
     }
 
+    /// <summary>The same surfaces and depths as in view.js.</summary>
+    static void Dress(Material m, string skin)
+    {
+        if (string.IsNullOrEmpty(skin)) return;
+        m.SetTexture("_Worn", Picture("wear")); m.SetTextureScale("_Worn", Vector2.one * .45f);
+        var (relief, deep, repeat) = skin switch
+        {
+            "plastic" => ("plastic", .5f, 4f), "coat" => ("coat", .22f, 2.6f), "cast" => ("cast", .55f, 2.2f),
+            "brushed" => ("brushed", .4f, 1.7f), "zinc" => ("brushed", .12f, 1.2f), _ => (null, 0, 0),
+        };
+        if (relief != null) { m.SetTexture("_Relief", Picture(relief)); m.SetFloat("_Deep", deep); m.SetTextureScale("_Relief", Vector2.one * repeat); }
+        if (skin == "zinc") { m.SetTexture("_MainTex", Picture("zinc")); m.SetTexture("_Worn", Picture("zinc")); m.SetTextureScale("_Worn", Vector2.one); }
+        if (skin == "wood") { m.SetTexture("_MainTex", Picture("wood")); m.SetTextureScale("_MainTex", new Vector2(.2f, .4f)); }
+        if (skin == "labels") { m.shader = Shader.Find("Cabinet/Print"); m.SetTexture("_MainTex", Picture("labels")); }
+    }
+
+    static Texture2D Picture(string name)
+    {
+        string path = $"Assets/Model/Textures/{name}.png";
+        var i = (TextureImporter)AssetImporter.GetAtPath(path);
+        bool relief = name is "plastic" or "coat" or "cast" or "brushed", sheet = name == "labels";
+        i.textureType = relief ? TextureImporterType.NormalMap : TextureImporterType.Default;
+        i.sRGBTexture = !relief && name != "wear"; i.alphaIsTransparency = sheet; i.wrapMode = sheet ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+        i.anisoLevel = 8; i.maxTextureSize = sheet ? 2048 : name == "wood" ? 1024 : 256;
+        i.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+    }
+
     [MenuItem("Cabinet/Create scene")]
     public static void CreateScene()
     {
@@ -30,12 +58,14 @@ public static class Build
         var importer = (ModelImporter)AssetImporter.GetAtPath(Fbx);
         importer.importAnimation = importer.importCameras = importer.importLights = false;
         importer.animationType = ModelImporterAnimationType.None;
-        importer.importNormals = ModelImporterNormals.Import; importer.importTangents = ModelImporterTangents.None;
+        importer.importNormals = ModelImporterNormals.Import; importer.importTangents = ModelImporterTangents.CalculateMikk;
         importer.meshCompression = ModelImporterMeshCompression.Medium;
         foreach (var p in JsonUtility.FromJson<Paints>(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Model/materials.json").text).all)
         {
             ColorUtility.TryParseHtmlString(p.colour, out var colour);
-            importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), p.name), Make(p.name, colour, 1 - p.rough, p.metal));
+            var m = Make(p.name, colour, 1 - p.rough, p.metal);
+            Dress(m, p.skin);
+            importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), p.name), m);
         }
         importer.SaveAndReimport();
 
@@ -53,7 +83,7 @@ public static class Build
         c.view.clearFlags = CameraClearFlags.SolidColor; c.view.fieldOfView = 28; c.view.nearClipPlane = .05f; c.view.farClipPlane = 12; c.view.allowHDR = false;
         c.sun = new GameObject("Sun").AddComponent<Light>();
         c.sun.type = LightType.Directional; c.sun.shadows = LightShadows.Soft; c.sun.shadowStrength = .5f; c.sun.shadowBias = .01f; c.sun.shadowNormalBias = .2f;
-        c.sun.transform.rotation = Quaternion.LookRotation(new Vector3(-1.3f, -1.7f, -2.8f));
+        c.sun.transform.rotation = Quaternion.LookRotation(new Vector3(1.1f, -2.7f, -2.6f));
         c.inside = new GameObject("Lamp in the cabinet").AddComponent<Light>();
         c.inside.type = LightType.Point; c.inside.range = 1.1f; c.inside.color = new Color(1, .87f, .66f); c.inside.renderMode = LightRenderMode.ForceVertex;
         c.inside.transform.position = new Vector3(.33f, .8f, .14f);

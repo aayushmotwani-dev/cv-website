@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: alu
+    second: {fileID: 2100000, guid: cb9df690c9ec75644be2c872c7b45b37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: black
     second: {fileID: 2100000, guid: 1fe92834833e26342b9238159f5f3826, type: 2}
   - first:
@@ -52,6 +57,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: duct_dark
+    second: {fileID: 2100000, guid: 93d3f0c091a966e4eb404670a79f459e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: earth
     second: {fileID: 2100000, guid: e43788fca5ae2644da7ecc5f4000c5af, type: 2}
   - first:
@@ -82,6 +92,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: lamp_on
+    second: {fileID: 2100000, guid: a7205d59cba971d4e89685e392850694, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lens
+    second: {fileID: 2100000, guid: e9ceb8ba6a6f5a142b3703088db4f68a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: motor
     second: {fileID: 2100000, guid: 7efb7a006bb981a428e7aea6cab8eb7d, type: 2}
   - first:
@@ -109,6 +129,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: ply_b
     second: {fileID: 2100000, guid: d3f07c5c264dcf949a6a66341a5bbb26, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: print
+    second: {fileID: 2100000, guid: 3d741a3aed34e8d4faaf0726abd11d61, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -167,8 +192,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: wood
+    second: {fileID: 2100000, guid: 26c13aeea9c8afb4d84aa6ca3345c16a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: yellow
     second: {fileID: 2100000, guid: 4e0688b1c87ea7d4296d6eeb5850e953, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: zinc
+    second: {fileID: 2100000, guid: 23f45626b2cea9c4e9f43d973239c177, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -241,7 +276,7 @@ ModelImporter:
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
-    tangentImportMode: 2
+    tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
