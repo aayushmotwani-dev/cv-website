@@ -12,6 +12,18 @@ My German and English portfolio brings together PLC programming, energy systems,
 - Paper, Ink and 8-bit themes share the same content and navigation.
 - The mobile layout includes touch controls, a navigation overlay and optional music.
 
+## The landscapes
+
+![Miniature landscape with a railway bridge, a village, a power line and a solar field](img/valley.webp)
+
+The railway valley at the top and the wind farm at the bottom are built and rendered in Blender by a [Python script](scenery/scenery.py). The page only moves the train and turns the rotors, so they cost almost no computing time.
+
+## The control cabinet
+
+[![Control cabinet with a PLC, contactors and wiring next to a motor and an operator station](img/cabinet.webp)](https://aayushmotwani.vercel.app/#cabinet)
+
+The star-delta starter from my Bachelor's runs on the page, with a cabinet modelled in Blender. Visitors can start the motor, make a contactor stick and run the tests against a program with a mistake in it. The same model also runs in Unity, where a test compares the C# version with the one on the page. It is a simulation, no real PLC is connected. [How it is built](cabinet/README.md)
+
 ## Tech Stack
 
 - **HTML5**: Semantic structure and accessibility.
@@ -22,6 +34,8 @@ My German and English portfolio brings together PLC programming, energy systems,
 ## Project Structure
 
 - `index.html`: The core file containing all structure, inline styles, and logic.
+- `scenery/`: Blender script for the two miniature landscapes, by day and by night.
+- `cabinet/`: The 3D control cabinet: Blender script, model, program, tests and the Unity project.
 - `img/`: Project screenshots (WebP), taken from the project repositories.
 - `bgm.mp3`: Background music track.
 - `vercel.json`: Security headers (CSP, HSTS, X-Frame-Options and others).

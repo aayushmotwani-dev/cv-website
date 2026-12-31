@@ -2744,22 +2744,13 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
 .valley {display:none}
 @media screen {
  html:not(.theme-8bit) .valley{
-  --distant:#eee5d9;--hill:#d9dfd0;--trees:#94aa9a;--roof:#6c8378;
-  --bridge:#455c55;--line:#485551;--train:#ae442b;--carriage:#fff7e2;--glass:#303e41;
-  --sunset:#eda278;--window:#f7e5b3;
   display:block;position:relative;overflow:hidden;isolation:isolate;
-  aspect-ratio:1200/116;min-height:84px;margin:12px 0 0;width:100%;
-  --length:clamp(112px,16%,184px);
+  aspect-ratio:1200/160;min-height:112px;margin:12px 0 0;width:100%;
  }
- html.dark-theme:not(.theme-8bit) .valley{
-  --distant:#343c40;--hill:#435454;--trees:#293d3c;--roof:#748680;
-  --bridge:#84958c;--line:#a9b5b0;--train:#e37653;--carriage:#e5ddcb;--glass:#48443a;
-  --sunset:#ffe5a7;--window:#ffda8b;
- }
- .valley .scenery{display:block;position:absolute;inset:0;width:100%;height:100%}
- .valley .moon-cut,.valley .stars{display:none}
- .dark-theme .valley :is(.moon-cut,.stars){display:block}
- .valley .express{position:absolute;display:block;width:var(--length);height:auto;left:0;bottom:19.83%;transform:translateX(-50%);will-change:transform}
+ .valley .scenery{display:block;position:absolute;inset:0;background:url(img/valley.webp) center bottom/cover}
+ .dark-theme .valley .scenery{background-image:url(img/valley-night.webp)}
+ .valley .express{position:absolute;display:block;height:31.25%;aspect-ratio:4.2;left:0;bottom:14.6%;transform:translateX(-50%);will-change:transform;background:url(img/train.webp) center/100% 100%}
+ .dark-theme .valley .express{background-image:url(img/train-night.webp)}
  .valley .route{position:absolute;inset:0;transform:translateX(48%)}
  html:not(.theme-8bit) .valley + .grid-horizon + .work-head{margin-top:0;border-top:0}
  .rail-stop{display:none}
@@ -2782,6 +2773,9 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
  --sea:#b6cfc9;--mist:#e4e6d9;--cliff:#385752;--harbour:#718c84;--beacon:#efae76;--tower-red:#b04a31}
 .dark-theme .coast {--sea:#354e54;--mist:#293837;--cliff:#91ada4;--harbour:#638885;--beacon:#ffdb91;--tower-red:#d36b51}
 .coast svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+html:not(.theme-8bit) .coast{aspect-ratio:1200/172;min-height:120px;background:url(img/coast.webp) center bottom/cover}
+html.dark-theme:not(.theme-8bit) .coast{background-image:url(img/coast-night.webp)}
+html:not(.theme-8bit) .coast-flat,.theme-8bit .coast-3d{display:none!important}
 .coast-night,.wind-stop {display:none}
 .dark-theme .coast-night{display:inline}
 .theme-8bit .coast{--sea:var(--ridge);--mist:var(--far);--cliff:var(--steel);--harbour:var(--town);--beacon:var(--sun)}
@@ -2796,7 +2790,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
  .wind-stop::before{content:"";box-sizing:border-box;width:9px;height:11px;border-inline:3px solid currentColor}
  .wind-stop[aria-pressed=true]::before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
  .coast:hover .wind-stop,.coast .wind-stop:is(:focus-visible,[aria-pressed=true]){opacity:1;outline-offset:-3px}
- .wind-stop[aria-pressed=true] + svg .wind-rotor{animation-play-state:paused}
+ .wind-stop[aria-pressed=true] ~ svg .wind-rotor{animation-play-state:paused}
  @media(hover:none){.coast .wind-stop{opacity:1}}
 }
 @media screen{#contact{padding-bottom:0}}
@@ -2811,6 +2805,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
   }
   
 </script>
+<link rel="stylesheet" href="cabinet/cabinet.css">
 </head>
 <body>
 
@@ -2937,54 +2932,10 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </div>
       </div>
       <div class="valley">
-        <svg class="scenery" viewBox="0 0 1200 116" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-          <defs>
-            <g id="fir-grove" fill="var(--trees)"><path d="M0 0l5-15L10 0H8l4 7H-2L2 0ZM11 5l7-29 7 29h-3l4 6H9l5-6ZM24 8l6-18 6 18Z"/></g>
-            <g id="valley-tower" stroke="var(--line)" stroke-width="1.25" fill="none" stroke-linejoin="round"><path d="M-15 76L0 0L15 76M-14 71L10 52L-6 34L4 20L-2 10M14 71L-10 52L6 34L-4 20L2 10M-18 23H18L0 16ZM-13 12H13L0 6Z"/><path stroke-width="2.2" d="M-17 23v4m34-4v4m-29-15v4m24-4v4"/></g>
-            <pattern id="stone-arches" width="48" height="24" patternUnits="userSpaceOnUse" y="94">
-              <path d="M0 0H48V24H44V22C44 -1 4 -1 4 22V24H0Z" fill="var(--bridge)"/>
-              <path d="M2 23C2 -3 46 -3 46 23" fill="none" stroke="var(--paper)" stroke-opacity=".5" stroke-width=".9"/>
-            </pattern>
-          </defs>
-          <circle cx="756" cy="37" r="22" fill="var(--sunset)"/>
-          <circle class="moon-cut" cx="747" cy="28" r="20" fill="var(--paper)"/>
-          <path class="stars" stroke="var(--window)" d="M102 22h5m-2.5-2.5v5M284 11h3M440 30h5m-2.5-2.5v5M667 9h4m-2-2v4M843 30h3m-1.5-2v4M935 7h3m-1.5-2v4M1097 23h3"/>
-          <g fill="none" stroke="var(--roof)" stroke-linecap="round" stroke-width="1.4">
-            <path d="M336 30q6-1 10 5 3-6 10-6m-43 13q4-1 7 3 2-4 7-4M539 21q5 0 8 4 3-5 8-5"/>
-          </g>
-          <path fill="var(--distant)" d="M0 65Q83 8 165 49T349 59Q423 22 502 52T664 62Q739 31 828 54T976 51Q1098 8 1200 62V116H0Z"/>
-          <path fill="var(--hill)" d="M0 57Q59 33 155 68T342 73Q418 40 511 72T699 79Q787 44 906 68T1084 62Q1157 39 1200 51V116H0Z"/>
-          <g fill="var(--roof)">
-            <path d="M415 94V77l12-9 12 9v-6l12-9 12 9v-9h5l5-33 5 33h6v10l13-8 12 8v22Z"/>
-            <path d="M636 94V62h8l10-25 10 25h8v9l9-7 11 7v23ZM911 94V62l23 13V62l24 13V45h7v30h8V36h7v39h25v19Z"/>
-            <path d="M232 94V68l12-9 12 9v7l14-10 16 10v19ZM790 94V68l16-10 15 10v26Z"/>
-          </g>
-          <path fill="none" stroke="var(--window)" stroke-width="5" stroke-dasharray="3 6" d="M423 80h80M645 76h46M917 80h77M241 81h38M798 75h17"/>
-          <g fill="none" stroke="var(--line)" stroke-opacity=".72" stroke-width="1.15">
-            <path d="M-90 30Q17 64 126 34M152 34Q247 74 352 39M378 39Q475 70 576 23M602 23Q706 66 844 35M870 35Q967 67 1060 29M1086 29Q1172 54 1300 26"/>
-            <path d="M-90 41Q17 75 121 45M157 45Q247 85 347 50M383 50Q475 81 571 34M607 34Q706 77 839 46M875 46Q967 78 1055 40M1091 40Q1172 65 1300 37"/>
-          </g>
-          <use href="#valley-tower" x="139" y="18"/><use href="#valley-tower" x="365" y="23"/><use href="#valley-tower" x="589" y="7"/><use href="#valley-tower" x="857" y="19"/><use href="#valley-tower" x="1073" y="13"/>
-          <path fill="var(--trees)" d="M0 67Q82 59 210 86T472 87Q510 76 569 83T741 81Q830 70 940 89T1122 72L1200 61V97H0Z"/>
-          <use href="#fir-grove" x="0" y="82"/><use href="#fir-grove" x="26" y="75"/><use href="#fir-grove" x="52" y="78"/><use href="#fir-grove" x="95" y="81"/><use href="#fir-grove" x="160" y="74"/><use href="#fir-grove" x="185" y="77"/><use href="#fir-grove" x="284" y="80"/><use href="#fir-grove" x="306" y="73"/><use href="#fir-grove" x="387" y="76"/><use href="#fir-grove" x="509" y="79"/><use href="#fir-grove" x="536" y="82"/><use href="#fir-grove" x="604" y="75"/><use href="#fir-grove" x="701" y="78"/><use href="#fir-grove" x="721" y="81"/><use href="#fir-grove" x="763" y="74"/><use href="#fir-grove" x="819" y="77"/><use href="#fir-grove" x="880" y="80"/><use href="#fir-grove" x="995" y="73"/><use href="#fir-grove" x="1024" y="76"/><use href="#fir-grove" x="1096" y="79"/><use href="#fir-grove" x="1121" y="82"/><use href="#fir-grove" x="1151" y="75"/><use href="#fir-grove" x="1175" y="78"/>
-          <rect y="94" width="1200" height="22" fill="url(#stone-arches)"/>
-          <path d="M0 94H1200" stroke="var(--bridge)" stroke-width="3"/>
-        </svg>
+        <span class="scenery"></span>
         <button type="button" class="rail-stop" aria-label="Pause train" aria-pressed="false"></button>
         <div class="route" aria-hidden="true">
-          <svg class="express" viewBox="0 0 186 26" focusable="false">
-            <g stroke="var(--line)" stroke-width="1.25" fill="none"><path d="M104 9l8-5-7-3h10M69 9l-8-5 7-3h-9"/></g>
-            <path fill="#343738" d="M9 18H177V24H9Z"/>
-            <path fill="var(--carriage)" stroke="var(--bridge)" d="M2 20Q4 14 16 8Q18 7 23 7H164Q170 7 182 17L185 20Q185 23 179 23H7Q0 23 2 20Z"/>
-            <path fill="var(--train)" d="M2 19H184L185 21L180 23H6L2 22ZM14 9L20 7H166L171 9Z"/>
-            <path fill="var(--glass)" d="M5 16L14 10H20L16 16ZM165 10H172L180 16H169Z"/>
-            <path stroke="var(--glass)" stroke-width="6" stroke-dasharray="7 2" d="M24 13H55M68 13H117M130 13H161"/>
-            <path class="stars" stroke="var(--window)" stroke-width="4" stroke-dasharray="6 3" d="M24 13H55M68 13H117M130 13H161"/>
-            <path stroke="var(--train)" stroke-width="6" d="M57 9V22M127 9V22"/>
-            <path stroke="#343738" stroke-width="2.5" d="M62 7V23M122 7V23"/>
-            <path stroke="#fbf8cb" stroke-width="2" d="M181 19h3"/>
-            <g fill="#282d2e"><circle cx="13" cy="23.5" r="2.5"/><circle cx="19" cy="23.5" r="2.5"/><circle cx="49" cy="23.5" r="2.5"/><circle cx="55" cy="23.5" r="2.5"/><circle cx="72" cy="23.5" r="2.5"/><circle cx="78" cy="23.5" r="2.5"/><circle cx="108" cy="23.5" r="2.5"/><circle cx="114" cy="23.5" r="2.5"/><circle cx="131" cy="23.5" r="2.5"/><circle cx="137" cy="23.5" r="2.5"/><circle cx="167" cy="23.5" r="2.5"/><circle cx="173" cy="23.5" r="2.5"/></g>
-          </svg>
+          <span class="express"></span>
         </div>
       </div>
       <div class="grid-horizon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 50" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -3013,6 +2964,97 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
           <p><span lang="en">Follow an LED module through testing and see how the PLC keeps faulty parts out of the next cycle.</span><span lang="de">Den Prüfablauf eines LED-Moduls verfolgen und sehen, wie die SPS den nächsten Prüfzyklus bis zur Ablage eines fehlerhaften Moduls sperrt.</span></p>
           <div class="work-links"><a href="#feat-2"><span lang="en">Project details</span><span lang="de">Projektdetails</span> ↓</a><a href="https://aayushmotwani-dev.github.io/Lichttest-S7/web/" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
         </article>
+      </div>
+    </section>
+
+    <section id="cabinet" aria-labelledby="cab-title">
+      <div class="cab-head">
+        <h2 id="cab-title"><span lang="en">A motor starter you can run</span><span lang="de">Ein Motorstarter zum Ausprobieren</span></h2>
+        <p><span lang="en">In my Bachelor’s I programmed a star-delta starter. This is the same step sequence, now with a cabinet I modelled in Blender. Start the motor, break something, then let the tests check the program.</span><span lang="de">Im Bachelor habe ich einen Stern-Dreieck-Anlauf programmiert. Hier läuft dieselbe Schrittkette, jetzt mit einem Schaltschrank, den ich in Blender modelliert habe. Motor starten, etwas kaputt machen und dann das Programm testen lassen.</span></p>
+      </div>
+      <div class="cab-view">
+        <div class="cab-views" role="group" aria-label="View">
+          <button type="button" data-cab="view" value="all" aria-pressed="true"><span lang="en">Overview</span><span lang="de">Übersicht</span></button>
+          <button type="button" data-cab="view" value="contactors" aria-pressed="false"><span lang="en">Contactors</span><span lang="de">Schütze</span></button>
+          <button type="button" data-cab="view" value="motor" aria-pressed="false">Motor</button>
+          <button type="button" data-cab="view" value="wind" aria-pressed="false"><span lang="en">Star and delta</span><span lang="de">Stern und Dreieck</span></button>
+          <button type="button" data-cab="view" value="open" aria-pressed="false"><span lang="en">Inside a contactor</span><span lang="de">Schütz von innen</span></button>
+        </div>
+      <div class="cab-stage">
+        <img src="img/cabinet.webp" width="1600" height="940" alt="Open control cabinet with a PLC, four contactors and wiring, next to a green electric motor and a yellow operator station" loading="lazy" decoding="async">
+        <canvas aria-label="3D model of the control cabinet, drag to turn it" role="img"></canvas>
+        <div class="cab-tools">
+          <button type="button" data-cab="mesh" aria-pressed="false"><span lang="en">Mesh</span><span lang="de">Netz</span></button>
+          <button type="button" data-cab="sound" aria-pressed="false"><span lang="en">Sound</span><span lang="de">Ton</span></button>
+          <button type="button" data-cab="home"><span lang="en">Centre</span><span lang="de">Zentrieren</span></button>
+        </div>
+        <div class="cab-tip" data-cab="tip" hidden></div>
+        <div class="cab-status" data-cab="status" role="status"><span lang="en">Ready. Press Left or Right.</span><span lang="de">Bereit. Links oder Rechts drücken.</span></div>
+      </div>
+      </div>
+
+      <div class="cab-panel">
+        <div>
+          <h3><span lang="en">Operate it</span><span lang="de">Bedienen</span></h3>
+          <div class="cab-press">
+            <button type="button" data-cab="press" value="left">◀ <span lang="en">Left</span><span lang="de">Links</span></button>
+            <button type="button" data-cab="press" value="stop"><span lang="en">Stop</span><span lang="de">Stopp</span></button>
+            <button type="button" data-cab="press" value="right"><span lang="en">Right</span><span lang="de">Rechts</span> ▶</button>
+            <button type="button" class="cab-estop" data-cab="press" value="estop" aria-pressed="false"><span lang="en">Emergency stop</span><span lang="de">Not-Halt</span></button>
+            <button type="button" data-cab="press" value="reset" disabled><span lang="en">Reset</span><span lang="de">Quittieren</span></button>
+          </div>
+          <label class="cab-field"><span lang="en">Time in star</span><span lang="de">Zeit im Stern</span> <output data-cab="timer-value">3.0 s</output><input type="range" data-cab="timer" min="1" max="6" step="0.5" value="3"></label>
+          <label class="cab-check"><input type="checkbox" data-cab="stuck"><span lang="en">Star contactor K4 sticks</span><span lang="de">Sternschütz K4 klebt</span></label>
+          <label class="cab-check"><input type="checkbox" data-cab="jam"><span lang="en">Motor is blocked</span><span lang="de">Motor ist blockiert</span></label>
+          <label class="cab-check"><input type="checkbox" data-cab="wired" checked><span lang="en">Hard-wired interlock</span><span lang="de">Verriegelung fest verdrahtet</span></label>
+        </div>
+        <div>
+          <h3><span lang="en">Step sequence</span><span lang="de">Schrittkette</span></h3>
+          <ol class="cab-steps">
+            <li><span data-step="S040">S040</span><i><span lang="en">ready</span><span lang="de">bereit</span></i></li>
+            <li><span data-step="S026">S026</span><span data-coil="K1">K1</span><span data-step="S027">S027</span><span data-coil="K2">K2</span></li>
+            <li><span data-step="Stern">Stern</span><span data-coil="K4">K4</span><i>TON</i></li>
+            <li><span data-step="Pause">Pause</span><i>50 ms</i></li>
+            <li><span data-step="dreieck">dreieck</span><span data-coil="K3">K3</span></li>
+            <li><span data-step="S034">S034</span><i><span lang="en">all off</span><span lang="de">alles aus</span></i></li>
+          </ol>
+        </div>
+        <div>
+          <h3><span lang="en">Motor current</span><span lang="de">Motorstrom</span></h3>
+          <div class="cab-read"><div><b data-cab="amps">0.0</b><span lang="en">ampere</span><span lang="de">Ampere</span></div><div><b data-cab="rpm">0</b><span lang="en">rpm</span><span lang="de">1/min</span></div></div>
+          <canvas class="cab-chart" data-cab="chart" role="img" aria-label="Motor current over the last nine seconds"></canvas>
+          <p class="cab-note"><span lang="en">Try 1 s in star, then 4 s. Changing too early keeps the current high for longer. The short peak at the changeover comes from the field that is still in the motor. It is higher when turning left.</span><span lang="de">Erst 1 s im Stern probieren, dann 4 s. Wer zu früh umschaltet, hat länger einen hohen Strom. Die kurze Spitze beim Umschalten kommt vom Feld, das noch im Motor ist. Im Linkslauf ist sie höher.</span></p>
+        </div>
+      </div>
+
+      <div class="cab-parts">
+        <div>
+          <label class="cab-field" style="margin-top:0"><span lang="en">Take it apart</span><span lang="de">Zerlegen</span><input type="range" data-cab="apart" min="0" max="1" step="0.01" value="1"></label>
+          <button type="button" data-cab="coil" aria-pressed="false"><span lang="en">Switch the coil on</span><span lang="de">Spule einschalten</span></button>
+          <p class="cab-note"><span lang="en">Drag to turn it. The parts are listed from back to front.</span><span lang="de">Zum Drehen ziehen. Die Teile sind von hinten nach vorn aufgelistet.</span></p>
+        </div>
+        <ol>
+          <li><b><span lang="en">Housing</span><span lang="de">Gehäuse</span></b> <span lang="en">clips onto the DIN rail.</span><span lang="de">sitzt auf der Hutschiene.</span></li>
+          <li><b><span lang="en">Iron core</span><span lang="de">Eisenkern</span></b> <span lang="en">made of thin sheets against eddy currents.</span><span lang="de">aus dünnen Blechen gegen Wirbelströme.</span></li>
+          <li><b><span lang="en">Coil</span><span lang="de">Spule</span></b> <span lang="en">turns 24 V into a magnetic pull.</span><span lang="de">macht aus 24 V eine Anzugskraft.</span></li>
+          <li><b><span lang="en">Springs</span><span lang="de">Federn</span></b> <span lang="en">open the contacts when the coil is off.</span><span lang="de">öffnen die Kontakte, wenn die Spule aus ist.</span></li>
+          <li><b><span lang="en">Armature</span><span lang="de">Anker</span></b> <span lang="en">is pulled onto the core.</span><span lang="de">wird an den Kern gezogen.</span></li>
+          <li><b><span lang="en">Carrier with bridges</span><span lang="de">Träger mit Brücken</span></b> <span lang="en">moves with the armature and closes three phases at once.</span><span lang="de">bewegt sich mit dem Anker und schließt drei Phasen zugleich.</span></li>
+          <li><b><span lang="en">Fixed contacts</span><span lang="de">Feste Kontakte</span></b> <span lang="en">carry the motor current to the terminals.</span><span lang="de">führen den Motorstrom zu den Klemmen.</span></li>
+          <li><b><span lang="en">Front</span><span lang="de">Front</span></b> <span lang="en">with the window that shows whether it is on.</span><span lang="de">mit dem Fenster, das die Schaltstellung zeigt.</span></li>
+        </ol>
+      </div>
+
+      <div class="cab-tests">
+        <h3><span lang="en">Test the program</span><span lang="de">Das Programm testen</span></h3>
+        <p><span lang="en">The tests press the buttons, wait and check the contactors. Build a mistake into the program and see which test finds it. The cabinet above then runs with the same mistake. The hard-wired interlock still prevents a short circuit, so switch it off to see one.</span><span lang="de">Die Tests drücken die Tasten, warten und prüfen die Schütze. Baue einen Fehler ins Programm ein und sieh, welcher Test ihn findet. Der Schaltschrank oben läuft dann mit demselben Fehler. Die fest verdrahtete Verriegelung verhindert trotzdem einen Kurzschluss. Ohne sie sieht man ihn.</span></p>
+        <div class="cab-run">
+          <select data-cab="mistake" aria-label="Program"><option value="" data-en="Correct program" data-de="Richtiges Programm">Correct program</option></select>
+          <button type="button" data-cab="run-tests"><span lang="en">Run the tests</span><span lang="de">Tests starten</span></button>
+          <strong data-cab="result" role="status"></strong>
+        </div>
+        <ul class="cab-list" data-cab="tests"></ul>
+        <p class="cab-foot"><span lang="en">A simulation, not a real drive. The model has <span data-cab="triangles">160,000</span> triangles and is built by a Python script in Blender.</span><span lang="de">Eine Simulation, kein echter Antrieb. Das Modell hat <span data-cab="triangles-de">160.000</span> Dreiecke und entsteht in Blender aus einem Python-Skript.</span> <a href="https://github.com/aayushmotwani-dev/cv-website/tree/main/cabinet" target="_blank" rel="noopener noreferrer"><span lang="en">Source code</span><span lang="de">Quellcode</span> ↗</a> · <a href="cabinet/unity/"><span lang="en">The same cabinet in Unity</span><span lang="de">Derselbe Schaltschrank in Unity</span></a></p>
       </div>
     </section>
 
@@ -3234,7 +3276,7 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
         </dl>
         <div class="feat__stack">PC Worx · B&amp;R Automation Studio · IEC 61131-3 · MATLAB / Simulink</div>
         <div class="feat__actions">
-          <div class="links"><a href="img/sps-stern-dreieck.webp" target="_blank" rel="noopener noreferrer">Star-delta program ↗</a><a href="img/sps-wasserreaktor.webp" target="_blank" rel="noopener noreferrer">Reactor program ↗</a></div>
+          <div class="links"><a href="#cabinet">Run it in 3D</a><a href="img/sps-stern-dreieck.webp" target="_blank" rel="noopener noreferrer">Star-delta program ↗</a><a href="img/sps-wasserreaktor.webp" target="_blank" rel="noopener noreferrer">Reactor program ↗</a></div>
         </div>
       </div>
     </article>
@@ -3766,7 +3808,17 @@ html:not(.theme-8bit) .proj-label { font-size: 1.05rem; font-weight: 500; color:
       </div>
       <div class="coast">
         <button type="button" class="wind-stop" aria-label="Pause wind turbines" aria-pressed="false"></button>
-        <svg viewBox="0 0 1200 148" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <svg class="coast-3d" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <g transform="translate(128.0 57.1) scale(1.0)"><g class="wind-rotor" style="--spin:14s;--phase:-1.0s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(260.0 74.4) scale(0.56)"><g class="wind-rotor" style="--spin:10s;--phase:-2.7s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(355.0 69.4) scale(0.72)"><g class="wind-rotor" style="--spin:12s;--phase:-4.4s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(450.0 42.9) scale(1.02)"><g class="wind-rotor" style="--spin:13s;--phase:-6.1s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(532.0 78.0) scale(0.45)"><g class="wind-rotor" style="--spin:9s;--phase:-7.8s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(920.0 75.9) scale(0.52)"><g class="wind-rotor" style="--spin:10s;--phase:-9.5s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(1055.0 56.8) scale(0.98)"><g class="wind-rotor" style="--spin:15s;--phase:-11.2s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+          <g transform="translate(835.0 79.4) scale(0.4)"><g class="wind-rotor" style="--spin:11s;--phase:-12.9s"><image href="img/rotor.webp" x="-50" y="-50" width="100" height="100"/></g></g>
+        </svg>
+        <svg class="coast-flat" viewBox="0 0 1200 148" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <defs>
             <path id="coast-blade" d="M-1 0L-2.6 -11Q-2.3 -20 1 -47Q2 -49 2 -45L2 -13L1 0Z"/>
             <g id="coast-grass" fill="none" stroke="var(--cliff)" stroke-width="1.6"><path d="M0 0q1-14 7-20M1 0q-1-11-8-16M3 0q4-11 10-12M-2 0l-2-22"/></g>
@@ -4217,7 +4269,7 @@ const DATA = {
       stats:[{n:{en:"5", de:"5"}, k:{en:"PLC programs", de:"SPS-Programme"}}, {n:{en:"4", de:"4"}, k:{en:"languages: SFC, FBD, LD, IL", de:"Sprachen: AS, FUP, KOP, AWL"}}, {n:{en:"PID", de:"PID"}, k:{en:"control loops in MATLAB / Simulink", de:"Regler in MATLAB / Simulink"}}],
       stack:"PC Worx · B&amp;R Automation Studio · IEC 61131-3 · MATLAB / Simulink",
       img:{src:"img/sps-bachelor.webp", w:1200, h:750, alt:{en:"PC Worx program of the star-delta starter as a step sequence: direction contactors, star step, timer and delta step", de:"PC-Worx-Programm des Stern-Dreieck-Anlaufs als Schrittkette: Richtungsschütze, Stern-Schritt, Timer und Dreieck-Schritt"}},
-      links:[{u:"img/sps-stern-dreieck.webp", l:{en:"Star-delta program", de:"Programm Stern-Dreieck"}}, {u:"img/sps-wasserreaktor.webp", l:{en:"Reactor program", de:"Programm Reaktor"}}]
+      links:[{u:"#cabinet", l:{en:"Run it in 3D", de:"In 3D ausprobieren"}}, {u:"img/sps-stern-dreieck.webp", l:{en:"Star-delta program", de:"Programm Stern-Dreieck"}}, {u:"img/sps-wasserreaktor.webp", l:{en:"Reactor program", de:"Programm Reaktor"}}]
     },
     {
       group:"sw",
@@ -5506,7 +5558,7 @@ function render() {
     const a = [];
     if (p.demo) a.push(`<a href="${p.demo}" ${ext}>${t(DATA.ui.demo)} ↗</a>`);
     if (p.repo) a.push(`<a href="${p.repo}" ${ext}>${t(DATA.ui.code)} ↗</a>`);
-    (p.links || []).forEach(x => a.push(`<a href="${x.u}" ${ext}>${t(x.l)} ↗</a>`));
+    (p.links || []).forEach(x => a.push(x.u[0] === "#" ? `<a href="${x.u}">${t(x.l)}</a>` : `<a href="${x.u}" ${ext}>${t(x.l)} ↗</a>`));
     if (!a.length && p.note) a.push(`<span class="links__note">${t(p.note)}</span>`);
     return a.length ? `<div class="links">${a.join("")}</div>` : "";
   };
@@ -6045,4 +6097,14 @@ initLang();
     <div class="ss-text">taking a break...</div>
   </div>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+  /* The 3D cabinet loads when its section comes near */
+  if (typeof IntersectionObserver !== "undefined") new IntersectionObserver((seen, watch) => {
+    if (seen.some(e => e.isIntersecting)) { watch.disconnect(); import("./cabinet/view.js").catch(error => {
+      console.warn("3D cabinet:", error);
+      document.querySelectorAll("#cabinet button, #cabinet input, #cabinet select").forEach(e => { e.disabled = true; });
+      document.querySelector('[data-cab="status"]').innerHTML = '<span lang="en">This browser cannot show the 3D model. This is a picture of it.</span><span lang="de">Dieser Browser kann das 3D-Modell nicht anzeigen. Das hier ist ein Bild davon.</span>';
+    }); }
+  }, { rootMargin: "500px" }).observe(document.getElementById("cabinet"));
+</script>
 </body></html>
